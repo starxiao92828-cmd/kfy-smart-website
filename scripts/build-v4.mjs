@@ -267,71 +267,121 @@ function renderFaqSection(title, faqs) {
 </section>`;
 }
 
+function renderOemSharedStep1Html() {
+  return `<div class="oem-step-block">
+  <div class="oem-step-head"><h3>1. Select Product Pillar</h3><span>Choose your core category</span></div>
+  <div class="oem-pillar-grid">
+    <button type="button" class="oem-pillar-card active" data-vb-line="Adjustable Bed Bases">
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.png', 'Adjustable Bed Bases', { loading: 'eager' })}</div>
+      <strong>Adjustable Bed Bases</strong>
+      <small>24 Platforms · Up to 650/40HQ</small>
+    </button>
+    <button type="button" class="oem-pillar-card" data-vb-line="Smart Beds">
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-beds/e5/hero.png', 'Smart Beds E1 to E6', { loading: 'eager' })}</div>
+      <strong>Smart Beds</strong>
+      <small>E1–E6 + Headboards &amp; Remotes</small>
+    </button>
+    <button type="button" class="oem-pillar-card" data-vb-line="Smart Mattresses">
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-mattresses/w6/hero.png', 'Smart Mattresses W1 to W8', { loading: 'eager' })}</div>
+      <strong>Smart Mattresses</strong>
+      <small>W1–W8 + 25cm Companion</small>
+    </button>
+  </div>
+</div>`;
+}
+
+function renderOemSharedStep3Html() {
+  return `<div class="oem-step-block">
+  <div class="oem-step-head"><h3>3. Target Market Sizing</h3><span>Select regional bed dimensions (inches)</span></div>
+  <div class="oem-size-grid">
+    <button type="button" class="oem-size-card active" data-vb-size="US Sizes (Twin XL / Full / Queen / King, 38–76 × 80 in)">
+      <span class="oem-icon-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="12" y1="5" x2="12" y2="19"/></svg></span>
+      <div><strong>US Sizing</strong><small>TXL · Full · Queen · King (38–76 × 80 in)</small></div>
+    </button>
+    <button type="button" class="oem-size-card" data-vb-size="EU / UK Sizes (35.4 / 47.2 / 59.1 / 70.9 × 78.7 in)">
+      <span class="oem-icon-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg></span>
+      <div><strong>EU / UK Sizing</strong><small>35.4 · 47.2 · 59.1 · 70.9 × 78.7 in</small></div>
+    </button>
+    <button type="button" class="oem-size-card" data-vb-size="Custom Width (35.4–53.1 × 78.7 in)">
+      <span class="oem-icon-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></span>
+      <div><strong>Custom Width</strong><small>35.4–53.1 × 78.7 in Project</small></div>
+    </button>
+  </div>
+</div>`;
+}
+
+function renderOemSharedStep4Html() {
+  const addons = [
+    { val: 'Wireless ZG / TV / Anti-Snore', label: 'Wireless ZG & TV', svg: '<rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10 14h4M10 17h4"/>' },
+    { val: 'Dual USB (A+C / A+A)', label: 'Dual USB A+C', svg: '<path d="M12 2v14M12 2l-3 3h6l-3-3z"/><circle cx="12" cy="19" r="2.5"/><path d="M12 11l5-3v-2M12 14l-5-3v-2"/>' },
+    { val: 'LED Underbed Light', label: 'Underbed LED', svg: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/>' },
+    { val: 'Vibration Massage', label: 'Dual Massage', svg: '<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>' },
+    { val: 'App / Voice / Sleep Monitoring', label: 'App & Sleep Data', svg: '<path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1"/>' },
+    { val: 'Offline Anti-Snore + Voice', label: 'Offline Anti-Snore', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>' },
+    { val: '25cm Companion Mattress Bundle', label: '25cm Companion', svg: '<path d="M3 10l9-5 9 5-9 5-9-5zM3 14l9 5 9-5M3 18l9 5 9-5"/>' },
+    { val: 'Custom Headboard & Private Label', label: 'Headboard & OEM', svg: '<path d="M3 7v11M21 7v11M3 12h18M5 7h14a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2z"/>' },
+  ];
+  return `<div class="oem-step-block" style="margin-bottom:0;">
+  <div class="oem-step-head"><h3>4. Modular OEM/ODM Upgrades</h3><span>Multi-select (confirmed per BOM)</span></div>
+  <div class="oem-addon-grid">
+    ${addons.map((a, idx) => `<button type="button" class="oem-addon-card${idx < 2 ? ' active' : ''}" data-vb-addon="${esc(a.val)}">
+      <span class="oem-addon-check" aria-hidden="true">✓</span>
+      <span class="oem-icon-box" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${a.svg}</svg></span>
+      <strong>${esc(a.label)}</strong>
+    </button>`).join('\n    ')}
+  </div>
+</div>`;
+}
+
 function renderOemBuilderSection(idPrefix = 'home') {
+  void idPrefix;
   return `<section class="v4-section" id="oem-spec-builder">
   <div class="v4-container">
     <div class="v4-section-head">
       <span class="v4-eyebrow">Interactive OEM Configurator</span>
       <h2>Configure Your B2B Sleep Program in 4 Steps</h2>
-      <p>Select a product pillar, chassis architecture, market sizing, and modular upgrades to generate an inquiry-ready specification brief.</p>
+      <p>Select a product pillar, linked platform tier, inch sizing, and modular hardware icons to preview your OEM specification live.</p>
     </div>
-    <div class="v4-builder-shell" data-v4-oem-builder>
+    <div class="oem1-shell" data-v4-visual-oem="scheme1">
       <div>
-        <div class="v4-builder-step">
-          <h3>1. Select Product Pillar</h3>
-          <div class="v4-option-grid" data-builder-group="line">
-            <button type="button" class="v4-opt-btn active" data-val="Adjustable Bed Bases">Adjustable Bed Bases (24 Platforms)</button>
-            <button type="button" class="v4-opt-btn" data-val="Smart Beds">Smart Beds (E1–E6 + Headboards)</button>
-            <button type="button" class="v4-opt-btn" data-val="Smart Mattresses">Smart Mattresses (W1–W8 + Companion)</button>
-          </div>
+        ${renderOemSharedStep1Html()}
+        <div class="oem-step-block">
+          <div class="oem-step-head"><h3>2. Choose Platform Tier</h3><span>Filtered live by selected pillar</span></div>
+          <div class="oem-tier-grid" data-vb-tiers></div>
         </div>
-        <div class="v4-builder-step">
-          <h3>2. Choose Platform Tier</h3>
-          <div class="v4-option-grid" data-builder-group="tier">
-            <button type="button" class="v4-opt-btn active" data-val="2-Motor Foldable (UPS / High 40HQ)">2-Motor Foldable (BF111 / BC101 / BC201 / GF105)</button>
-            <button type="button" class="v4-opt-btn" data-val="Zero-Clearance or Split Head (BF105 / BF501)">Zero-Clearance / Head-Split (BF105 / BF501)</button>
-            <button type="button" class="v4-opt-btn" data-val="3-4 Motor Flagship (LS301 / D702C / D703C)">3–4 Motor Flagship (LS301 / D702C / BF301)</button>
-            <button type="button" class="v4-opt-btn" data-val="Assisted Living & Hi-Low (HS101 / D704 / W2 / W7 / W8)">Assisted Living &amp; Hi-Low (HS101 / D704 / W7)</button>
-            <button type="button" class="v4-opt-btn" data-val="D-Series Modular Base + Custom Headboard">D-Series / E-Series + Custom Headboard</button>
-          </div>
-        </div>
-        <div class="v4-builder-step">
-          <h3>3. Target Market Sizing</h3>
-          <div class="v4-option-grid" data-builder-group="size">
-            <button type="button" class="v4-opt-btn active" data-val="US Sizes (Twin XL / Full / Queen / King)">US Sizing (Twin / TXL / Full / Queen / King / Split King)</button>
-            <button type="button" class="v4-opt-btn" data-val="EU / UK Sizes (90 / 120 / 150 / 180×200 cm)">EU / UK Sizing (90 / 120 / 150 / 180×200 cm)</button>
-            <button type="button" class="v4-opt-btn" data-val="Custom Width (35.4–53.1 × 78.7 in)">Custom Width (35.4–53.1 × 78.7 in)</button>
-          </div>
-        </div>
-        <div class="v4-builder-step" style="margin-bottom:0">
-          <h3>4. Modular OEM/ODM Upgrades (Multi-Select, Project-Confirmed)</h3>
-          <div class="v4-option-grid" data-builder-group="addons" data-multi="true">
-            <button type="button" class="v4-opt-btn active" data-val="Wireless ZG / TV / Anti-Snore">Wireless ZG / TV / Anti-Snore</button>
-            <button type="button" class="v4-opt-btn" data-val="Dual USB (A+C / A+A)">Dual USB (A+C / A+A)</button>
-            <button type="button" class="v4-opt-btn" data-val="LED Underbed Light">LED Underbed Light</button>
-            <button type="button" class="v4-opt-btn" data-val="Vibration Massage">Vibration Massage</button>
-            <button type="button" class="v4-opt-btn" data-val="App / Voice / Sleep Monitoring">App / Voice / Monitoring</button>
-            <button type="button" class="v4-opt-btn" data-val="Offline Anti-Snore + Voice">Offline Anti-Snore</button>
-            <button type="button" class="v4-opt-btn" data-val="25cm Companion Mattress Bundle">25cm Companion Mattress</button>
-            <button type="button" class="v4-opt-btn" data-val="Custom Headboard & Private Label">Headboard &amp; Private Label</button>
-          </div>
-        </div>
+        ${renderOemSharedStep3Html()}
+        ${renderOemSharedStep4Html()}
       </div>
-      <div class="v4-brief-box">
+      <aside class="oem1-preview" aria-label="Live visual product specification preview">
         <div>
-          <span class="v4-eyebrow">Live Project Brief</span>
-          <h3 style="margin:6px 0 4px;color:#fff;">Ready-to-Quote Specification</h3>
-          <p style="margin:0;font-size:0.86rem;color:#cbd5e1;">Standard benchmark: MOQ from 20 pcs (50 pcs for select OKIN configurations), ~45-day production lead time. Final specs &amp; compliance files confirmed per project.</p>
+          <span class="v4-eyebrow">Live Visual Build Preview</span>
+          <h3 style="margin:4px 0 2px;font-size:1.25rem;color:#fff;" data-vb-preview-title>2-Motor Foldable (UPS / High 40HQ)</h3>
+          <p style="margin:0;font-size:0.82rem;color:#cbd5e1;" data-vb-preview-note></p>
         </div>
-        <pre data-builder-output></pre>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;">
-          <a class="v4-btn v4-btn-primary" data-builder-quote href="/contact/#category=Adjustable%20Bed%20Bases">Send Spec to Quote Form →</a>
-          <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">Estimate 40HQ Load</a>
+        <div class="oem1-stage">
+          <span class="oem1-stage-tag" data-vb-preview-tag>Adjustable Bed Bases · Up to 650 / 40HQ</span>
+          ${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.png', 'Selected KFY SMART platform preview', { loading: 'eager', cls: 'oem1-stage-img' })}
+          <span class="oem1-stage-size" data-vb-preview-size>US Sizes</span>
         </div>
-      </div>
+        <div>
+          <span style="display:block;font-size:0.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Selected OEM Upgrades</span>
+          <div class="oem1-addon-pills" data-vb-preview-pills></div>
+        </div>
+        <div class="oem1-spec-rows">
+          <div class="oem1-spec-row"><span>Product Pillar</span><strong data-vb-spec-line>Adjustable Bed Bases</strong></div>
+          <div class="oem1-spec-row"><span>Reference Models</span><strong data-vb-spec-tier>BF111 · BC101 · BC201 · GF105</strong></div>
+          <div class="oem1-spec-row"><span>Target Sizing</span><strong data-vb-spec-size>US Sizes (Twin XL / Full / Queen / King, 38–76 × 80 in)</strong></div>
+          <div class="oem1-spec-row"><span>Benchmarks</span><strong>MOQ 20+ pcs (50 OKIN) · ~45d Ref.</strong></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="v4-btn v4-btn-primary" style="flex:1;" data-vb-quote href="/contact/#category=Adjustable%20Bed%20Bases">Send Spec to Quote →</a>
+          <button type="button" class="v4-btn v4-btn-ghost-light v4-btn-sm" data-vb-copy>Copy Brief</button>
+          <a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="/tools/container-calculator/">40HQ Load</a>
+        </div>
+      </aside>
     </div>
   </div>
-</section>`;
+</section>`.replace('class="oem1-stage-img"', 'data-vb-preview-img');
 }
 
 // Container calculator dataset (all 15 industrial models with verified 40HQ quantities & gross weights)
@@ -913,8 +963,8 @@ function buildHome() {
     description: 'B2B manufacturer-backed supplier of 24 adjustable bed base platforms, E1–E6 smart beds, W1–W8 smart mattresses, and custom OEM/ODM sleep programs.',
     canonical: '/',
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
-    extraHead: '<link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261204-3">',
-    extraScripts: '<script src="/assets/js/v4-hero-prototypes.js?v=20261204-3" defer></script>',
+    extraHead: '<link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261204-3">\n  <link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
+    extraScripts: '<script src="/assets/js/v4-hero-prototypes.js?v=20261204-3" defer></script>\n<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
     body,
   });
   writePage('index.html', html);
@@ -966,6 +1016,8 @@ ${renderOemBuilderSection('products')}`;
     canonical: '/products/',
     ogImage: '/assets/images/about-v2/product-lines/adjustable-bed-bases-1600x1000.webp',
     activeNav: 'products',
+    extraHead: '<link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
+    extraScripts: '<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
     graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }])],
     body: productsBody,
   }));
@@ -1680,6 +1732,8 @@ function buildCommercialAndCorePages() {
     canonical: '/oem-odm/',
     ogImage: '/assets/images/about-v2/oem-odm/04-upholstery-preparation.webp',
     activeNav: 'oem',
+    extraHead: '<link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
+    extraScripts: '<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
     graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'OEM / ODM', url: '/oem-odm/' }]), faqNode(oemFaqs)],
     body: `
 <section class="v4-hero" style="padding:48px 0;">
