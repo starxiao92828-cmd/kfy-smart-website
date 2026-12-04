@@ -3630,5 +3630,17 @@
   "/assets/images/products/smart-mattresses/w4/w4-smart-mattress-04-integrated-care-detail.webp": {
     "w": 1586,
     "h": 992
+  },
+  "/assets/images/products/applications/scene-ecommerce.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/scene-showroom.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/scene-hospitality.png": {
+    "w": 1376,
+    "h": 768
   }
 }
