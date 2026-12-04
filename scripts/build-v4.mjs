@@ -1375,57 +1375,131 @@ function renderPdpSizeSelector(sizeList, sizesMap, labels = { a: 'Base Dimension
 </div>`;
 }
 
-function renderPdpScenesShowcase(code) {
+const PDP_REMOTES = [
+  { src: '/assets/images/products/smart-beds/accessories/remote-mlsk.png', label: 'MLSK Wireless Remote' },
+  { src: '/assets/images/products/smart-beds/accessories/remote-mlsk100b.png', label: 'MLSK100B Backlit Remote' },
+  { src: '/assets/images/products/smart-beds/accessories/remote-mlsk30.png', label: 'MLSK30 Memory Handset' },
+  { src: '/assets/images/products/smart-beds/accessories/remote-mlsk57.png', label: 'MLSK57 Multi-Zone Remote' },
+  { src: '/assets/images/products/smart-beds/accessories/remote-bwr132.png', label: 'BWR132 Wireless Remote' },
+  { src: '/assets/images/products/smart-beds/accessories/remote-rc199.png', label: 'RC199 Ergonomic Remote' },
+];
+
+const PDP_HEADBOARDS = [
+  { src: '/assets/images/products/smart-beds/accessories/hb01.png', label: 'HB01 Upholstered Headboard' },
+  { src: '/assets/images/products/smart-beds/accessories/hb02.png', label: 'HB02 Tufted Headboard' },
+  { src: '/assets/images/products/smart-beds/accessories/hb03.png', label: 'HB03 Wingback Headboard' },
+  { src: '/assets/images/products/smart-beds/accessories/hb05.png', label: 'HB05 Channel-Stitched Headboard' },
+  { src: '/assets/images/products/smart-beds/accessories/cw012.png', label: 'CW012 Contemporary Headboard' },
+  { src: '/assets/images/products/smart-beds/accessories/cw014.png', label: 'CW014 Hospitality Headboard' },
+];
+
+const PDP_FACTORY_QC = [
+  { src: '/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', alt: '40HQ container loading & export dispatch' },
+  { src: '/assets/images/about-v2/oem-odm/02-welding-fabrication.webp', alt: 'Robotic steel frame welding & fabrication' },
+  { src: '/assets/images/about-v2/quality-control/frame-inspection-1200x900.webp', alt: 'Structural frame load & weld inspection' },
+  { src: '/assets/images/about-v2/quality-control/function-testing-1200x900.webp', alt: 'Actuator & electronics cycle testing' },
+  { src: '/assets/images/about-v2/oem-odm/05-automated-packaging.webp', alt: 'Export carton & drop-test packaging' },
+  { src: '/assets/images/about-v2/quality-control/pre-shipment-check-1200x900.webp', alt: 'Pre-shipment AQL quality audit' },
+];
+
+function renderPdpScenesShowcase(opts) {
+  const { code, category, idx = 0, primaryScene, upsReady, motors = 2, segment = '' } = opts;
+  const isCare = /HS101|HS301|D704|W4|W7|W8/i.test(code) || /care|assisted/i.test(segment);
+
+  const card1Title = category === 'Smart Beds'
+    ? `${code} Upholstered Smart Suite`
+    : category === 'Smart Mattresses'
+      ? `${code} Contour-Flex Profile`
+      : upsReady
+        ? `${code} Parcel-Ready Home Setup`
+        : `${code} Bedroom & Frame Fit`;
+
+  const card1Body = category === 'Smart Beds'
+    ? `2 mm cold-drawn steel core paired with tailored upholstery and headboard options for turnkey retail and hospitality programs.`
+    : category === 'Smart Mattresses'
+      ? `Calibrated multi-layer comfort engineered to flex smoothly across 0–65° backrest and 0–42° leg articulation without bunching.`
+      : upsReady
+        ? `Compact foldable chassis engineered for lower UPS/FedEx dimensional shipping costs and fast tool-free bedroom assembly.`
+        : `${motors}-motor articulation engineered for smooth, whisper-quiet elevation across residential and commercial sleep programs.`;
+
+  const channelPools = {
+    'Adjustable Bed Bases': [
+      { img: '/assets/images/products/applications/scene-ecommerce.png', tag: 'E-Commerce & DTC', title: 'Parcel-Ready Home Delivery', desc: 'Clean modern apartment fit with courier-friendly carton geometry built for Amazon, Wayfair, and DTC brands.' },
+      { img: '/assets/images/products/applications/scene-showroom.png', tag: 'Mattress Showrooms', title: 'Zero-Gravity Floor Merchandising', desc: 'Pairs effortlessly with foam, hybrid, and pocket-spring mattresses for Good / Better / Best step-up floors.' },
+      { img: '/assets/images/about-v2/product-lines/adjustable-bed-bases-1600x1000.webp', tag: 'Platform & Retail', title: 'Zero-Clearance & Frame Integration', desc: 'Clean under-bed silhouette fits standard wooden platform surrounds or stands independently with adjustable legs.' },
+      { img: '/assets/images/products/applications/scene-hospitality.png', tag: 'Hospitality Suites', title: 'Boutique Hotel & Serviced Living', desc: 'Coordinates with upholstered HB01–CW014 headboards and quiet actuators for elevated guest sleep comfort.' },
+      { img: '/assets/images/products/adjustable-bed-bases/hs101/scene.png', tag: 'Aging-in-Place', title: 'Warm Residential Ergonomics', desc: 'Intuitive backlit presets support reading, TV, anti-snore, and comfortable daily elevation without clinical aesthetics.' },
+      { img: '/assets/images/home/hero/desktop/kfy-smart-home-hero-slide-1-1600x750.webp', tag: 'Global OEM/ODM', title: 'Private-Label Sleep Collections', desc: 'Full branding, custom remotes, and region-specific US/EU/UK sizing backed by ~45-day factory lead times.' },
+    ],
+    'Smart Beds': [
+      { img: '/assets/images/products/applications/scene-hospitality.png', tag: 'Turnkey Hospitality', title: 'Boutique Hotel & Resort Suites', desc: 'Integrated upholstered frame, headboard, and smart nightstand ecosystem built for premium guest rooms.' },
+      { img: '/assets/images/about-v2/product-lines/smart-beds-1600x1000.webp', tag: 'Furniture Retailers', title: 'Complete Upholstered Bed Programs', desc: '2 mm cold-drawn steel stability inside customizable linen, velvet, or performance-fabric surrounds.' },
+      { img: '/assets/images/products/applications/scene-showroom.png', tag: 'Showroom Anchors', title: 'High-Margin Step-Up Displays', desc: 'Demonstrates synchronized back/leg elevation, underbed lighting, and App/voice smart-home upgrades.' },
+      { img: '/assets/images/home/hero/desktop/kfy-smart-home-hero-slide-2-1600x750.webp', tag: 'Master Bedrooms', title: 'Contemporary Residential Suites', desc: 'Combines modern headboard styling with motorized ergonomic comfort for urban residences.' },
+    ],
+    'Smart Mattresses': [
+      { img: '/assets/images/about-v2/product-lines/smart-mattresses-1600x1000.webp', tag: 'Adjustable Pairing', title: 'Zero-G & Anti-Snore Flex Core', desc: 'Built specifically to articulate cleanly on KFY adjustable bases without sidewall buckling or premature wear.' },
+      { img: '/assets/images/products/applications/scene-showroom.png', tag: 'Sleep Galleries', title: 'Multi-Firmness Floor Lineup', desc: 'Position across Plush, Medium, and Firm tiers with optional vibration massage, cooling knit, or smart modules.' },
+      { img: '/assets/images/products/applications/scene-ecommerce.png', tag: 'DTC & Compressed Roll', title: 'Export-Ready Carton Logistics', desc: 'Available in rolled/compressed or flat-pack configurations to optimize 40HQ container density and last-mile delivery.' },
+      { img: '/assets/images/home/hero/desktop/kfy-smart-home-hero-slide-3-1600x750.webp', tag: 'Premium Bedrooms', title: 'Luxury Smart Sleep Suites', desc: 'Pairs with upholstered smart beds and wireless remotes for cohesive private-label sleep collections.' },
+    ],
+  };
+
+  const pool = channelPools[category] || channelPools['Adjustable Bed Bases'];
+  const picked = [];
+  if (isCare && category !== 'Adjustable Bed Bases') {
+    picked.push({ img: '/assets/images/products/adjustable-bed-bases/hs101/scene.png', tag: 'Assisted Comfort', title: 'Home Care & Senior Living', desc: 'Supportive elevation, call-ready or low-effort presets, and warm residential styling without hospital aesthetics.' });
+  }
+  for (let k = 0; picked.length < 3 && k < pool.length; k++) {
+    const item = pool[(idx + k) % pool.length];
+    if (item.img !== primaryScene && !picked.some((p) => p.img === item.img)) {
+      picked.push(item);
+    }
+  }
+
   return `<section class="v4-section v4-section-white" id="scenes-applications">
   <div class="v4-container">
     <div class="v4-section-head">
       <span class="v4-eyebrow">Lifestyle Scenes &amp; Channel Applications</span>
       <h2>Where Global B2B Buyers Deploy ${esc(code)}</h2>
-      <p>Real-world bedroom, retail showroom, hospitality, and residential care environments engineered under unified KFY SMART quality standards.</p>
+      <p>Product-matched bedroom environments and commercial channel setups engineered under unified KFY SMART quality standards.</p>
     </div>
     <div class="pdp-scenes-grid">
       <article class="pdp-scene-card">
-        <div class="pdp-scene-media">${imgTag('/assets/images/products/applications/scene-ecommerce.png', `${code} e-commerce parcel delivery apartment bedroom scene`)}</div>
+        <div class="pdp-scene-media">${imgTag(primaryScene, `${code} featured bedroom & product scene`)}</div>
         <div class="pdp-scene-body">
-          <span class="v4-eyebrow">01 · E-Commerce &amp; DTC Unboxing</span>
-          <strong>Parcel-Ready Home Delivery</strong>
-          <p>Clean modern apartment fit with compact courier-ready cartons designed to lower outbound UPS/FedEx dimensional shipping costs.</p>
+          <span class="v4-eyebrow">01 · ${esc(code)} Signature Setup</span>
+          <strong>${esc(card1Title)}</strong>
+          <p>${esc(card1Body)}</p>
         </div>
       </article>
-      <article class="pdp-scene-card">
-        <div class="pdp-scene-media">${imgTag('/assets/images/products/applications/scene-showroom.png', `${code} retail mattress showroom Zero-G display`)}</div>
+      ${picked.map((c, j) => `<article class="pdp-scene-card">
+        <div class="pdp-scene-media">${imgTag(c.img, `${code} ${c.title}`)}</div>
         <div class="pdp-scene-body">
-          <span class="v4-eyebrow">02 · Mattress &amp; Furniture Showrooms</span>
-          <strong>Zero-Gravity Floor Demonstration</strong>
-          <p>Showroom-ready silhouette pairs effortlessly with foam, hybrid, and pocket-spring mattresses for Good / Better / Best step-up merchandising.</p>
+          <span class="v4-eyebrow">0${j + 2} · ${esc(c.tag)}</span>
+          <strong>${esc(c.title)}</strong>
+          <p>${esc(c.desc)}</p>
         </div>
-      </article>
-      <article class="pdp-scene-card">
-        <div class="pdp-scene-media">${imgTag('/assets/images/products/applications/scene-hospitality.png', `${code} boutique hotel suite smart bed installation`)}</div>
-        <div class="pdp-scene-body">
-          <span class="v4-eyebrow">03 · Hospitality &amp; Turnkey Suites</span>
-          <strong>Boutique Hotel &amp; Serviced Residences</strong>
-          <p>Coordinates with upholstered HB01–CW014 headboards, smart nightstands, and wireless charging for elevated guest sleep experiences.</p>
-        </div>
-      </article>
-      <article class="pdp-scene-card">
-        <div class="pdp-scene-media">${imgTag('/assets/images/products/adjustable-bed-bases/hs101/scene.png', `${code} residential assisted comfort bedroom scene`)}</div>
-        <div class="pdp-scene-body">
-          <span class="v4-eyebrow">04 · Aging-in-Place &amp; Home Comfort</span>
-          <strong>Warm Residential Ergonomics</strong>
-          <p>Whisper-quiet articulation and intuitive backlit presets support reading, TV, anti-snore, and comfortable daily elevation without clinical aesthetics.</p>
-        </div>
-      </article>
+      </article>`).join('\n      ')}
     </div>
   </div>
 </section>`;
 }
 
-function renderPdpEcosystem() {
+function renderPdpEcosystem(category = 'Adjustable Bed Bases', idx = 0) {
+  const remote = PDP_REMOTES[idx % PDP_REMOTES.length];
+  const hb = PDP_HEADBOARDS[idx % PDP_HEADBOARDS.length];
+  const mat = SMART_MATTRESSES[idx % SMART_MATTRESSES.length];
+  const base = ADJUSTABLE_BASES[idx % ADJUSTABLE_BASES.length];
+
+  const card3 = category === 'Smart Mattresses'
+    ? `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(base.heroImage, base.name)}</div><div class="pdp-eco-body"><strong>${esc(base.code)} Adjustable Base</strong><span>Contour-matched 0–65° / 0–42° elevation</span></div></article>`
+    : `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(mat.heroImage, mat.name)}</div><div class="pdp-eco-body"><strong>${esc(mat.code)} Smart Mattress</strong><span>${esc(mat.thickness)} · ${esc(mat.firmness)} contour core</span></div></article>`;
+
   return `<div class="pdp-eco-grid">
-  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-beds/accessories/remote-mlsk.png', 'Wireless memory remote')}</div><div class="pdp-eco-body"><strong>Wireless Backlit Remotes</strong><span>Zero-G, TV, Anti-Snore &amp; custom OEM branding</span></div></article>
-  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-beds/accessories/hb01.png', 'Upholstered headboard HB01')}</div><div class="pdp-eco-body"><strong>HB01–CW014 Headboards</strong><span>10 tailored headboard styles for retail bundles</span></div></article>
-  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-mattresses/w2/hero-v4.png', 'W2 10-inch Medium smart mattress')}</div><div class="pdp-eco-body"><strong>W1–W8 Smart Mattresses</strong><span>Contour-flex hybrid &amp; 25cm companion cores</span></div></article>
+  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(remote.src, remote.label)}</div><div class="pdp-eco-body"><strong>${esc(remote.label)}</strong><span>Zero-G, TV, Anti-Snore &amp; custom OEM branding</span></div></article>
+  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(hb.src, hb.label)}</div><div class="pdp-eco-body"><strong>${esc(hb.label)}</strong><span>10 tailored headboard styles for retail bundles</span></div></article>
+  ${card3}
   <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-beds/accessories/smart-nightstand.png', 'Smart bedside nightstand')}</div><div class="pdp-eco-body"><strong>Smart Nightstands</strong><span>Wireless charging &amp; ambient lighting match</span></div></article>
 </div>`;
 }
@@ -1485,12 +1559,16 @@ function buildProductDetailPages() {
       }
     }
 
+    const remotePick = PDP_REMOTES[i % PDP_REMOTES.length];
+    const hbPick = PDP_HEADBOARDS[i % PDP_HEADBOARDS.length];
+    const qcPick = PDP_FACTORY_QC[i % PDP_FACTORY_QC.length];
+    const ch3Img = PDP_FACTORY_QC[(i + 1) % PDP_FACTORY_QC.length];
     const thumbs = [
       { src: b.heroImage, alt: `${b.code} product view` },
       { src: b.sceneImage, alt: `${b.code} bedroom scene` },
-      { src: '/assets/images/products/smart-beds/accessories/remote-mlsk.png', alt: `${b.code} wireless remote options` },
-      { src: '/assets/images/about-v2/oem-odm/05-automated-packaging.webp', alt: `${b.code} export packaging` },
-      { src: '/assets/images/about-v2/quality-control/function-testing-1200x900.webp', alt: `${b.code} 6-stage QC testing` },
+      { src: remotePick.src, alt: `${b.code} ${remotePick.label}` },
+      { src: hbPick.src, alt: `${b.code} compatible ${hbPick.label}` },
+      { src: qcPick.src, alt: `${b.code} ${qcPick.alt}` },
     ];
 
     const maxBarQty = isIndustrial ? Math.max(...b.sizes.map((s) => s.qty40HQ), 1) : 1;
@@ -1505,7 +1583,7 @@ function buildProductDetailPages() {
               ${b.sizes.map((s) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(s.size)} (${esc(s.packing)})</span><span>${s.qty40HQ} pcs</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.round((s.qty40HQ / maxBarQty) * 100)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', `${b.code} 40HQ container loading`)}</div>
+          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(ch3Img.src, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`
       : `<section class="v4-section v4-section-dark">
@@ -1518,7 +1596,7 @@ function buildProductDetailPages() {
               ${b.variants.slice(0, 4).map((v, idx) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(v.code)} · ${esc(v.motorSpec)}</span><span>${esc(v.remoteSpec)}</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.min(100, 55 + idx * 15)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', `${b.code} container export coordination`)}</div>
+          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(ch3Img.src, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`;
 
@@ -1618,7 +1696,7 @@ function buildProductDetailPages() {
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase(b.code)}
+${renderPdpScenesShowcase({ code: b.code, category: 'Adjustable Bed Bases', idx: i, primaryScene: b.sceneImage, upsReady: b.upsReady, motors: b.motors })}
 ${chapterDarkHtml}
 <section class="v4-section v4-section-white">
   <div class="v4-container">
@@ -1626,7 +1704,7 @@ ${chapterDarkHtml}
       <span class="v4-eyebrow">Chapter 04 · Ecosystem &amp; Technical Matrix</span>
       <h2>Compatible Accessories &amp; Complete ${esc(b.code)} Specifications</h2>
     </div>
-    ${renderPdpEcosystem()}
+    ${renderPdpEcosystem('Adjustable Bed Bases', i)}
     ${specTablesHtml}
   </div>
 </section>
@@ -1697,12 +1775,16 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
       { q: `Can dimensions and upholstery fabrics be customized on ${b.code}?`, a: `Yes. Custom dimensions, upholstery fabrics, colorways, private-label branding, and destination electrical/compliance documentation are confirmed during specification freeze.` },
     ];
 
+    const bedRemote = PDP_REMOTES[i % PDP_REMOTES.length];
+    const bedHb = PDP_HEADBOARDS[i % PDP_HEADBOARDS.length];
+    const bedQc = PDP_FACTORY_QC[(i + 2) % PDP_FACTORY_QC.length];
+    const bedPrimaryScene = b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png';
     const bedThumbs = [
       { src: b.heroImage, alt: `${b.code} primary view` },
-      { src: b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png', alt: `${b.code} bedroom view` },
-      { src: '/assets/images/products/smart-beds/accessories/hb01.png', alt: `${b.code} compatible upholstered headboard` },
-      { src: '/assets/images/products/smart-beds/accessories/remote-mlsk.png', alt: `${b.code} wireless remote series` },
-      { src: '/assets/images/about-v2/oem-odm/04-upholstery-preparation.webp', alt: `${b.code} upholstery and steel fabrication` },
+      { src: bedPrimaryScene, alt: `${b.code} bedroom view` },
+      { src: bedHb.src, alt: `${b.code} compatible ${bedHb.label}` },
+      { src: bedRemote.src, alt: `${b.code} ${bedRemote.label}` },
+      { src: bedQc.src, alt: `${b.code} ${bedQc.alt}` },
     ];
 
     const bedSizesMap = {};
@@ -1766,7 +1848,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase(b.code)}
+${renderPdpScenesShowcase({ code: b.code, category: 'Smart Beds', idx: i, primaryScene: bedPrimaryScene })}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
@@ -1780,7 +1862,7 @@ ${renderPdpScenesShowcase(b.code)}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>HB01–CW014 Headboard &amp; Nightstand</span><span>Optional Suite</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:70%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', `${b.code} export loading`)}</div>
+    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(bedQc.src, `${b.code} ${bedQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
@@ -1789,7 +1871,7 @@ ${renderPdpScenesShowcase(b.code)}
       <span class="v4-eyebrow">Chapter 04 · Ecosystem &amp; Technical Matrix</span>
       <h2>Compatible Accessories &amp; ${esc(b.code)} Specifications</h2>
     </div>
-    ${renderPdpEcosystem()}
+    ${renderPdpEcosystem('Smart Beds', i)}
     <div class="v4-grid-2" style="margin-top:32px;margin-bottom:24px;">
       <div class="v4-trust-item" style="background:#fff;"><span>Basic Functions</span><strong>Core Articulation</strong><ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-muted);">${b.basicFunctions.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>
       <div class="v4-trust-item" style="background:#fff;"><span>Customizable Services</span><strong>Project-Confirmed Options</strong><ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-muted);">${b.customizableOptions.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>
@@ -1866,12 +1948,22 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
       { q: `What warranty benchmark applies to KFY SMART smart mattresses?`, a: `Selected smart mattress programs reference up to a 10-year mattress warranty, with component-level terms (fabric, foam, motors, electronics) confirmed in writing per project.` },
     ];
 
+    const matBase = ADJUSTABLE_BASES[i % ADJUSTABLE_BASES.length];
+    const matQc = PDP_FACTORY_QC[(i + 3) % PDP_FACTORY_QC.length];
+    const matExtraImgs = i < 4
+      ? [
+          { src: `/assets/images/products/smart-mattresses/w${i + 1}/main/kfy-smart-w${i + 1}-03-product-structure-1280.webp`, alt: `${m.code} multi-layer internal structure` },
+          { src: `/assets/images/products/smart-mattresses/w${i + 1}/main/kfy-smart-w${i + 1}-04-fabric-close-up-1280.webp`, alt: `${m.code} breathable knit fabric close-up` },
+        ]
+      : [
+          { src: matBase.heroImage, alt: `${m.code} compatible ${matBase.code} adjustable base` },
+          { src: '/assets/images/about-v2/product-lines/smart-mattresses-1600x1000.webp', alt: `${m.code} contour-flex sleep program` },
+        ];
     const matThumbs = [
       { src: m.heroImage, alt: `${m.code} product view` },
       { src: m.sceneImage, alt: `${m.code} detail view` },
-      { src: '/assets/images/products/applications/scene-showroom.png', alt: `${m.code} retail display scene` },
-      { src: '/assets/images/about-v2/oem-odm/05-automated-packaging.webp', alt: `${m.code} export packaging` },
-      { src: '/assets/images/about-v2/quality-control/pre-shipment-check-1200x900.webp', alt: `${m.code} pre-shipment QC` },
+      ...matExtraImgs,
+      { src: matQc.src, alt: `${m.code} ${matQc.alt}` },
     ];
 
     const matSizesMap = {};
@@ -1933,7 +2025,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase(m.code)}
+${renderPdpScenesShowcase({ code: m.code, category: 'Smart Mattresses', idx: i, primaryScene: m.sceneImage, segment: m.segment })}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
@@ -1947,7 +2039,7 @@ ${renderPdpScenesShowcase(m.code)}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>25cm Companion Bundle Compatibility</span><span>40HQ Mix</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:74%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', `${m.code} container export`)}</div>
+    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(matQc.src, `${m.code} ${matQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
@@ -1956,7 +2048,7 @@ ${renderPdpScenesShowcase(m.code)}
       <span class="v4-eyebrow">Chapter 04 · Ecosystem &amp; Technical Matrix</span>
       <h2>Compatible Bases, Remotes &amp; ${esc(m.code)} Specifications</h2>
     </div>
-    ${renderPdpEcosystem()}
+    ${renderPdpEcosystem('Smart Mattresses', i)}
     <div class="v4-grid-2" style="margin-top:32px;margin-bottom:24px;">
       <div class="v4-trust-item" style="background:#fff;"><span>2026 Catalog Functions</span><strong>Listed Feature Clues</strong><ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-muted);">${m.listedFeatures.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>
       <div class="v4-trust-item" style="background:#fff;"><span>Commercial Boundaries</span><strong>Verification Scope</strong><p style="margin-top:8px;">Standard MOQ from 20 pcs; typical production ~45 days; up to 10-yr selected mattress warranty reference. Final electronics, Voice/AI software, and compliance files confirmed per destination market.</p></div>
