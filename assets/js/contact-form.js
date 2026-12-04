@@ -133,9 +133,15 @@
 
   const prefillFromUrl = () => {
     const params = new URLSearchParams(window.location.search);
-    const product = (params.get('product') || '').trim();
-    const model = (params.get('model') || '').trim();
-    const category = (params.get('category') || '').trim().toLowerCase();
+    const hashRaw = (window.location.hash || '').replace(/^#/, '');
+    const hashParams = new URLSearchParams(hashRaw.includes('=') ? hashRaw : '');
+    const getParam = (k) => (hashParams.get(k) || params.get(k) || '').trim();
+    const product = getParam('product');
+    const model = getParam('model');
+    const category = getParam('category').toLowerCase();
+    const specBrief = getParam('spec');
+    const containerSummary = getParam('container');
+    const qtyHint = getParam('qty');
     const guides = {
       '/news/adjustable-bed-base-bed-frame-compatibility/': {
         category: 'Adjustable Bed Bases',
@@ -156,7 +162,7 @@
         placeholder: 'We are planning a smart mattress program for…',
       },
     };
-    const source = (params.get('source') || '').trim();
+    const source = getParam('source');
     const guide = Object.hasOwn(guides, source) ? guides[source] : null;
     const categoryMap = {
       'adjustable-bed-bases': 'Adjustable Bed Bases',
@@ -172,11 +178,27 @@
     };
     const modelValue = (model || product).slice(0, 100);
     if (modelValue && !fields.specificProduct.value) fields.specificProduct.value = modelValue;
+    if (qtyHint && fields.estimatedQuantity && !fields.estimatedQuantity.value) {
+      fields.estimatedQuantity.value = qtyHint.slice(0, 100);
+    }
+    if ((specBrief || containerSummary) && !fields.message.value) {
+      fields.message.value = (specBrief ? `OEM Spec Brief: ${specBrief}` : `40HQ Mix-Load Estimate: ${containerSummary}`).slice(0, 1800);
+    }
 
     let interest = categoryMap[category];
     if (!interest && modelValue) {
       const prefix = modelValue.charAt(0).toUpperCase();
-      interest = { E: 'Adjustable Bed Bases', S: 'Smart Beds', W: 'Smart Mattresses' }[prefix];
+      interest = {
+        D: 'Adjustable Bed Bases',
+        G: 'Adjustable Bed Bases',
+        B: 'Adjustable Bed Bases',
+        L: 'Adjustable Bed Bases',
+        H: 'Adjustable Bed Bases',
+        E: 'Smart Beds',
+        S: 'Adjustable Bed Bases',
+        W: 'Smart Mattresses',
+        C: 'Smart Mattresses',
+      }[prefix];
     }
     if (!interest && guide) interest = guide.category;
     if (interest && productOptions.has(interest) && !fields.productInterest.value) fields.productInterest.value = interest;

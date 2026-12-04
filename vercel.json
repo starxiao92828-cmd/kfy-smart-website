@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/news.html",
       "destination": "/news/",
       "statusCode": 301
@@ -23,23 +28,78 @@
       "statusCode": 301
     },
     {
-      "source": "/technology.html",
-      "destination": "/products/",
-      "statusCode": 301
-    },
-    {
       "source": "/solutions.html",
-      "destination": "/products/",
+      "destination": "/solutions/",
       "statusCode": 301
     },
     {
       "source": "/partner.html",
-      "destination": "/about/",
+      "destination": "/oem-odm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/partner/",
+      "destination": "/oem-odm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology.html",
+      "destination": "/oem-odm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology/",
+      "destination": "/oem-odm/",
       "statusCode": 301
     },
     {
       "source": "/oem-odm.html",
-      "destination": "/about/",
+      "destination": "/oem-odm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/adjustable-bed-bases/e1-british-style-slatted-bed-base/",
+      "destination": "/products/smart-beds/e1-british-style-slatted-smart-bed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/adjustable-bed-bases/e2-american-style-adjustable-bed-base/",
+      "destination": "/products/smart-beds/e2-american-style-smart-bed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/adjustable-bed-bases/e3-foldable-adjustable-bed-base/",
+      "destination": "/products/smart-beds/e3-foldable-smart-bed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/adjustable-bed-bases/e4-sliding-style-adjustable-bed-base/",
+      "destination": "/products/smart-beds/e4-sliding-style-smart-bed/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/smart-beds/s1-iron-mesh-smart-bed/",
+      "destination": "/products/smart-beds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/smart-beds/s1-g-upholstered-side-rail-smart-bed/",
+      "destination": "/products/smart-beds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/smart-beds/s2-wooden-bed-board-smart-bed/",
+      "destination": "/products/smart-beds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/smart-beds/s3-smart-bed-main-model/",
+      "destination": "/products/smart-beds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/smart-beds/s4-smart-bed-with-border/",
+      "destination": "/products/smart-beds/",
       "statusCode": 301
     }
   ],
