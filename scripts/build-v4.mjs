@@ -244,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-5">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-6">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -2666,27 +2666,28 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
       faqNode(aboutFaqs),
     ],
     body: `
-<section class="v4-hero" style="padding:52px 0;">
+<section class="v4-hero" style="padding:56px 0 48px;">
   <div class="v4-container">
     <div class="about-hero-split">
       <div>
-        <span class="v4-eyebrow">About KFY SMART · Hefei, China · Partner Heritage Since 2001</span>
-        <h1>Integrated Manufacturing &amp; Global Export Backed by 4 Equity Partner Factories</h1>
-        <p class="v4-hero-lead">Operated by ${esc(BRAND.legalName)} (${esc(BRAND.group)}), KFY SMART unites over two decades of partner factory manufacturing heritage (since 2001) with transparent 6-stage quality control and cross-border container fulfillment.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+        <span class="about-hero-pill">Hefei Headquarters · Partner Heritage Since 2001</span>
+        <h1 style="font-size:clamp(2.05rem,3.1vw,2.9rem);line-height:1.08;letter-spacing:-0.02em;margin:0 0 14px;">Integrated Manufacturing &amp; Global Export Backed by 4 Equity Partner Factories</h1>
+        <p class="v4-hero-lead" style="max-width:52ch;">Operated by ${esc(BRAND.legalName)} (${esc(BRAND.group)}), KFY SMART unites over two decades of partner factory heritage (since 2001) with 6-stage quality control and 40HQ cross-border fulfillment.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
           <a class="v4-btn v4-btn-primary" href="/contact/#subject=Video%20Factory%20Tour">Book Video Factory Tour →</a>
           <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">Open 40HQ Mix Calculator</a>
         </div>
       </div>
       <div class="about-hero-visual">
-        ${imgTag('/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp', 'KFY SMART dark architectural showroom smart bed platform', { loading: 'eager' })}
+        ${imgTag('/assets/images/about-v2/hero/about-real-showroom-demo.png', 'KFY SMART real studio demonstration of articulated adjustable bed base', { loading: 'eager' })}
+        <span class="about-hero-badge">Real Studio Sample · Live Articulation</span>
       </div>
     </div>
-    <div class="about-kpi-strip">
-      <div class="about-kpi-card"><strong>Since 2001</strong><span>Partner factory manufacturing heritage across frames, actuators &amp; sleep systems</span></div>
-      <div class="about-kpi-card"><strong>4 Equity Factories</strong><span>Direct equity alignment ensuring BOM traceability &amp; priority production scheduling</span></div>
-      <div class="about-kpi-card"><strong>38+ Core Platforms</strong><span>24 Adjustable Bases · E1–E6 Smart Beds · W1–W8 &amp; 25 cm Companion Mattresses</span></div>
-      <div class="about-kpi-card"><strong>20+ MOQ · ~45 Days</strong><span>Low trial minimums (50 OKIN ref.), 6-stage QC &amp; 40HQ mixed-SKU loading</span></div>
+    <div class="about-kpi-bar">
+      <div class="about-kpi-card"><strong>Since 2001</strong><span>Partner factory heritage across steel frames, actuators &amp; sleep systems</span></div>
+      <div class="about-kpi-card"><strong>4 Equity Factories</strong><span>Direct equity alignment for BOM traceability &amp; priority scheduling</span></div>
+      <div class="about-kpi-card"><strong>38+ Platforms</strong><span>24 Adjustable Bases · E1–E6 Smart Beds · W1–W8 &amp; 25 cm Mattresses</span></div>
+      <div class="about-kpi-card"><strong>20+ MOQ · ~45d</strong><span>Low trial minimums (50 OKIN ref.), 6-stage QC &amp; 40HQ mix-loads</span></div>
     </div>
   </div>
 </section>

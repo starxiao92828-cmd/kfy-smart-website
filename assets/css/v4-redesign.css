@@ -653,23 +653,100 @@ button, input, select, textarea { font: inherit; }
 /* About Hero Split & Dual Video Proof */
 .about-hero-split {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 32px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
   align-items: center;
 }
+.about-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(243, 212, 162, 0.12);
+  border: 1px solid rgba(243, 212, 162, 0.34);
+  color: #f3d4a2;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
 .about-hero-visual {
-  border-radius: 20px;
+  position: relative;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
-  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0b1220;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 212, 162, 0.12);
+  aspect-ratio: 16 / 9;
+}
+.about-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 12, 23, 0) 62%, rgba(7, 12, 23, 0.48) 100%);
+  pointer-events: none;
 }
 .about-hero-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+.about-hero-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 12, 23, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.about-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 34px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+}
+.about-kpi-bar .about-kpi-card {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  padding: 20px 22px;
+}
+.about-kpi-bar .about-kpi-card:last-child {
+  border-right: 0;
+}
+@media (max-width: 1080px) {
+  .about-kpi-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-kpi-bar .about-kpi-card {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+@media (max-width: 760px) {
+  .about-kpi-bar {
+    grid-template-columns: 1fr;
+  }
+  .about-kpi-bar .about-kpi-card {
+    border-right: 0;
+  }
+  .about-kpi-bar .about-kpi-card:last-child {
+    border-bottom: 0;
+  }
 }
 .about-video-grid {
   display: grid;
