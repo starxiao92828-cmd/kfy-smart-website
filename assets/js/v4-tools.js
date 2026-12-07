@@ -260,4 +260,94 @@
     }
     renderCalc();
   }
+
+  // 8. Homepage Flagship Models Horizontal Auto Carousel
+  document.querySelectorAll('[data-v4-carousel]').forEach((wrap) => {
+    const track = wrap.querySelector('[data-carousel-track]');
+    const prevBtn = wrap.querySelector('[data-carousel-prev]');
+    const nextBtn = wrap.querySelector('[data-carousel-next]');
+    const dotsWrap = wrap.querySelector('[data-carousel-dots]');
+    const items = track ? [...track.querySelectorAll('.v4-carousel-item')] : [];
+    if (!track || !items.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+
+    const getStep = () => {
+      const first = items[0];
+      const style = window.getComputedStyle(track);
+      const gap = parseFloat(style.columnGap || style.gap || '20') || 20;
+      return (first ? first.getBoundingClientRect().width : 300) + gap;
+    };
+
+    const getVisibleCount = () => {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 1100) return 2;
+      return 4;
+    };
+
+    const getMaxIndex = () => Math.max(1, items.length - getVisibleCount());
+
+    if (dotsWrap) {
+      dotsWrap.replaceChildren(...items.map((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'v4-carousel-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Show model ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          track.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
+        });
+        return dot;
+      }));
+    }
+
+    const syncDots = () => {
+      if (!dotsWrap) return;
+      const step = getStep();
+      const activeIdx = Math.min(items.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+      dotsWrap.querySelectorAll('.v4-carousel-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    };
+
+    const go = (dir) => {
+      const step = getStep();
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (dir > 0) {
+        if (track.scrollLeft >= maxScroll - 8) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      } else if (track.scrollLeft <= 8) {
+        track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => go(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', syncDots, { passive: true });
+    window.addEventListener('resize', () => {
+      if (getMaxIndex() >= 0) syncDots();
+    });
+
+    const stopAuto = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    const startAuto = () => {
+      if (prefersReducedMotion || timer) return;
+      timer = setInterval(() => go(1), 3800);
+    };
+
+    wrap.addEventListener('mouseenter', stopAuto);
+    wrap.addEventListener('mouseleave', startAuto);
+    wrap.addEventListener('focusin', stopAuto);
+    wrap.addEventListener('focusout', startAuto);
+    wrap.addEventListener('touchstart', stopAuto, { passive: true });
+
+    startAuto();
+  });
 })();

@@ -382,3 +382,77 @@ button, input, select, textarea { font: inherit; }
   }
   .floating-contact.open .floating-links { opacity: 1; pointer-events: auto; }
 }
+
+/* Flagship Models Horizontal Carousel */
+.v4-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.v4-carousel-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.v4-carousel-btn:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+.v4-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 60px) / 4);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
+}
+.v4-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.v4-carousel-item {
+  scroll-snap-align: start;
+}
+.v4-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.v4-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.v4-carousel-dot.active {
+  width: 24px;
+  background: #1d4ed8;
+}
+@media (max-width: 1100px) {
+  .v4-carousel-track {
+    grid-auto-columns: calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 640px) {
+  .v4-carousel-track {
+    grid-auto-columns: 86%;
+  }
+}

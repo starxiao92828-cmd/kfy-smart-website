@@ -235,7 +235,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261204-2">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-3">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -247,7 +247,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js"></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261204" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261207-3" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -836,7 +836,7 @@ function renderHomeSectionsBelowHero() {
     <div class="v4-grid-3">
       <article class="v4-card">
         <a class="v4-card-media cover" href="/products/adjustable-bed-bases/">
-          ${imgTag('/assets/images/about-v2/product-lines/adjustable-bed-bases-1600x1000.webp', 'Adjustable bed bases pillar')}
+          ${imgTag('/assets/images/products/applications/base-scene-flagship-surround.png', 'Adjustable bed bases real product lifestyle showcase')}
         </a>
         <div class="v4-card-body">
           <span class="v4-eyebrow">Pillar 01 · 24 Platforms</span>
@@ -875,12 +875,18 @@ function renderHomeSectionsBelowHero() {
       </article>
     </div>
 
-    <div style="margin-top:46px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div class="v4-carousel-wrap" data-v4-carousel style="margin-top:46px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
         <h3 style="margin:0;font-size:1.35rem;">Flagship &amp; High-Demand B2B Models</h3>
-        <a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/adjustable-bed-bases/">Filter All 38+ Platforms →</a>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="v4-carousel-controls" aria-label="Carousel controls">
+            <button type="button" class="v4-carousel-btn" data-carousel-prev aria-label="Previous models">←</button>
+            <button type="button" class="v4-carousel-btn" data-carousel-next aria-label="Next models">→</button>
+          </div>
+          <a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/adjustable-bed-bases/">Filter All 38+ Platforms →</a>
+        </div>
       </div>
-      <div class="v4-grid-4">
+      <div class="v4-carousel-track" data-carousel-track>
         ${[...featuredBases, ...featuredSmart].map((item) => {
           const isBase = ADJUSTABLE_BASES.includes(item);
           const href = isBase
@@ -888,7 +894,7 @@ function renderHomeSectionsBelowHero() {
             : item.code.startsWith('E')
             ? `/products/smart-beds/${item.slug}/`
             : `/products/smart-mattresses/${item.slug}/`;
-          return `<article class="v4-card">
+          return `<article class="v4-card v4-carousel-item">
             <a class="v4-card-media" href="${href}">${imgTag(item.heroImage, item.name)}</a>
             <div class="v4-card-body">
               <div class="v4-chip-row"><span class="v4-chip">${esc(item.code)}</span><span class="v4-chip v4-chip-bronze">${esc(item.tagline || item.segment || '2026 Platform')}</span></div>
@@ -899,6 +905,7 @@ function renderHomeSectionsBelowHero() {
           </article>`;
         }).join('\n        ')}
       </div>
+      <div class="v4-carousel-dots" data-carousel-dots aria-label="Carousel pagination"></div>
     </div>
   </div>
 </section>
