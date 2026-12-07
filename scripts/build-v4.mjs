@@ -2680,7 +2680,6 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
       </div>
       <div class="about-hero-visual">
         ${imgTag('/assets/images/about-v2/hero/about-real-showroom-demo.png', 'KFY SMART real studio demonstration of articulated adjustable bed base', { loading: 'eager' })}
-        <span class="about-hero-badge">Real Studio Sample · Live Articulation</span>
       </div>
     </div>
     <div class="about-kpi-bar">
