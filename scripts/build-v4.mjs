@@ -1673,6 +1673,156 @@ function buildBaseSpotlightConfig(b) {
   };
 }
 
+function buildSmartBedSpotlightConfig(b) {
+  const BED_SCENE_MAP = {
+    E5: '/assets/images/products/smart-beds/e5/scene-human.png',
+    E6: '/assets/images/products/applications/base-scene-flagship-surround.png',
+  };
+  const sceneImg = BED_SCENE_MAP[b.code] || b.gallery[2] || b.gallery[1] || '/assets/images/products/smart-beds/e5/scene-human.png';
+  const hasIntegralHeadboard = /E5/i.test(b.code);
+  const firstPack = b.packingRef[0] || { size: 'US & EU Sizing', carton: 'Confirmed per BOM' };
+  const lastPack = b.packingRef[b.packingRef.length - 1] || firstPack;
+
+  return {
+    code: b.code,
+    sceneImg,
+    sceneAlt: `${b.code} upholstered smart bed bedroom deployment scene`,
+    badge: `${b.code} 2mm Cold-Drawn Steel Smart Bed · Customizable Headboard & Smart Modules`,
+    scenarios: [
+      {
+        id: 'retail',
+        tabLabel: '01 · Furniture Retail & Showrooms',
+        eyebrow: 'Channel Fit · Showroom Displays',
+        title: `Turnkey Upholstered Smart Bed Program (${b.code})`,
+        desc: `Engineered around a 2 mm cold-drawn steel frame enclosed in tailored fabric upholstery, allowing mattress and furniture galleries to sell a complete smart bedroom suite.`,
+        bullets: [
+          b.frameStructure,
+          `Core standard functions: ${b.basicFunctions.join(', ')}`,
+          hasIntegralHeadboard ? 'Includes integral headboard design paired with upholstered bed surround' : 'Pairs with 10 tailored HB01–HB08 / CW012–CW014 headboard styles',
+        ],
+        tags: ['2mm Cold-Drawn Steel', 'Showroom Ready', 'Tailored Upholstery'],
+      },
+      {
+        id: 'hospitality',
+        tabLabel: '02 · Hospitality & Turnkey Suites',
+        eyebrow: 'Channel Fit · Boutique Hotels',
+        title: 'Elevated Guest Room Comfort & Aesthetic Match',
+        desc: `Ideal for upscale hotel suites, serviced apartments, and design-led hospitality projects seeking quiet electric back/leg articulation inside unified fabric finishes.`,
+        bullets: [
+          'Synchronized backrest and leg lifting with clean concealed steel undercarriage',
+          'Coordinates seamlessly with smart nightstands (wireless charging + ambient light)',
+          'Private-label fabric swatches and flame/compliance file review per market',
+        ],
+        tags: ['Hospitality Suites', 'Matching Nightstands', 'Private-Label OEM'],
+      },
+      {
+        id: 'modules',
+        tabLabel: '03 · Smart-Home & OEM Modules',
+        eyebrow: 'Customizable BOM · Electronics',
+        title: 'Expandable App, Voice & Wellness Controls',
+        desc: `Keep the core mechanical frame standardized across SKUs while specifying market-tier electronics, remotes, and comfort add-ons per order BOM.`,
+        bullets: [
+          `Optional modules: ${b.customizableOptions.slice(0, 4).join(', ')}`,
+          `Additional options: ${b.customizableOptions.slice(4).join(', ') || 'Anti-snore & custom handset finishes'}`,
+          '7 wireless/backlit remote families available with custom OEM logo printing',
+        ],
+        tags: ['App & Voice Optional', '7 Remote Series', 'Custom OEM BOM'],
+      },
+      {
+        id: 'packing',
+        tabLabel: '04 · Custom Sizing & Packing',
+        eyebrow: 'Export Logistics · 40HQ Coordination',
+        title: 'Multi-Market US & EU Footprints',
+        desc: `Supports standard EU and US dimensions with structured multi-carton export packing and mixed-SKU 40HQ loading coordination via KFY Group.`,
+        bullets: [
+          `${firstPack.size}: ${firstPack.carton}`,
+          `${lastPack.size}: ${lastPack.carton}`,
+          'MOQ typically from 20 units (~45-day production lead time subject to BOM freeze)',
+        ],
+        tags: [`${b.packingRef.length} Reference Sizes`, 'MOQ 20+ Units', '~45-Day Lead Time'],
+      },
+    ],
+  };
+}
+
+function buildSmartMattressSpotlightConfig(m) {
+  const MATTRESS_SCENE_MAP = {
+    W1: '/assets/images/products/applications/base-scene-foldable-ups.png',
+    W2: '/assets/images/products/applications/base-scene-european-slatted.png',
+    W3: '/assets/images/products/applications/base-scene-zero-clearance.png',
+    W4: '/assets/images/products/applications/base-scene-couples-split.png',
+    W5: '/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png',
+    W6: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    W7: '/assets/images/products/adjustable-bed-bases/hs101/scene.png',
+    W8: '/assets/images/products/smart-beds/e5/scene-human.png',
+  };
+  const sceneImg = MATTRESS_SCENE_MAP[m.code] || '/assets/images/products/applications/base-scene-flagship-surround.png';
+  const isCare = /care|assisted/i.test(m.segment) || /W4|W7|W8/i.test(m.code);
+  const firstPack = m.packingRef[0] || { size: 'Twin / Queen', carton: 'Rolled/compressed or flat-pack per BOM' };
+
+  return {
+    code: m.code,
+    sceneImg,
+    sceneAlt: `${m.code} smart mattress flexing smoothly on an adjustable bed base in a modern bedroom`,
+    badge: `${m.code} (${m.thickness} · ${m.firmness}) · Adjustable-Base Contour-Flex Smart Mattress`,
+    scenarios: [
+      {
+        id: 'base-pairing',
+        tabLabel: '01 · Adjustable Base Pairing',
+        eyebrow: 'Articulation Engineering · Zero Bunching',
+        title: `Calibrated for 0–65° / 0–42° Electric Elevation`,
+        desc: `${m.code} (${m.thickness}, ${m.firmness}) is structured around flexible foam/spring geometry (${m.materials}) so it tracks backrest and knee angles cleanly.`,
+        bullets: [
+          `Verified catalog spec: ${m.thickness} thickness · ${m.firmness} comfort feel`,
+          `Core composition: ${m.materials}`,
+          'Eliminates stiff sidewall buckling on foldable, zero-clearance, and surround bases',
+        ],
+        tags: [m.thickness, m.firmness, 'Adjustable-Base Matched'],
+      },
+      {
+        id: 'channel',
+        tabLabel: isCare ? '02 · Assisted Home Comfort' : '02 · Retail & Sleep Galleries',
+        eyebrow: isCare ? 'Channel Fit · Residential Care' : 'Channel Fit · Merchandising',
+        title: isCare ? 'Warm Residential Comfort Without Clinical Look' : `${m.segment} Floor & Bundle Assortment`,
+        desc: isCare
+          ? `Positioned for residential home comfort and assisted-living furniture channels without medical-device or clinical diagnosis claims.`
+          : `Gives retail mattress showrooms and DTC sleep brands a dedicated articulated mattress SKU to boost adjustable-base attach rates.`,
+        bullets: [
+          isCare ? 'Non-medical home-living convenience paired cleanly with Hi-Low & split bases' : 'Step-up Good / Better / Best assortment across W1–W8 thicknesses (8"–13")',
+          'Available for private-label knitted covers, custom border colors, and logo embroidery',
+          'Up to 10-year selected smart mattress warranty benchmark (confirmed per project)',
+        ],
+        tags: [m.segment, isCare ? 'Non-Medical Framing' : 'Bundle Attach Driver', 'Up to 10-Yr Ref.'],
+      },
+      {
+        id: 'modules',
+        tabLabel: '03 · Smart Function Modules',
+        eyebrow: '2026 Modular Add-Ons · BOM Confirmed',
+        title: `Catalog Feature Clues & Configurable Smart Options`,
+        desc: `Start from the pure mechanical flex core or layer on integrated electronics such as massage, cooling fabrics, sleep monitoring, or call alerts per project BOM.`,
+        bullets: [
+          ...m.listedFeatures.slice(0, 3),
+          'All electronics, Voice/App apps, and destination electrical files finalized per order BOM',
+        ],
+        tags: ['Modular Electronics', 'Private-Label Cover', '8 Add-On Family'],
+      },
+      {
+        id: 'packing',
+        tabLabel: '04 · Export Packing & MOQ',
+        eyebrow: 'Container Logistics · 40HQ Coordination',
+        title: 'Rolled/Compressed & Flat-Pack Export Supply',
+        desc: `Ship ${m.code} standalone in compressed/rolled export cartons or mix with adjustable bases and 25 cm companion cores in unified 40HQ container plans.`,
+        bullets: [
+          `Reference sizing: ${firstPack.size} — ${firstPack.carton}`,
+          'MOQ typically starts from 20 pcs with ~45-day standard production lead time',
+          'Supports US (Twin–Split King) & EU sizing with destination compliance file review',
+        ],
+        tags: ['Compressed / Rolled', 'MOQ 20+ Units', '40HQ Mixed Load'],
+      },
+    ],
+  };
+}
+
 function renderPdpEcosystem(category = 'Adjustable Bed Bases', idx = 0) {
   const remote = PDP_REMOTES[idx % PDP_REMOTES.length];
   const hb = PDP_HEADBOARDS[idx % PDP_HEADBOARDS.length];
@@ -1956,17 +2106,8 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
       { q: `Can dimensions and upholstery fabrics be customized on ${b.code}?`, a: `Yes. Custom dimensions, upholstery fabrics, colorways, private-label branding, and destination electrical/compliance documentation are confirmed during specification freeze.` },
     ];
 
-    const bedRemote = PDP_REMOTES[i % PDP_REMOTES.length];
-    const bedHb = PDP_HEADBOARDS[i % PDP_HEADBOARDS.length];
     const bedQc = PDP_FACTORY_QC[(i + 2) % PDP_FACTORY_QC.length];
-    const bedPrimaryScene = b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png';
-    const bedThumbs = [
-      { src: b.heroImage, alt: `${b.code} primary view` },
-      { src: bedPrimaryScene, alt: `${b.code} bedroom view` },
-      { src: bedHb.src, alt: `${b.code} compatible ${bedHb.label}` },
-      { src: bedRemote.src, alt: `${b.code} ${bedRemote.label}` },
-      { src: bedQc.src, alt: `${b.code} ${bedQc.alt}` },
-    ];
+    const bedThumbs = [];
 
     const bedSizesMap = {};
     const bedSizeList = [];
@@ -2029,7 +2170,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase({ code: b.code, category: 'Smart Beds', idx: i, primaryScene: bedPrimaryScene })}
+${renderPdpSceneSpotlight(buildSmartBedSpotlightConfig(b))}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
@@ -2129,23 +2270,8 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
       { q: `What warranty benchmark applies to KFY SMART smart mattresses?`, a: `Selected smart mattress programs reference up to a 10-year mattress warranty, with component-level terms (fabric, foam, motors, electronics) confirmed in writing per project.` },
     ];
 
-    const matBase = ADJUSTABLE_BASES[i % ADJUSTABLE_BASES.length];
     const matQc = PDP_FACTORY_QC[(i + 3) % PDP_FACTORY_QC.length];
-    const matExtraImgs = i < 4
-      ? [
-          { src: `/assets/images/products/smart-mattresses/w${i + 1}/main/kfy-smart-w${i + 1}-03-product-structure-1280.webp`, alt: `${m.code} multi-layer internal structure` },
-          { src: `/assets/images/products/smart-mattresses/w${i + 1}/main/kfy-smart-w${i + 1}-04-fabric-close-up-1280.webp`, alt: `${m.code} breathable knit fabric close-up` },
-        ]
-      : [
-          { src: matBase.heroImage, alt: `${m.code} compatible ${matBase.code} adjustable base` },
-          { src: '/assets/images/about-v2/product-lines/smart-mattresses-1600x1000.webp', alt: `${m.code} contour-flex sleep program` },
-        ];
-    const matThumbs = [
-      { src: m.heroImage, alt: `${m.code} product view` },
-      { src: m.sceneImage, alt: `${m.code} detail view` },
-      ...matExtraImgs,
-      { src: matQc.src, alt: `${m.code} ${matQc.alt}` },
-    ];
+    const matThumbs = [];
 
     const matSizesMap = {};
     const matSizeList = [];
@@ -2206,7 +2332,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase({ code: m.code, category: 'Smart Mattresses', idx: i, primaryScene: m.sceneImage, segment: m.segment })}
+${renderPdpSceneSpotlight(buildSmartMattressSpotlightConfig(m))}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
