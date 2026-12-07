@@ -3642,5 +3642,33 @@
   "/assets/images/products/applications/scene-hospitality.png": {
     "w": 1376,
     "h": 768
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/smart-beds/accessories/smart-nightstand-v2.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/applications/base-scene-foldable-ups.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/base-scene-european-slatted.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/base-scene-zero-clearance.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/base-scene-couples-split.png": {
+    "w": 1376,
+    "h": 768
+  },
+  "/assets/images/products/applications/base-scene-flagship-surround.png": {
+    "w": 1376,
+    "h": 768
   }
 }

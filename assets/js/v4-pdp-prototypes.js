@@ -50,4 +50,25 @@
 
     sync();
   });
+
+  document.querySelectorAll('[data-scene-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[data-scene-tab]')];
+    const panes = [...root.querySelectorAll('[data-scene-pane]')];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.sceneTab;
+        tabs.forEach((btn) => {
+          const isMatch = btn === tab;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        panes.forEach((pane) => {
+          const isMatch = pane.dataset.scenePane === key;
+          pane.classList.toggle('active', isMatch);
+          pane.hidden = !isMatch;
+        });
+      });
+    });
+  });
 })();

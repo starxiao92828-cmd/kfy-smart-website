@@ -1345,13 +1345,19 @@ ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 }
 
 // 3. BUILD ALL 38 PRODUCT DETAIL PAGES
-const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261204-2">';
-const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261204-2" defer></script>';
+const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261207-2">';
+const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261207-2" defer></script>';
 
 function renderPdpGallery(mainImg, mainAlt, thumbs) {
+  if (!thumbs || thumbs.length <= 1) {
+    return `<div data-v4-gallery>
+  <div class="v4-gallery-stage">${imgTag(mainImg, mainAlt, { cls: 'active', loading: 'eager' }).replace('<img ', '<img data-gallery-main ')}</div>
+</div>`;
+  }
+  const thumbCls = thumbs.length <= 3 ? 'pdp-gallery-thumbs-3' : 'pdp-gallery-thumbs-5';
   return `<div data-v4-gallery>
   <div class="v4-gallery-stage">${imgTag(mainImg, mainAlt, { cls: 'active', loading: 'eager' }).replace('<img ', '<img data-gallery-main ')}</div>
-  <div class="pdp-gallery-thumbs-5">
+  <div class="${thumbCls}">
     ${thumbs.map((t, idx) => `<button type="button" class="v4-thumb${idx === 0 ? ' active' : ''}" data-gallery-thumb data-src="${esc(t.src)}" data-alt="${esc(t.alt)}">${imgTag(t.src, t.alt, { loading: 'eager' })}</button>`).join('\n    ')}
   </div>
 </div>`;
@@ -1486,6 +1492,187 @@ function renderPdpScenesShowcase(opts) {
 </section>`;
 }
 
+function renderPdpSceneSpotlight({ code, sceneImg, sceneAlt, badge, scenarios }) {
+  return `<section class="v4-section v4-section-white" id="scenes-applications">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">Lifestyle Scene &amp; Channel Applications</span>
+      <h2>Real-World Deployment Scenarios for ${esc(code)}</h2>
+      <p>One signature human-in-room lifestyle environment paired with verified B2B commercial and residential application profiles.</p>
+    </div>
+    <div class="pdp-scene-spotlight">
+      <div class="pdp-scene-spotlight-media">
+        ${imgTag(sceneImg, sceneAlt)}
+        ${badge ? `<div class="pdp-scene-spotlight-badge">${esc(badge)}</div>` : ''}
+      </div>
+      <div class="pdp-scene-tabs-panel" data-scene-tabs>
+        <div class="pdp-scene-tab-list" role="tablist" aria-label="${esc(code)} Application Scenarios">
+          ${scenarios.map((s, idx) => `<button type="button" class="pdp-scene-tab-btn${idx === 0 ? ' active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-scene-tab="${esc(s.id)}">${esc(s.tabLabel)}</button>`).join('\n          ')}
+        </div>
+        ${scenarios.map((s, idx) => `<div class="pdp-scene-tab-pane${idx === 0 ? ' active' : ''}" role="tabpanel" data-scene-pane="${esc(s.id)}"${idx === 0 ? '' : ' hidden'}>
+          <span class="v4-eyebrow">${esc(s.eyebrow)}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.desc)}</p>
+          <ul class="pdp-bullets">
+            ${s.bullets.map((pt) => `<li>${esc(pt)}</li>`).join('\n            ')}
+          </ul>
+          <div class="pdp-scene-meta-tags">
+            ${s.tags.map((tg) => `<span>${esc(tg)}</span>`).join('')}
+          </div>
+        </div>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function buildBaseSpotlightConfig(b) {
+  const BASE_SCENE_MAP = {
+    BF111: '/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png',
+    BC101: '/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png',
+    BC201: '/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png',
+    GF105: '/assets/images/products/applications/base-scene-foldable-ups.png',
+    D401: '/assets/images/products/applications/base-scene-foldable-ups.png',
+    D402: '/assets/images/products/applications/base-scene-foldable-ups.png',
+    D701: '/assets/images/products/applications/base-scene-foldable-ups.png',
+    GF202: '/assets/images/products/applications/base-scene-european-slatted.png',
+    BF201: '/assets/images/products/applications/base-scene-european-slatted.png',
+    D705: '/assets/images/products/applications/base-scene-european-slatted.png',
+    BF105: '/assets/images/products/applications/base-scene-zero-clearance.png',
+    BF109: '/assets/images/products/applications/base-scene-zero-clearance.png',
+    BF301: '/assets/images/products/applications/base-scene-couples-split.png',
+    BF501: '/assets/images/products/applications/base-scene-couples-split.png',
+    HS101: '/assets/images/products/adjustable-bed-bases/hs101/scene.png',
+    HS301: '/assets/images/products/adjustable-bed-bases/hs101/scene.png',
+    D704: '/assets/images/products/adjustable-bed-bases/hs101/scene.png',
+    LS201: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    LS301: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    D702: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    D703: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    D801: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    D802: '/assets/images/products/applications/base-scene-flagship-surround.png',
+    SS301: '/assets/images/products/applications/base-scene-flagship-surround.png',
+  };
+
+  const sceneImg = BASE_SCENE_MAP[b.code] || '/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png';
+  const isCare = /HS101|HS301|D704/i.test(b.code);
+  const isSplit = /BF501/i.test(b.code);
+  const isStorage = /D801/i.test(b.code);
+  const isIndustrial = b.seriesGroup === 'industrial';
+
+  const txl = isIndustrial ? (b.sizes.find((s) => s.size === 'Twin XL') || b.sizes[0]) : null;
+  const queen = isIndustrial ? (b.sizes.find((s) => s.size === 'Queen') || b.sizes[b.sizes.length - 1]) : null;
+  const variantCount = !isIndustrial && Array.isArray(b.variants) ? b.variants.length : 0;
+  const firstVariant = variantCount ? b.variants[0] : null;
+  const topVariant = variantCount ? b.variants[variantCount - 1] : null;
+
+  const loadBullet = isIndustrial && txl && queen
+    ? `${txl.size}: ${txl.packing} (${txl.qty40HQ} pcs/40HQ) · ${queen.size}: ${queen.packing} (${queen.qty40HQ} pcs/40HQ)`
+    : `${variantCount} configurable sub-tiers from ${firstVariant?.code || b.code} (${firstVariant?.motorSpec || b.angles}) up to ${topVariant?.code || b.code}`;
+
+  const tab1 = b.upsReady
+    ? {
+        id: 'channel-primary',
+        tabLabel: '01 · E-Commerce & DTC',
+        eyebrow: 'Channel Fit · Parcel Shipping',
+        title: `Courier-Ready Carton Logistics for ${b.code}`,
+        desc: `Engineered for Amazon, Wayfair, and DTC sleep brands seeking compact carton geometry and lower outbound parcel surcharges.`,
+        bullets: [
+          loadBullet,
+          b.foldable ? 'Foldable steel structure sets up quickly in apartment bedrooms without heavy tools' : 'Structured deck engineered for straightforward two-person home assembly',
+          `Pairs cleanly with rolled 25 cm or 10"–12" adjustable-ready mattresses`,
+        ],
+        tags: ['UPS / FedEx Ready', b.max40HQ ? `Up to ${b.max40HQ} / 40HQ` : `${b.motors}-Motor Series`, 'DTC Unboxing'],
+      }
+    : isCare
+      ? {
+          id: 'channel-primary',
+          tabLabel: '01 · Aging-in-Place & Care',
+          eyebrow: 'Channel Fit · Residential Care Comfort',
+          title: `Warm Non-Clinical Assisted Comfort with ${b.code}`,
+          desc: `Designed for senior living, home-care furniture dealers, and residential mobility upgrades without harsh hospital aesthetics.`,
+          bullets: [
+            loadBullet,
+            `${b.motors}-motor actuation supporting ${b.angles} for easier getting in, out, and caregiving reach`,
+            'Available with hand rails, casters, backup battery options, and intuitive handset presets',
+          ],
+          tags: ['Home Comfort Spec', `${b.motors}-Motor Lift`, 'Non-Clinical Aesthetic'],
+        }
+      : {
+          id: 'channel-primary',
+          tabLabel: '01 · Retail & Flagship Suites',
+          eyebrow: 'Channel Fit · Brick-and-Mortar & Turnkey',
+          title: `${b.tier} Display Program`,
+          desc: `Built for furniture chains, specialty mattress galleries, and boutique hospitality suites seeking ${b.motors}-motor performance and high retail margins.`,
+          bullets: [
+            loadBullet,
+            `Articulation profile: ${b.angles} with quiet actuator operation`,
+            'Supports private-label carton artwork, embroidered decks, and custom handset branding',
+          ],
+          tags: [b.tier, `${b.motors}-Motor`, 'Private-Label OEM'],
+        };
+
+  const tab2 = {
+    id: 'mattress-pairing',
+    tabLabel: '02 · Mattress & Frame Fit',
+    eyebrow: 'System Compatibility · Mattress + Base',
+    title: 'Pairs with Standard Foam, Hybrid & Pocket-Spring Mattresses',
+    desc: `Place an ordinary flexible mattress directly atop the ${b.code} deck and use the wireless remote to turn any bedroom setup into a responsive smart bed.`,
+    bullets: [
+      b.zeroClearance
+        ? 'Zero-clearance chassis sits flush atop existing wooden platform frames without under-bed interference'
+        : isStorage
+          ? 'Electric storage lift raises the full articulated platform for full under-bed storage access'
+          : 'Foot mattress retainer bar keeps 8"–13" foam and hybrid mattresses anchored at every angle',
+      'Matches KFY SMART W1–W8 smart mattresses and 25 cm companion cores in 40HQ mixed loads',
+      'Optional HB01–HB08 / CW012–CW014 headboard brackets and multi-height legs',
+    ],
+    tags: [b.zeroClearance ? 'Zero-Clearance' : 'Retainer Bar Included', '8"–13" Mattress Fit', 'Headboard Brackets'],
+  };
+
+  const tab3 = {
+    id: 'apartments-hospitality',
+    tabLabel: isCare ? '03 · Home Bedroom Integration' : isSplit ? '03 · Couples & Master Suites' : '03 · Apartments & Suites',
+    eyebrow: isSplit ? 'Channel Fit · Independent Dual Zones' : 'Channel Fit · Bedroom & Logistics',
+    title: isSplit
+      ? 'Independent Left & Right Head Control for Couples'
+      : isStorage
+        ? 'Space-Saving Storage + Articulation for Urban Homes'
+        : `${b.foldable ? 'Foldable Access for Urban Apartments & Stairs' : 'Rigid Perimeter Stability for Primary Suites'}`,
+    desc: isSplit
+      ? `Allows one partner to elevate up to 60° for reading or anti-snore relief while the other rests flat—ideal for step-up couple retail floors.`
+      : `Combines clean bedroom proportions with practical delivery and installation across residential apartments, furnished rentals, and suites.`,
+    bullets: [
+      b.foldable ? 'Foldable chassis passes easily through narrow hallways, elevators, and staircases' : 'Continuous surround/perimeter chassis reinforces deck stability across full-width sleeping',
+      `Standard highlights: ${(b.standardFeatures || (firstVariant ? firstVariant.features : [])).slice(0, 3).join(', ')}`,
+      `Configurable upgrades: ${(b.optionalFeatures || ['USB (A+C / A+A)', 'LED Underbed Light', 'App / Bluetooth']).slice(0, 3).join(', ')}`,
+    ],
+    tags: [b.foldable ? 'Foldable Frame' : 'Surround Chassis', 'MOQ 20+ Units', '~45-Day Lead Time'],
+  };
+
+  const tab4 = {
+    id: 'remote-control',
+    tabLabel: '04 · Wireless Remote & Comfort',
+    eyebrow: 'End-User Experience · Daily Operation',
+    title: 'One-Touch Remote Control for Head, Foot & Preset Relief',
+    desc: `Simply lie back on the mattress and tap the handheld wireless remote to smoothly adjust ${b.angles}, Zero-Gravity, TV, or Flat positions.`,
+    bullets: [
+      `${b.motors}-motor synchronized and independent lifting without loud mechanical vibration`,
+      'Zero-Gravity, Anti-Snore, TV/Lounge, and One-Touch Flat presets (per confirmed remote BOM)',
+      '6-stage factory QC functional cycle check before KFY Group international dispatch',
+    ],
+    tags: ['Wireless Remote Control', b.angles, '6-Stage QC Checked'],
+  };
+
+  return {
+    code: b.code,
+    sceneImg,
+    sceneAlt: `Person relaxing on a standard white mattress atop the ${b.code} freestanding adjustable bed base using a wireless remote control`,
+    badge: `${b.code} Freestanding Base + Standard Mattress · ${b.motors}-Motor (${b.angles})`,
+    scenarios: [tab1, tab2, tab3, tab4],
+  };
+}
+
 function renderPdpEcosystem(category = 'Adjustable Bed Bases', idx = 0) {
   const remote = PDP_REMOTES[idx % PDP_REMOTES.length];
   const hb = PDP_HEADBOARDS[idx % PDP_HEADBOARDS.length];
@@ -1500,7 +1687,7 @@ function renderPdpEcosystem(category = 'Adjustable Bed Bases', idx = 0) {
   <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(remote.src, remote.label)}</div><div class="pdp-eco-body"><strong>${esc(remote.label)}</strong><span>Zero-G, TV, Anti-Snore &amp; custom OEM branding</span></div></article>
   <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(hb.src, hb.label)}</div><div class="pdp-eco-body"><strong>${esc(hb.label)}</strong><span>10 tailored headboard styles for retail bundles</span></div></article>
   ${card3}
-  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-beds/accessories/smart-nightstand.png', 'Smart bedside nightstand')}</div><div class="pdp-eco-body"><strong>Smart Nightstands</strong><span>Wireless charging &amp; ambient lighting match</span></div></article>
+  <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag('/assets/images/products/smart-beds/accessories/smart-nightstand-v2.png', 'Smart bedside nightstand with wireless charging')}</div><div class="pdp-eco-body"><strong>Smart Nightstands</strong><span>Wireless charging &amp; ambient lighting match</span></div></article>
 </div>`;
 }
 
@@ -1563,13 +1750,7 @@ function buildProductDetailPages() {
     const hbPick = PDP_HEADBOARDS[i % PDP_HEADBOARDS.length];
     const qcPick = PDP_FACTORY_QC[i % PDP_FACTORY_QC.length];
     const ch3Img = PDP_FACTORY_QC[(i + 1) % PDP_FACTORY_QC.length];
-    const thumbs = [
-      { src: b.heroImage, alt: `${b.code} product view` },
-      { src: b.sceneImage, alt: `${b.code} bedroom scene` },
-      { src: remotePick.src, alt: `${b.code} ${remotePick.label}` },
-      { src: hbPick.src, alt: `${b.code} compatible ${hbPick.label}` },
-      { src: qcPick.src, alt: `${b.code} ${qcPick.alt}` },
-    ];
+    const thumbs = [];
 
     const maxBarQty = isIndustrial ? Math.max(...b.sizes.map((s) => s.qty40HQ), 1) : 1;
     const chapterDarkHtml = isIndustrial
@@ -1696,7 +1877,7 @@ function buildProductDetailPages() {
     </div>
   </div>
 </section>
-${renderPdpScenesShowcase({ code: b.code, category: 'Adjustable Bed Bases', idx: i, primaryScene: b.sceneImage, upsReady: b.upsReady, motors: b.motors })}
+${renderPdpSceneSpotlight(buildBaseSpotlightConfig(b))}
 ${chapterDarkHtml}
 <section class="v4-section v4-section-white">
   <div class="v4-container">
