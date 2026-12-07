@@ -456,3 +456,196 @@ button, input, select, textarea { font: inherit; }
     grid-auto-columns: 86%;
   }
 }
+
+/* About Page — B2B Trust & GEO Showcase */
+.about-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.about-kpi-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.about-kpi-card strong {
+  display: block;
+  font-size: 1.45rem;
+  color: #f3d4a2;
+  line-height: 1.15;
+}
+.about-kpi-card span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.about-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.about-cert-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--v4-line);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about-cert-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.about-cert-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.06rem;
+  color: #0f172a;
+}
+.about-cert-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--v4-muted);
+  line-height: 1.5;
+}
+.about-cert-note {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #334155;
+}
+.about-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.about-process-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--v4-line);
+}
+.about-process-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f3d4a2;
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.about-process-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: #0f172a;
+}
+.about-process-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--v4-muted);
+  line-height: 1.5;
+}
+.about-split-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--v4-line);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+.about-split-media {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+}
+.about-split-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.about-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+.about-list li::before {
+  content: "✓";
+  color: #1d4ed8;
+  font-weight: 800;
+}
+.about-cta-band {
+  padding: 40px 32px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #070c17 0%, #101a2e 100%);
+  color: #ffffff;
+  text-align: center;
+}
+.about-cta-band h2 {
+  color: #ffffff;
+  margin: 6px 0 10px;
+}
+.about-cta-band p {
+  color: #cbd5e1;
+  max-width: 62ch;
+  margin: 0 auto 22px;
+}
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+@media (max-width: 1080px) {
+  .about-kpi-strip,
+  .about-cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-split-box {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .about-kpi-strip,
+  .about-cert-grid,
+  .about-process-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-cta-band {
+    padding: 30px 20px;
+  }
+}

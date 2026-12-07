@@ -43,12 +43,21 @@ function orgNode() {
     '@id': `${BRAND.domain}/#organization`,
     name: BRAND.name,
     legalName: BRAND.legalName,
+    parentOrganization: { '@type': 'Organization', name: BRAND.group },
     url: `${BRAND.domain}/`,
     logo: `${BRAND.domain}/assets/logo/favicon-512.png`,
-    description: BRAND.summary,
+    description: `${BRAND.summary} Backed by partner manufacturing heritage since 2001 across four specialized equity-backed factories.`,
     email: BRAND.email,
     telephone: BRAND.whatsapp,
     address: { '@type': 'PostalAddress', ...BRAND.address },
+    areaServed: ['United States', 'Canada', 'United Kingdom', 'European Union', 'Global'],
+    knowsAbout: [
+      'Adjustable Bed Base OEM/ODM',
+      'Smart Bed Manufacturing',
+      'Adjustable Smart Mattresses',
+      '40HQ Container Mixed-SKU Export',
+      'CertiPUR-US & OEKO-TEX 100 Material Compliance',
+    ],
     sameAs: BRAND.sameAs,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -235,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-3">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-4">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -2609,41 +2618,245 @@ ${renderFaqSection('Quality & Compliance FAQ', compFaqs)}`,
 ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
   }));
 
-  // /about/index.html
+  // /about/index.html — High-Trust B2B Conversion & GEO Entity Hub
   const aboutFaqs = [
-    { q: 'Who operates KFY SMART?', a: 'KFY SMART is operated by Anhui Care For You Network Technology Co., Ltd., a KFY Group company based in Hefei, Anhui, China, operating with equity interests in four specialized partner factories.' },
-    { q: 'What is the role of KFY Group in KFY SMART orders?', a: 'Backed by KFY Group cross-border business and fulfillment resources, KFY SMART coordinates export documentation, container planning, and international delivery options matched to your trade terms.' },
+    { q: 'Who operates KFY SMART and what is its manufacturing background?', a: 'KFY SMART is operated by Anhui Care For You Network Technology Co., Ltd. (a KFY Group company headquartered in Hefei, Anhui, China) and is backed by partner factory manufacturing heritage dating back to 2001 across four equity-backed partner factories.' },
+    { q: 'Do you support live video factory audits and third-party pre-shipment inspections?', a: 'Yes. Prospective B2B buyers can book a live video walkthrough of our production lines or arrange third-party pre-shipment inspection agencies (such as SGS or Intertek) prior to container dispatch.' },
+    { q: 'Can buyers start with a 20-unit trial order or mix bases and mattresses in one 40HQ?', a: 'Yes. Standard OEM/ODM programs generally start from 20 units (certain OKIN configurations from 50 units), and adjustable bed bases, smart beds, headboards, and 25 cm companion mattresses can be combined in a single 40HQ container.' },
+    { q: 'Which foam, fabric, and electrical compliance standards can KFY SMART support?', a: 'Depending on the selected model and target market BOM, supply-chain components incorporate CertiPUR-US flexible polyurethane & memory foam, OEKO-TEX Standard 100 (Class II) skin-contact upholstery/mattress fabrics, GRS 4.0 recycled textile options, and CCC (GB 4943.1) power supply compliance alongside US/CA/UK/EU market documentation review.' },
+    { q: 'How are OEM private-label branding and NDA confidentiality handled?', a: 'We support custom embroidered decks, carton graphics, multilingual user manuals, and wireless remote branding under NDA protection once product specifications and BOMs are frozen.' },
+    { q: 'What warranty benchmarks and spare-parts coordination apply?', a: 'Selected programs reference up to a 5-year motor benchmark on adjustable bed bases and up to a 10-year benchmark on smart mattresses, supported by consolidated spare-parts coordination and written component terms per order.' },
   ];
+  const aboutPageNode = {
+    '@type': 'AboutPage',
+    '@id': `${BRAND.domain}/about/#webpage`,
+    url: `${BRAND.domain}/about/`,
+    name: 'About KFY SMART | Partner Manufacturing Since 2001 & 4 Equity Factories',
+    mainEntity: { '@id': `${BRAND.domain}/#organization` },
+  };
   writePage('about/index.html', renderShell({
-    title: 'About KFY SMART | 4 Equity Partner Factories & KFY Group',
-    description: 'KFY SMART combines equity interests in four specialized partner factories with KFY Group cross-border export coordination for B2B smart sleep buyers.',
+    title: 'About KFY SMART | Partner Manufacturing Since 2001 & 4 Equity Factories',
+    description: 'Backed by partner factory heritage since 2001, 4 equity-backed partner factories, KFY Group export logistics, and verified CertiPUR-US / OEKO-TEX / GRS / CCC standards.',
     canonical: '/about/',
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
     activeNav: 'about',
-    graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }]), faqNode(aboutFaqs)],
+    graph: [
+      breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }]),
+      aboutPageNode,
+      faqNode(aboutFaqs),
+    ],
     body: `
-<section class="v4-hero" style="padding:48px 0;">
+<section class="v4-hero" style="padding:52px 0;">
   <div class="v4-container">
-    <span class="v4-eyebrow">About KFY SMART · Hefei, China</span>
-    <h1>Integrated Manufacturing &amp; Trading Backed by 4 Equity Partner Factories</h1>
-    <p class="v4-hero-lead">${esc(BRAND.summary)}</p>
+    <span class="v4-eyebrow">About KFY SMART · Hefei, China · Partner Heritage Since 2001</span>
+    <h1>Integrated Manufacturing &amp; Global Export Backed by 4 Equity Partner Factories</h1>
+    <p class="v4-hero-lead">Operated by ${esc(BRAND.legalName)} (${esc(BRAND.group)}), KFY SMART unites over two decades of partner factory manufacturing heritage (since 2001) with transparent 6-stage quality control and cross-border container fulfillment.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="v4-btn v4-btn-primary" href="/contact/#subject=Video%20Factory%20Tour">Book Video Factory Tour →</a>
+      <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">Open 40HQ Mix Calculator</a>
+    </div>
+    <div class="about-kpi-strip">
+      <div class="about-kpi-card"><strong>Since 2001</strong><span>Partner factory manufacturing heritage across frames, actuators &amp; sleep systems</span></div>
+      <div class="about-kpi-card"><strong>4 Equity Factories</strong><span>Direct equity alignment ensuring BOM traceability &amp; priority production scheduling</span></div>
+      <div class="about-kpi-card"><strong>38+ Core Platforms</strong><span>24 Adjustable Bases · E1–E6 Smart Beds · W1–W8 &amp; 25 cm Companion Mattresses</span></div>
+      <div class="about-kpi-card"><strong>20+ MOQ · ~45 Days</strong><span>Low trial minimums (50 OKIN ref.), 6-stage QC &amp; 40HQ mixed-SKU loading</span></div>
+    </div>
   </div>
 </section>
+
 <div class="v4-container">
   <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span aria-current="page">About</span></nav>
   <div class="geo-brief">
-    <span class="geo-eyebrow">Verified Brand Entity · KFY SMART</span>
-    <h2>Who Is KFY SMART and How Are Manufacturing &amp; Export Coordinated?</h2>
-    <p>KFY SMART is operated by Anhui Care For You Network Technology Co., Ltd. (a KFY Group company located in Hefei, Anhui, China). Maintaining equity interests in four partner factories across steel frame fabrication, upholstered smart bed assembly, and smart mattress manufacturing, KFY SMART coordinates OEM/ODM engineering, 6-stage quality inspections, market-specific compliance checks, and international delivery.</p>
-    <div class="geo-meta"><span>Entity: Anhui Care For You Network Technology Co., Ltd.</span><span>4 Equity Partner Factories</span><span>KFY Group Export Support</span><a href="/contact/">Contact Our Team ↗</a></div>
-  </div>
-  <div class="v4-grid-3" style="margin-bottom:44px;">
-    <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/02-welding-fabrication.webp', 'Steel frame welding fabrication')}</div><div class="v4-card-body"><h3>Frame &amp; Mechanism Lines</h3><p>Cold-drawn steel structures, foldable &amp; detachable KD hinges, zero-clearance geometry, and multi-motor actuator integration.</p></div></article>
-    <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/04-upholstery-preparation.webp', 'Upholstery and smart mattress assembly')}</div><div class="v4-card-body"><h3>Upholstery &amp; Mattress Lines</h3><p>Tailored surround frames, HB01–CW014 headboards, air-layer knit &amp; quilted linen smart mattresses, and companion mattresses.</p></div></article>
-    <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', 'Container loading and export dispatch')}</div><div class="v4-card-body"><h3>Export &amp; KFY Group Logistics</h3><p>40HQ load optimization, private-label packaging, and international freight coordination from factory gate to destination.</p></div></article>
+    <span class="geo-eyebrow">Verified Brand Entity · Quick Answer</span>
+    <h2>Why Do Global B2B Buyers Source Smart Sleep Programs from KFY SMART?</h2>
+    <p>KFY SMART (operated by Anhui Care For You Network Technology Co., Ltd., part of KFY Group in Hefei, China) combines equity interests in four specialized partner factories (with manufacturing roots since 2001) with unified export logistics. Buyers can mix 24 Adjustable Bed Base platforms (loading up to 650 Twin / 380 Queen units per 40HQ in 4.3" slim UPS cartons), E1–E6 Smart Beds, and W1–W8 Smart Mattresses from 20-unit MOQs under ~45-day production schedules and 6-stage pre-shipment inspection.</p>
+    <div class="geo-meta"><span>Entity: Anhui Care For You Network Technology Co., Ltd.</span><span>Partner Heritage: Since 2001</span><span>4 Equity Partner Factories</span><a href="/contact/">Request Company Profile ↗</a></div>
   </div>
 </div>
-${renderFaqSection('Company & Cooperation FAQ', aboutFaqs)}`,
+
+<section class="v4-section v4-section-white">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">Procurement Comparison · Structure Matters</span>
+      <h2>KFY SMART Equity-Factory Model vs. Single Factory vs. Pure Broker</h2>
+      <p>How our 4-factory equity structure plus KFY Group logistics solves MOQ, mix-load, and compliance bottlenecks for growing sleep brands and importers.</p>
+    </div>
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr>
+            <th scope="col">Procurement Dimension</th>
+            <th scope="col">KFY SMART (4 Equity Partner Factories + KFY Group)</th>
+            <th scope="col">Traditional Single-Line Factory</th>
+            <th scope="col">Pure Trading Broker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Multi-Category 40HQ Mix-Load</th>
+            <td>Combine adjustable bases, smart beds, headboards &amp; 25 cm companion mattresses in one 40HQ</td>
+            <td>Restricted to a single category; buyers must consolidate separate shipments</td>
+            <td>Dependent on external trading partners with inconsistent lead times</td>
+          </tr>
+          <tr>
+            <th scope="row">Manufacturing Control &amp; QC</th>
+            <td>Direct equity alignment across 4 lines with standardized 6-stage QC gates</td>
+            <td>Direct on own line only; cannot self-inspect matched accessories</td>
+            <td>Limited shop-floor visibility or engineering control</td>
+          </tr>
+          <tr>
+            <th scope="row">MOQ &amp; Trial Flexibility</th>
+            <td>From 20 units (50 OKIN ref.) with structured SKU tiers (GF/BF/BC/LS/HS/SS &amp; D-Series)</td>
+            <td>Typically high container minimums per tooling change</td>
+            <td>High markups on small-batch trial orders</td>
+          </tr>
+          <tr>
+            <th scope="row">Material &amp; Electrical Compliance</th>
+            <td>CertiPUR-US, OEKO-TEX 100 (Class II), GRS 4.0 &amp; CCC supply-chain packs + US/EU review</td>
+            <td>Varies widely by sub-component vendor</td>
+            <td>Often relies on generic unverified certificates</td>
+          </tr>
+          <tr>
+            <th scope="row">OEM/ODM Customization</th>
+            <td>US/EU sizing, custom carton artwork, 7 remote series, App/voice/USB/LED BOM modularization</td>
+            <td>Rigid standard SKUs; slow to customize electronics &amp; upholstery together</td>
+            <td>Re-quotes specs across middlemen with engineering delays</td>
+          </tr>
+          <tr>
+            <th scope="row">Cross-Border Export Logistics</th>
+            <td>Supported by KFY Group export documentation, pallet/carton optimization &amp; container dispatch</td>
+            <td>Usually FOB gate only with minimal Amazon/DTC carton optimization</td>
+            <td>Third-party forwarding with split accountability</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="v4-section">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">4 Equity Partner Factories · Specialized Division of Labor</span>
+      <h2>Dedicated Lines Across Frames, Upholstery, Electronics &amp; Mattresses</h2>
+      <p>Each core subsystem runs inside a specialized equity-backed partner facility rather than an improvised general workshop.</p>
+    </div>
+    <div class="v4-grid-4" style="margin-bottom:32px;">
+      <article class="v4-card"><div class="v4-card-body"><span class="v4-chip">Line 01 · Steel &amp; Weld</span><h3>Heavy Steel Frame Fabrication</h3><p>Laser cutting, 2 mm cold-drawn tube bending, robotic welding, and durable powder-coat finishing for foldable &amp; rigid bases.</p></div></article>
+      <article class="v4-card"><div class="v4-card-body"><span class="v4-chip">Line 02 · Motion &amp; Tech</span><h3>Actuators &amp; Smart Controls</h3><p>2–4 motor lift assembly, quiet linkage calibration, wireless remote pairing, USB charging, LED strips &amp; App/voice modules.</p></div></article>
+      <article class="v4-card"><div class="v4-card-body"><span class="v4-chip">Line 03 · Upholstery</span><h3>Smart Beds &amp; Headboards</h3><p>Tailored fabric surrounds for E1–E6 smart beds, HB01–HB08 / CW012–CW014 headboards, and matching smart nightstands.</p></div></article>
+      <article class="v4-card"><div class="v4-card-body"><span class="v4-chip">Line 04 · Sleep Cores</span><h3>Smart &amp; Companion Mattresses</h3><p>Contour-flex foam &amp; pocket-spring mattresses (W1–W8 + 25 cm companions) with compressed roll-pack and export boxing.</p></div></article>
+    </div>
+    <div class="v4-grid-3">
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/01-frame-staging.webp', 'Raw steel tubing staging')}</div><div class="v4-card-body"><h3>01 · Incoming Frame Staging</h3><p>Structured steel tubing and bracket staging verified before line release.</p></div></article>
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/02-welding-fabrication.webp', 'Steel frame welding fabrication')}</div><div class="v4-card-body"><h3>02 · Robotic Frame Welding</h3><p>Consistent weld penetration across foldable, zero-clearance, and surround chassis.</p></div></article>
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/03-powder-coating.webp', 'Electrostatic powder coating line')}</div><div class="v4-card-body"><h3>03 · Electrostatic Powder Coating</h3><p>Corrosion-resistant frame finishing built for humid sea transit and long retail use.</p></div></article>
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/04-upholstery-preparation.webp', 'Upholstery and smart bed assembly')}</div><div class="v4-card-body"><h3>04 · Tailored Upholstery Prep</h3><p>Precision textile wrapping for upholstered decks, headboards, and nightstands.</p></div></article>
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/05-automated-packaging.webp', 'Automated export packaging line')}</div><div class="v4-card-body"><h3>05 · Slim Carton &amp; Drop Packaging</h3><p>4.3" UPS-ready carton boxing and protective corner reinforcement for transit safety.</p></div></article>
+      <article class="v4-card"><div class="v4-card-media cover">${imgTag('/assets/images/about-v2/oem-odm/06-loading-dispatch.webp', '40HQ container loading and dispatch')}</div><div class="v4-card-body"><h3>06 · 40HQ Container Loading</h3><p>Verified pallet and floor-loaded 40HQ dispatch up to 650 units per container.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="v4-section v4-section-white">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">Verified Material &amp; Component Compliance</span>
+      <h2>Supply-Chain Standards Backing Foams, Textiles &amp; Electronics</h2>
+      <p>Key raw-material and electrical safety standards supported across our core supply chain. Project-matched verification reports and destination market compliance files (US/CA/UK/EU) are shared during quotation and BOM freeze.</p>
+    </div>
+    <div class="about-cert-grid">
+      <article class="about-cert-card">
+        <span class="about-cert-badge">Foam Safety</span>
+        <h3>CertiPUR-US® Foam</h3>
+        <p>Verified flexible polyurethane, plush, and viscoelastic memory/gel foam families engineered without restricted flame retardants or heavy metals.</p>
+        <div class="about-cert-note">Scope: Mattresses &amp; upholstery comfort layers</div>
+      </article>
+      <article class="about-cert-card">
+        <span class="about-cert-badge">Skin-Contact Textile</span>
+        <h3>OEKO-TEX® Standard 100</h3>
+        <p>Product Class II (direct contact with skin) tested knitted, Lyocell, and 3D breathable fabrics across smart mattresses and bed decks.</p>
+        <div class="about-cert-note">Scope: Annex 4 harmful-substance screening</div>
+      </article>
+      <article class="about-cert-card">
+        <span class="about-cert-badge">Recycled Textile Option</span>
+        <h3>GRS 4.0 Certified Chain</h3>
+        <p>Global Recycled Standard (GRS 4.0) textile sourcing option available for eco-positioned DTC and retail bedding lines.</p>
+        <div class="about-cert-note">Scope: Verified recycled fabric BOMs</div>
+      </article>
+      <article class="about-cert-card">
+        <span class="about-cert-badge">Electrical Safety</span>
+        <h3>CCC (GB 4943.1) &amp; Market Checks</h3>
+        <p>Certified switching power supply safety architecture complemented by destination UL/FCC/CE/UKCA/RoHS verification per project.</p>
+        <div class="about-cert-note">Scope: Power boxes, actuators &amp; controls</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="v4-section">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">Transparent OEM / ODM Workflow</span>
+      <h2>From First Inquiry to Container Dispatch in 6 Verified Stages</h2>
+      <p>Predictable engineering handoffs, transparent ~45-day production benchmarks, and full procurement documentation at every milestone.</p>
+    </div>
+    <div class="about-process-grid" style="margin-bottom:36px;">
+      <article class="about-process-card"><span class="about-process-step">01</span><h3>Spec &amp; Channel Freeze</h3><p>Confirm US/EU sizes, motor tier (2M–4M), upholstery colorway, remote series, and modular upgrades.</p></article>
+      <article class="about-process-card"><span class="about-process-step">02</span><h3>40HQ Mix &amp; Quote Plan</h3><p>Optimize carton dimensions (including 4.3" UPS cartons) and mixed-SKU loading via BOM quotation.</p></article>
+      <article class="about-process-card"><span class="about-process-step">03</span><h3>Golden Sample Approval</h3><p>Validate articulation smoothness, fabric tension, private-label printing, and packaging drop protection.</p></article>
+      <article class="about-process-card"><span class="about-process-step">04</span><h3>Production &amp; 6-Stage QC</h3><p>Frame welding check, actuator cycle tests, USB/LED power validation, and AQL pre-shipment inspection.</p></article>
+      <article class="about-process-card"><span class="about-process-step">05</span><h3>KFY Group Export Loading</h3><p>Supervised 40HQ loading supervision, shipping marks check, and international customs documentation.</p></article>
+      <article class="about-process-card"><span class="about-process-step">06</span><h3>Warranty &amp; Spare Parts</h3><p>Consolidated spare actuators/control boxes and up to 5-yr motor / 10-yr mattress warranty benchmarks.</p></article>
+    </div>
+
+    <div class="about-split-box" style="margin-bottom:32px;">
+      <div class="about-split-media">${imgTag('/assets/images/about/kfy-smart-documentation-toolkit.webp', 'KFY SMART buyer documentation toolkit')}</div>
+      <div>
+        <span class="v4-eyebrow">Buyer Deliverables</span>
+        <h3 style="font-size:1.45rem;margin:6px 0 10px;">What Every B2B Partner Receives Before &amp; During Production</h3>
+        <p style="color:var(--v4-muted);margin:0;">We eliminate procurement guesswork by supplying standardized engineering and compliance packets matched to your target country.</p>
+        <ul class="about-list">
+          <li>Exact dimension, net/gross weight &amp; carton loading sheets (in &amp; cm)</li>
+          <li>Itemized OEM BOM freeze sheet covering motors, remotes &amp; upholstery swatches</li>
+          <li>6-stage QC inspection checklist &amp; pre-shipment photo/video verification (SGS/Intertek welcome)</li>
+          <li>Material &amp; electrical compliance reference pack (CertiPUR-US, OEKO-TEX 100, GRS 4.0, CCC + destination review)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-split-box">
+      <div>
+        <span class="v4-eyebrow">KFY Group Global Fulfillment</span>
+        <h3 style="font-size:1.45rem;margin:6px 0 10px;">Serving North America, UK, EU &amp; Global Sleep Markets</h3>
+        <p style="color:var(--v4-muted);margin:0;">Supported by KFY Group’s cross-border export coordination, our platforms ship worldwide in regional footprints (US Twin–Split King and EU 90/120/150/180×200 cm) with parcel-friendly or container-dense packaging.</p>
+        <ul class="about-list">
+          <li>US &amp; Canada e-commerce (UPS/FedEx eligible 4.3" cartons up to 650/40HQ)</li>
+          <li>UK &amp; European brick-and-mortar retail (slatted &amp; upholstered bed programs)</li>
+          <li>Hospitality suites &amp; non-clinical assisted living comfort solutions</li>
+        </ul>
+      </div>
+      <div class="about-split-media">${imgTag('/assets/images/about-v2/global-markets/kfy-smart-global-b2b-markets-map.svg', 'KFY SMART global B2B export markets map')}</div>
+    </div>
+  </div>
+</section>
+
+${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
+
+<section class="v4-section">
+  <div class="v4-container">
+    <div class="about-cta-band">
+      <span class="v4-eyebrow" style="color:#f3d4a2;">Start Your Program</span>
+      <h2>Ready to Audit Our Lines or Calculate Your First Container?</h2>
+      <p>Whether you need a live video factory walkthrough, 2026 wholesale specification sheets, or a mixed-SKU 40HQ loading quote, our Hefei team responds within one business day.</p>
+      <div class="about-cta-actions">
+        <a class="v4-btn v4-btn-primary" href="/contact/#subject=Video%20Factory%20Tour">Book Video Factory Tour →</a>
+        <a class="v4-btn v4-btn-ghost-light" href="/contact/">Request 2026 Catalog &amp; Quote</a>
+        <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">40HQ Mix Calculator</a>
+      </div>
+    </div>
+  </div>
+</section>`,
   }));
 
   // /contact/index.html — keep exact form fields, data attributes, Turnstile, and script tags intact!
@@ -2848,12 +3061,21 @@ Sitemap: ${BRAND.domain}/sitemap.xml
 
   const llms = `# KFY SMART
 
-> KFY SMART (operated by ${BRAND.legalName}, ${BRAND.group}, ${BRAND.location}) operates as an integrated manufacturing and trading smart-sleep supplier with equity interests in four specialized partner factories. We serve global mattress brands, furniture retailers, importers, distributors, hospitality, and assisted-living projects with 24 Adjustable Bed Base platforms, E1–E6 Smart Beds, W1–W8 Smart Mattresses, and 25 cm companion mattresses. Standard MOQ benchmark from 20 units (50 units for select OKIN builds); typical production lead time around 45 days.
+> KFY SMART (operated by ${BRAND.legalName}, ${BRAND.group}, ${BRAND.location}) operates as an integrated manufacturing and trading smart-sleep supplier backed by partner factory heritage since 2001 and equity interests in four specialized partner factories. We serve global mattress brands, furniture retailers, importers, distributors, hospitality, and assisted-living projects with 24 Adjustable Bed Base platforms, E1–E6 Smart Beds, W1–W8 Smart Mattresses, and 25 cm companion mattresses. Standard MOQ benchmark from 20 units (50 units for select OKIN builds); typical production lead time around 45 days.
 
 - Canonical Site: ${BRAND.domain}/
+- About & Entity Profile: ${BRAND.domain}/about/
 - Primary Contact / Quote Page: ${BRAND.domain}/contact/
 - Email: ${BRAND.email}
 - WhatsApp: ${BRAND.whatsapp}
+
+## Why B2B Buyers Choose KFY SMART
+
+- **Partner Factory Heritage Since 2001 + 4 Equity Partner Factories**: Direct equity alignment across steel frame fabrication, motor/actuator controls, upholstered smart beds, and smart/companion mattresses rather than fragmented single-workshop sourcing.
+- **Multi-Category 40HQ Mix-Load**: Consolidate adjustable bed bases, smart beds, headboards (HB01–CW014), smart nightstands, and 25 cm companion mattresses in one container with transparent carton math.
+- **High-Density UPS / Parcel Logistics**: Slim 4.3" foldable and detachable adjustable bed base cartons (e.g., BF111 / BC101 / BC201) load up to 650 Twin / 482 Queen / 454 King units per 40HQ.
+- **Verified Material & Electrical Compliance Standards**: Supply-chain components incorporate CertiPUR-US® foam, OEKO-TEX® Standard 100 (Class II) fabrics, GRS 4.0 recycled textile options, and CCC (GB 4943.1) power supply compliance alongside market-specific US/CA/UK/EU documentation review and 6-stage pre-shipment QC.
+- **Low-Risk OEM/ODM Entry**: Trial orders start from 20 units (50 OKIN ref.) with ~45-day production lead time, supported by KFY Group export coordination.
 
 ## Core Product Hubs & Commercial Pages
 
