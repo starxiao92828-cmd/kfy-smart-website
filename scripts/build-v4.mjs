@@ -244,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-4">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-5">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -256,7 +256,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js"></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261207-3" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261207-5" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -2634,6 +2634,25 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
     name: 'About KFY SMART | Partner Manufacturing Since 2001 & 4 Equity Factories',
     mainEntity: { '@id': `${BRAND.domain}/#organization` },
   };
+  const aboutVideoNodes = [
+    {
+      '@type': 'VideoObject',
+      name: 'Adjustable Bed Base Assembly & Structure Walkthrough | KFY SMART',
+      description: 'Step-by-step look at frame deployment, dual-motor actuator installation, cable harness connections, and retainer bar mounting.',
+      thumbnailUrl: `${BRAND.domain}/images/news/adjustable-bed-base-assembly-guide-kfy-smart.webp`,
+      uploadDate: '2026-09-15',
+      duration: 'PT1M27S',
+      embedUrl: 'https://www.youtube-nocookie.com/embed/Of_X7q11ePI',
+    },
+    {
+      '@type': 'VideoObject',
+      name: 'Feature-Rich Adjustable Bed Base Live Demonstration | KFY SMART',
+      description: 'Real-person live demonstration of head and foot elevation, vibration massage, USB charging, and LED underbed lighting.',
+      thumbnailUrl: `${BRAND.domain}/images/news/feature-rich-adjustable-bed-base-video-kfy-smart.webp`,
+      uploadDate: '2026-09-15',
+      embedUrl: 'https://www.youtube-nocookie.com/embed/3Pg53YKyZYk',
+    },
+  ];
   writePage('about/index.html', renderShell({
     title: 'About KFY SMART | Partner Manufacturing Since 2001 & 4 Equity Factories',
     description: 'Backed by partner factory heritage since 2001, 4 equity-backed partner factories, KFY Group export logistics, and verified CertiPUR-US / OEKO-TEX / GRS / CCC standards.',
@@ -2643,17 +2662,25 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
     graph: [
       breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }]),
       aboutPageNode,
+      ...aboutVideoNodes,
       faqNode(aboutFaqs),
     ],
     body: `
 <section class="v4-hero" style="padding:52px 0;">
   <div class="v4-container">
-    <span class="v4-eyebrow">About KFY SMART · Hefei, China · Partner Heritage Since 2001</span>
-    <h1>Integrated Manufacturing &amp; Global Export Backed by 4 Equity Partner Factories</h1>
-    <p class="v4-hero-lead">Operated by ${esc(BRAND.legalName)} (${esc(BRAND.group)}), KFY SMART unites over two decades of partner factory manufacturing heritage (since 2001) with transparent 6-stage quality control and cross-border container fulfillment.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
-      <a class="v4-btn v4-btn-primary" href="/contact/#subject=Video%20Factory%20Tour">Book Video Factory Tour →</a>
-      <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">Open 40HQ Mix Calculator</a>
+    <div class="about-hero-split">
+      <div>
+        <span class="v4-eyebrow">About KFY SMART · Hefei, China · Partner Heritage Since 2001</span>
+        <h1>Integrated Manufacturing &amp; Global Export Backed by 4 Equity Partner Factories</h1>
+        <p class="v4-hero-lead">Operated by ${esc(BRAND.legalName)} (${esc(BRAND.group)}), KFY SMART unites over two decades of partner factory manufacturing heritage (since 2001) with transparent 6-stage quality control and cross-border container fulfillment.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+          <a class="v4-btn v4-btn-primary" href="/contact/#subject=Video%20Factory%20Tour">Book Video Factory Tour →</a>
+          <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">Open 40HQ Mix Calculator</a>
+        </div>
+      </div>
+      <div class="about-hero-visual">
+        ${imgTag('/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp', 'KFY SMART dark architectural showroom smart bed platform', { loading: 'eager' })}
+      </div>
     </div>
     <div class="about-kpi-strip">
       <div class="about-kpi-card"><strong>Since 2001</strong><span>Partner factory manufacturing heritage across frames, actuators &amp; sleep systems</span></div>
@@ -2758,7 +2785,45 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
   </div>
 </section>
 
-<section class="v4-section v4-section-white">
+<section class="v4-section v4-section-white" id="video-proof">
+  <div class="v4-container">
+    <div class="v4-section-head">
+      <span class="v4-eyebrow">Real Product &amp; Assembly Proof</span>
+      <h2>Watch Our Adjustable Bed Base Frame Assembly &amp; Live Functional Demo</h2>
+      <p>Inspect real steel frame construction, dual-motor actuator mounting, cable routing, and live articulation before booking your video factory audit.</p>
+    </div>
+    <div class="about-video-grid">
+      <article class="about-video-card">
+        <div class="about-video-stage" data-v4-video="Of_X7q11ePI" data-video-title="Adjustable Bed Base Assembly &amp; Structure Walkthrough">
+          <button type="button" class="about-video-poster" data-video-play aria-label="Play Adjustable Bed Base Assembly Guide Video">
+            ${imgTag('/images/news/adjustable-bed-base-assembly-guide-kfy-smart.webp', 'Adjustable bed base assembly guide video preview', { fallbackW: 1280, fallbackH: 720 })}
+            <span class="about-video-play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="about-video-body">
+          <span class="v4-eyebrow">Video 01 · Structure &amp; Assembly (1:27)</span>
+          <h3>Adjustable Bed Base Frame &amp; Actuator Assembly Guide</h3>
+          <p>Step-by-step walkthrough of frame unfolding, motor actuator mounting, control harness wiring, and mattress retainer bar installation.</p>
+        </div>
+      </article>
+      <article class="about-video-card">
+        <div class="about-video-stage" data-v4-video="3Pg53YKyZYk" data-video-title="Feature-Rich Adjustable Bed Base Live Demo">
+          <button type="button" class="about-video-poster" data-video-play aria-label="Play Feature-Rich Adjustable Bed Base Demo Video">
+            ${imgTag('/images/news/feature-rich-adjustable-bed-base-video-kfy-smart.webp', 'Feature-rich adjustable bed base live demo video preview', { fallbackW: 1280, fallbackH: 720 })}
+            <span class="about-video-play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="about-video-body">
+          <span class="v4-eyebrow">Video 02 · Live Product Demonstration</span>
+          <h3>Head &amp; Foot Articulation, Massage, USB &amp; LED Demo</h3>
+          <p>Real-person demonstration of backrest/foot elevation angles, optional vibration massage, dual USB charging ports, and underbed LED lighting.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="v4-section">
   <div class="v4-container">
     <div class="v4-section-head">
       <span class="v4-eyebrow">Verified Material &amp; Component Compliance</span>

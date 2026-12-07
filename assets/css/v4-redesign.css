@@ -649,3 +649,113 @@ button, input, select, textarea { font: inherit; }
     padding: 30px 20px;
   }
 }
+
+/* About Hero Split & Dual Video Proof */
+.about-hero-split {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 32px;
+  align-items: center;
+}
+.about-hero-visual {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+  aspect-ratio: 16 / 10;
+}
+.about-hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.about-video-card {
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--v4-line);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+.about-video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  overflow: hidden;
+}
+.about-video-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #0f172a;
+  cursor: pointer;
+  display: block;
+}
+.about-video-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.about-video-poster:hover img {
+  transform: scale(1.03);
+}
+.about-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(29, 78, 216, 0.92);
+  color: #ffffff;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.about-video-poster:hover .about-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #1d4ed8;
+}
+.about-video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.about-video-body {
+  padding: 18px 20px 20px;
+}
+.about-video-body h3 {
+  margin: 4px 0 6px;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+.about-video-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--v4-muted);
+  line-height: 1.5;
+}
+@media (max-width: 980px) {
+  .about-hero-split,
+  .about-video-grid {
+    grid-template-columns: 1fr;
+  }
+}

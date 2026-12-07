@@ -350,4 +350,21 @@
 
     startAuto();
   });
+
+  // 9. Click-to-Load YouTube Video Facade (About Page Proof)
+  document.querySelectorAll('[data-v4-video]').forEach((stage) => {
+    const btn = stage.querySelector('[data-video-play]');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const id = stage.dataset.v4Video;
+      const title = stage.dataset.videoTitle || 'KFY SMART Video';
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      stage.replaceChildren(iframe);
+    });
+  });
 })();
