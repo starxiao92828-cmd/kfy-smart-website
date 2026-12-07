@@ -13,7 +13,7 @@ import {
 } from '../data/v4-catalog.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-04';
+const TODAY = '2026-12-07';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
@@ -2654,7 +2654,7 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
     },
   ];
   writePage('about/index.html', renderShell({
-    title: 'About KFY SMART | Partner Manufacturing Since 2001 & 4 Equity Factories',
+    title: 'About KFY SMART | Manufacturing Since 2001 & 4 Factories',
     description: 'Backed by partner factory heritage since 2001, 4 equity-backed partner factories, KFY Group export logistics, and verified CertiPUR-US / OEKO-TEX / GRS / CCC standards.',
     canonical: '/about/',
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
@@ -3024,9 +3024,9 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261204-2">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-6">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261204-2');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261207-6');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
@@ -3038,7 +3038,9 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261204" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261207-5" defer></script>\n</body>');
+    } else {
+      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261207-5');
     }
 
     // Convert any leftover /contact/?product=... query links to hash links (zero query-param crawl variants!)
