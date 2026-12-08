@@ -244,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-6">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261208-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -3038,9 +3038,9 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261207-6">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261208-1">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261207-6');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261208-1');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
