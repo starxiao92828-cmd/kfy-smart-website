@@ -13,7 +13,7 @@ import {
 } from '../data/v4-catalog.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-07';
+const TODAY = '2026-12-08';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
@@ -121,11 +121,11 @@ function headerHtml(activeSection = '') {
           </a>
           <a class="v4-mega-card" href="/products/smart-beds/">
             <strong>Smart Beds (E1–E6 + Headboards)</strong>
-            <span>2mm Cold-Drawn Steel · Upholstered Headboards &amp; Remotes</span>
+            <span>Motorized 2mm Steel Frame + Regular Mattress &amp; Headboards</span>
           </a>
           <a class="v4-mega-card" href="/products/smart-mattresses/">
             <strong>Smart Mattresses (W1–W8 + Companion)</strong>
-            <span>10"–13" Integrated, Assisted Comfort &amp; 25cm Base Mattresses</span>
+            <span>Built-In Motor Mattresses (W1–W8) &amp; 25cm Base Mattresses</span>
           </a>
           <a class="v4-mega-card" href="/tools/container-calculator/">
             <strong>40HQ Container Mix-Load Calculator</strong>
@@ -863,7 +863,7 @@ function renderHomeSectionsBelowHero() {
         <div class="v4-card-body">
           <span class="v4-eyebrow">Pillar 02 · E1–E6 + Bedroom Suite</span>
           <h3>Smart Beds</h3>
-          <p>E1–E6 smart bed systems in 2 mm cold-drawn steel paired with HB01–HB08 / CW012–CW014 custom headboards, smart nightstands, and 7 remote series.</p>
+          <p>E1–E6 motorized 2 mm cold-drawn steel bed frames (adjustable-base mechanics built into a full bed chassis + regular/companion mattress) paired with HB01–CW014 headboards and smart nightstands.</p>
           <div class="v4-card-foot">
             <a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-beds/">Browse Smart Beds →</a>
           </div>
@@ -876,7 +876,7 @@ function renderHomeSectionsBelowHero() {
         <div class="v4-card-body">
           <span class="v4-eyebrow">Pillar 03 · W1–W8 + Companion</span>
           <h3>Smart Mattresses</h3>
-          <p>W1–W8 retail &amp; assisted-living smart mattresses (8"–13") alongside 25 cm herringbone spring &amp; memory foam companion mattresses and 8 modular upgrades.</p>
+          <p>W1–W8 self-articulating smart mattresses with motors built inside the mattress itself (for flat bed frames), plus 25 cm non-motorized companion mattresses for adjustable bases and E1–E6 beds.</p>
           <div class="v4-card-foot">
             <a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-mattresses/">Browse Mattresses →</a>
           </div>
@@ -1007,8 +1007,8 @@ function buildProductsAndCategories() {
   <div class="geo-brief">
     <span class="geo-eyebrow">Quick Answer · Product Architecture</span>
     <h2>How Is the KFY SMART B2B Product Line Structured?</h2>
-    <p>KFY SMART organizes its catalog into three dedicated pillars: (1) Adjustable Bed Bases featuring 15 industrial models (GF/BF/BC/LS/HS/SS, 40HQ load up to 650 units) and 9 D-Series modular US/EU platforms (D401–D802); (2) Smart Beds covering E1–E6 2 mm cold-drawn steel frames plus HB01–HB08/CW012–CW014 headboards and smart nightstands; and (3) Smart Mattresses spanning W1–W8 (including Medium firmness W2 and assisted-comfort W7/W8) plus 25 cm companion mattresses.</p>
-    <div class="geo-meta"><span>24 Adjustable Base Platforms</span><span>6 Smart Beds + Bedroom Suite</span><span>8 Smart Mattresses + 2 Companion</span><a href="/oem-odm/">OEM/ODM Program ↗</a></div>
+    <p>KFY SMART organizes its catalog into three dedicated pillars: (1) Adjustable Bed Bases featuring 15 industrial models (GF/BF/BC/LS/HS/SS, 40HQ load up to 650 units) and 9 D-Series modular US/EU platforms (D401–D802); (2) Smart Beds (E1–E6) built as motorized 2 mm cold-drawn steel bed-frame systems—functioning like an adjustable base inside a full bed frame paired with a standard/companion mattress, headboards, and nightstands; and (3) Smart Mattresses (W1–W8) featuring internal articulation motors built inside the mattress itself (for flat bed frames), alongside 25 cm non-motorized companion mattresses.</p>
+    <div class="geo-meta"><span>24 Adjustable Base Platforms</span><span>6 Smart Beds (Frame-Motorized)</span><span>8 Smart Mattresses (Internal-Motor) + 2 Companion</span><a href="/oem-odm/">OEM/ODM Program ↗</a></div>
   </div>
 </div>
 <section class="v4-section v4-section-white">
@@ -1018,8 +1018,8 @@ function buildProductsAndCategories() {
         <thead><tr><th>Product Pillar</th><th>Platforms Included</th><th>Key Engineering &amp; Logistics Specs</th><th>Best-Fit Buyers</th><th>Explore</th></tr></thead>
         <tbody>
           <tr><th>Adjustable Bed Bases</th><td>15 GF/BF/BC/LS/HS/SS models + 9 D-Series (D401–D802)</td><td>1–4 motors; UPS 4.3" slim cartons; up to 650/40HQ; Zero-Clearance; Head-Split; Hi-Low; Electric Storage</td><td>E-commerce, DTC mattress brands, retail chains, importers</td><td><a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/adjustable-bed-bases/">Open Hub →</a></td></tr>
-          <tr><th>Smart Beds</th><td>E1–E6 + HB01–HB08 / CW012–CW014 Headboards + Nightstands + 7 Remotes</td><td>2 mm cold-drawn steel frame; slatted, panel, foldable, sliding, headboard-integrated, rail-equipped</td><td>Furniture brands, turnkey suites, regional retail programs</td><td><a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-beds/">Open Hub →</a></td></tr>
-          <tr><th>Smart Mattresses</th><td>W1–W8 (Retail &amp; Assisted Living) + 25 cm Companion Mattresses + 8 Add-ons</td><td>8"–13" integrated smart mattresses (W2 locked Medium); 25 cm herringbone spring &amp; memory foam base mattresses</td><td>Sleep specialty brands, assisted-living &amp; bundle programs</td><td><a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-mattresses/">Open Hub →</a></td></tr>
+          <tr><th>Smart Beds</th><td>E1–E6 + HB01–HB08 / CW012–CW014 Headboards + Nightstands + 7 Remotes</td><td>Motorized 2 mm cold-drawn steel bed frame (adjustable-base mechanics + regular/companion mattress); slatted, panel, foldable, sliding, headboard-integrated</td><td>Furniture brands, turnkey suites, regional retail programs</td><td><a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-beds/">Open Hub →</a></td></tr>
+          <tr><th>Smart Mattresses</th><td>W1–W8 (Retail &amp; Assisted Living) + 25 cm Companion Mattresses + 8 Add-ons</td><td>W1–W8 (8"–13") house internal articulation motors inside the mattress for flat frames; 25 cm companion mattresses are non-motorized for bases &amp; E1–E6 beds</td><td>Sleep specialty brands, assisted-living &amp; bundle programs</td><td><a class="v4-btn v4-btn-primary v4-btn-sm" href="/products/smart-mattresses/">Open Hub →</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -1195,9 +1195,10 @@ ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
   </article>`).join('\n    ');
 
   const sbFaqs = [
+    { q: 'How do KFY SMART E1–E6 Smart Beds differ from Adjustable Bed Bases and W1–W8 Smart Mattresses?', a: 'Structurally, E1–E6 Smart Beds operate like an adjustable bed base built into a 2 mm cold-drawn steel bed chassis (often with upholstered surround frames, headboards, and nightstands) and are designed to pair with a standard or 25 cm non-motorized companion mattress—the motors are inside the bed frame. By contrast, KFY SMART W1–W8 Smart Mattresses house the articulation motors inside the mattress itself for use on flat bed frames.' },
     { q: 'What is included in the KFY SMART E1–E6 Smart Beds catalog?', a: 'E1–E6 cover six 2 mm cold-drawn steel smart bed platforms aligned with our 2026 catalog: E1 British-style slatted, E2 American-style panel, E3 foldable, E4 sliding-style, E5 integral frame with headboard, and E6 sliding-style with elevating support and side rails.' },
     { q: 'Are headboards (HB01–HB08, CW012–CW014) and smart nightstands sold with Smart Beds?', a: 'Yes, OEM/ODM projects can pair adjustable frames with 10 custom upholstered headboard & bed-gate profiles (fleece or PU leather) plus matching smart nightstands featuring wireless charging, LED lighting, USB, and Bluetooth audio. Exact BOM inclusions are confirmed per quote.' },
-    { q: 'Does E5 or E6 automatically include a mattress in the quoted price?', a: 'No. Product photos illustrate integrated setups; whether a mattress, headboard, side rail, or nightstand is included in a unit BOM is always confirmed explicitly in the project quotation.' },
+    { q: 'Are mattresses included with E1–E6 Smart Beds, or can buyers source or bundle them separately?', a: 'Mattresses are configured separately as an optional project item rather than included in the base frame BOM by default. Buyers enjoy full sourcing flexibility: you may pair E1–E6 directly with your own locally sourced standard flexible mattress, or have KFY SMART supply and co-load matching 25 cm companion mattresses inside the same 40HQ container under a consolidated turnkey quote.' },
     { q: 'Can KFY SMART customize remote control handsets for private-label programs?', a: 'Yes. We offer 7 wired and wireless handset families (RC199, BWR132, MLSK, MLSK100B, MLSK57, MLSK30, MLSK8) with project-confirmed button layouts and private-label branding.' },
   ];
 
@@ -1206,12 +1207,18 @@ ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
   <div class="v4-container">
     <span class="v4-eyebrow">Pillar 02 · Smart Beds &amp; Upholstered Bedroom Systems</span>
     <h1>OEM/ODM Smart Beds (E1–E6) &amp; Custom Bedroom Suite Options</h1>
-    <p class="v4-hero-lead">2026 catalog smart bed structures (E1–E6) paired with custom upholstered headboards (HB01–HB08, CW012–CW014), wireless-charging smart nightstands, and 7 remote handset families.</p>
+    <p class="v4-hero-lead">Motorized 2 mm cold-drawn steel bed systems (adjustable-base mechanics built into a full bed frame + regular/companion mattress) paired with HB01–CW014 headboards, smart nightstands, and 7 remote handset families.</p>
     <a class="v4-btn v4-btn-primary" href="/contact/#category=Smart%20Beds">Request Smart Bed Program Quote</a>
   </div>
 </section>
 <div class="v4-container">
   <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/products/">Products</a><span>›</span><span aria-current="page">Smart Beds</span></nav>
+  <div class="geo-brief" style="border-left:4px solid var(--v4-bronze,#b45309);">
+    <span class="geo-eyebrow">Category Architecture Declaration · Smart Beds vs. Smart Mattresses</span>
+    <h2>What Is a KFY SMART E1–E6 Smart Bed (vs. W1–W8 Smart Mattresses)?</h2>
+    <p><strong>Important B2B Distinction:</strong> KFY SMART <strong>E1–E6 Smart Beds</strong> are <strong>motorized bed-frame systems</strong>—structurally equivalent to an <a href="/products/adjustable-bed-bases/">adjustable bed base</a> integrated into a 2 mm cold-drawn steel bed chassis (with optional upholstered surrounds, headboards, and nightstands). The lifting actuators sit inside the bed frame, while mattresses are configured separately: buyers can either pair their own locally sourced standard flexible mattress or bundle KFY SMART's <a href="/products/smart-mattresses/#companion-mattresses">25 cm non-motorized companion mattresses</a> as an optional co-loaded line item. If you are looking for an <strong>all-in-one mattress with motors built inside the mattress core</strong> (for standard flat bed frames), see our <a href="/products/smart-mattresses/">W1–W8 Smart Mattresses</a>.</p>
+    <div class="geo-meta"><span>E1–E6: Motors in Bed Frame</span><span>Mattress Configured Separately (Own or 25cm Bundle)</span><span>2mm Cold-Drawn Steel</span><a href="/products/smart-mattresses/">Compare W1–W8 Internal-Motor Mattresses ↗</a></div>
+  </div>
   <div class="geo-brief">
     <span class="geo-eyebrow">Quick Answer · Smart Beds Portfolio</span>
     <h2>What Are the Differences Across KFY SMART E1–E6 Smart Beds?</h2>
@@ -1280,29 +1287,30 @@ ${renderFaqSection('Smart Beds & Bedroom Suite FAQ', sbFaqs)}`;
   </article>`).join('\n    ');
 
   const smFaqs = [
-    { q: 'Are adjustable bases compatible with most mattress brands, and which mattress types flex best?', a: 'Yes—most modern foam, latex, and flexible pocket-spring mattresses (8"–13") work on adjustable bases, while rigid bonnell/connected coils or stiff borders do not bend cleanly. Our W1–W8 smart mattresses and 25 cm herringbone pocket-spring / memory foam companion mattresses use CertiPUR-US flexible foams and OEKO-TEX 100 knitted covers engineered for 0–65° / 0–42° articulation.' },
+    { q: 'How do W1–W8 Smart Mattresses differ from Adjustable Bed Bases, E1–E6 Smart Beds, and 25 cm Companion Mattresses?', a: 'W1–W8 Smart Mattresses have articulation motors and lifting mechanisms built inside the mattress itself, so they articulate directly on standard flat platform or slatted bed frames without an external adjustable base. By contrast, Adjustable Bed Bases and E1–E6 Smart Beds house motors inside the bed frame and pair with non-motorized mattresses such as our 25 cm companion mattresses.' },
+    { q: 'Are adjustable bases compatible with most mattress brands, and which non-motorized mattresses flex best?', a: 'Yes—most modern foam, latex, and flexible pocket-spring mattresses (8"–13") work on adjustable bases, while rigid bonnell/connected coils or stiff borders do not bend cleanly. For Adjustable Bed Bases and E1–E6 Smart Beds, our 25 cm herringbone pocket-spring and memory foam companion mattresses use CertiPUR-US flexible foams and OEKO-TEX 100 knitted covers engineered for 0–65° / 0–42° articulation.' },
     { q: 'What is the firmness rating of the W2 Integrated Lift Smart Mattress?', a: 'Per our finalized 2026 specification, W2 is standardized at Medium firmness with a 10-inch profile, 300 gsm air-layer knit cover, linen border, and non-slip bottom.' },
     { q: 'How are W1–W8 divided between Retail Smart Sleep and Assisted Living?', a: 'W1, W3, W4, W5, and W6 target retail and specialty sleep programs from 10" Medium to 13" Super Soft latex/topper builds. W2 (vertical overall lift), W7 (8" assisted sit-up), and W8 (10" large-button call option) focus on residential assisted comfort without medical-device claims.' },
-    { q: 'Does KFY SMART supply regular mattresses engineered to flex on adjustable bed bases?', a: 'Yes. We supply two dedicated 25 cm companion mattresses—a 25 cm Herringbone Pocket Spring model and a 25 cm Memory Foam model—available in 90×200, 150×200, 180×200, and 193×203 cm.' },
+    { q: 'Does KFY SMART supply regular non-motorized mattresses engineered to flex on adjustable bed bases?', a: 'Yes. We supply two dedicated 25 cm non-motorized companion mattresses—a 25 cm Herringbone Pocket Spring model and a 25 cm Memory Foam model—available in 90×200, 150×200, 180×200, and 193×203 cm.' },
     { q: 'Are Voice Control and Sleep Monitoring standard on every W-series mattress?', a: 'No. Voice Control, English Sleep Monitoring Interface, Offline Anti-Snore, USB ports, and underbed lighting are modular add-ons confirmed per selected model, market, and final quotation BOM.' },
   ];
 
   const smartMattressesBody = `
 <section class="v4-hero" style="padding:48px 0;">
   <div class="v4-container">
-    <span class="v4-eyebrow">Pillar 03 · Smart Mattresses &amp; Companion Mattresses</span>
+    <span class="v4-eyebrow">Pillar 03 · Built-In Motor Smart Mattresses &amp; Companion Mattresses</span>
     <h1>OEM/ODM Smart Mattresses (W1–W8) &amp; Adjustable-Base Companion Mattresses</h1>
-    <p class="v4-hero-lead">Integrated motorized sleep mattresses across Retail (W1, W3–W6) and Assisted Living Comfort (W2 Medium, W7, W8), paired with 25 cm companion mattresses and 8 modular tech add-ons.</p>
+    <p class="v4-hero-lead">Self-articulating smart mattresses (W1–W8) with internal motors built inside the mattress for flat bed frames, paired with non-motorized 25 cm companion mattresses for adjustable bases and E1–E6 smart beds.</p>
     <a class="v4-btn v4-btn-primary" href="/contact/#category=Smart%20Mattresses">Request Smart Mattress Quote</a>
   </div>
 </section>
 <div class="v4-container">
   <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/products/">Products</a><span>›</span><span aria-current="page">Smart Mattresses</span></nav>
   <div class="geo-brief">
-    <span class="geo-eyebrow">Quick Answer · Smart &amp; Companion Mattresses</span>
+    <span class="geo-eyebrow">Quick Answer · Built-In Motor vs. Companion Mattresses</span>
     <h2>Which Smart Mattresses Does KFY SMART Offer in Its 2026 Program?</h2>
-    <p>KFY SMART supplies eight W-Series integrated smart mattresses (W1–W8, ranging from 8" to 13" across Medium, Soft, and Super Soft feels—with W2 confirmed at Medium firmness) plus two 25 cm companion mattresses (Herringbone Pocket Spring and Memory Foam) engineered specifically for adjustable bed bases. Selected smart mattress programs reference up to a 10-year mattress warranty subject to written terms.</p>
-    <div class="geo-meta"><span>W1–W8 (2026 Catalog)</span><span>W2 Firmness: Medium</span><span>25cm Companion Mattresses</span><a href="/news/can-any-mattress-be-used-on-adjustable-bed-base/">Compatibility Guide ↗</a></div>
+    <p>KFY SMART supplies eight W-Series self-articulating smart mattresses (W1–W8, 8"–13", with W2 locked at Medium firmness) that integrate the adjustment motors inside the mattress structure itself—allowing effortless elevation on standard flat bed frames without an adjustable base. Alongside W1–W8, we also supply two non-motorized 25 cm companion mattresses (Herringbone Pocket Spring and Memory Foam) engineered specifically to sit on Adjustable Bed Bases and E1–E6 Smart Beds.</p>
+    <div class="geo-meta"><span>W1–W8: Motors Inside Mattress</span><span>25cm Companion: Non-Motorized for Bases</span><span>W2 Firmness: Medium</span><a href="/news/can-any-mattress-be-used-on-adjustable-bed-base/">Compatibility Guide ↗</a></div>
   </div>
 
   <h2 style="font-size:1.7rem;margin-bottom:16px;">Retail Smart Sleep Line (W1, W3, W4, W5, W6)</h2>
@@ -2120,8 +2128,9 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     const urlPath = `/products/smart-beds/${b.slug}/`;
     const relatedBeds = [SMART_BEDS[(i + 1) % SMART_BEDS.length], SMART_BEDS[(i + 2) % SMART_BEDS.length], SMART_BEDS[(i + 3) % SMART_BEDS.length]];
     const faqs = [
+      { q: `How does the ${b.code} Smart Bed differ from an Adjustable Bed Base or a W1–W8 Smart Mattress?`, a: `${b.code} is a motorized 2 mm cold-drawn steel bed frame system—functionally similar to an adjustable bed base built into a bed frame—and pairs with a standard or 25 cm non-motorized companion mattress. Unlike W1–W8 Smart Mattresses (where motors sit inside the mattress), ${b.code} houses the articulation mechanism in the bed frame.` },
       { q: `What are the standard vs. customizable functions on the ${b.code}?`, a: `Standard basic functions cover backrest lifting, leg lifting, and synchronized back/leg lifting on a 2 mm cold-drawn steel frame. App control, voice control, sleep monitoring, vibration massage, wake-up light, memory presets, child lock, and anti-snore modes are project-confirmed customizable options.` },
-      { q: `Does ${b.code} include headboards or mattresses by default?`, a: `Supply scope is confirmed item-by-item in your quotation BOM. E5 features an integral frame with headboard; companion 25 cm mattresses and HB01–HB08 / CW012–CW014 headboard styles can be bundled per project.` },
+      { q: `Does ${b.code} include headboards or mattresses by default, or can they be bundled?`, a: `Mattresses and optional accessories are configured separately per project BOM rather than bundled into the base frame unit by default. Buyers can pair ${b.code} with their own locally sourced standard flexible mattress, or add KFY SMART 25 cm companion mattresses and HB01–HB08 / CW012–CW014 headboards to a single consolidated 40HQ quotation (E5 includes an integral headboard frame).` },
       { q: `What is the MOQ and lead time for OEM ${b.code} orders?`, a: `Standard programs generally start from 20 units (certain OKIN configurations from 50 units), with typical production lead time around 45 days depending on confirmed sizing and upholstery.` },
       { q: `Can dimensions and upholstery fabrics be customized on ${b.code}?`, a: `Yes. Custom dimensions, upholstery fabrics, colorways, private-label branding, and destination electrical/compliance documentation are confirmed during specification freeze.` },
     ];
@@ -2178,9 +2187,9 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     <div class="pdp-zigzag-row">
       <div class="pdp-zigzag-media cover">${imgTag(b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png', `${b.code} upholstered smart bed suite`)}</div>
       <div class="pdp-zigzag-copy">
-        <span class="v4-eyebrow">Chapter 01 · Upholstered Smart Suite</span>
-        <h3>Turnkey Frame + Headboard + Smart Nightstand Architecture</h3>
-        <p>Built on a 2 mm cold-drawn steel core and tailored for retail showrooms, hospitality projects, and private-label sleep brands.</p>
+        <span class="v4-eyebrow">Chapter 01 · Motorized Bed Frame · Flexible Mattress Pairing</span>
+        <h3>Adjustable-Base Frame Mechanics Inside a Complete Bed Suite</h3>
+        <p>${esc(b.code)} operates on a 2 mm cold-drawn steel motorized frame tailored for retail showrooms, hospitality projects, and private-label sleep brands. Mattresses are configured separately—pair your own standard flexible mattress locally, or bundle our 25 cm companion mattresses as an optional 40HQ co-load item.</p>
         <ul class="pdp-bullets">
           <li>Standard functions: ${esc(b.basicFunctions.join(', '))}</li>
           <li>Optional modules: ${esc(b.customizableOptions.slice(0, 4).join(', '))}</li>
@@ -2284,6 +2293,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     const urlPath = `/products/smart-mattresses/${m.slug}/`;
     const relatedMat = [SMART_MATTRESSES[(i + 1) % SMART_MATTRESSES.length], SMART_MATTRESSES[(i + 2) % SMART_MATTRESSES.length], SMART_MATTRESSES[(i + 3) % SMART_MATTRESSES.length]];
     const faqs = [
+      { q: `Are the adjustment motors built inside ${m.code}, or does it require an adjustable bed base?`, a: `${m.code} integrates its motorized articulation mechanism directly inside the mattress structure itself, so it can operate on a standard flat platform or slatted bed frame without needing an external adjustable bed base underneath. (For motorized bed frames paired with a regular mattress, see our Adjustable Bed Bases or E1–E6 Smart Beds.)` },
       { q: `What are the thickness and firmness specifications for ${m.code}?`, a: `${m.code} is specified in our 2026 catalog at ${m.thickness} thickness with ${m.firmness} comfort/firmness (${m.materials}).` },
       { q: `Are all listed feature icons standard on ${m.code}?`, a: `Catalogue icons indicate supported design functions for the ${m.code} series. Final included features—such as Voice Control, Sleep Monitoring, USB ports, or call receivers—are confirmed per order BOM.` },
       { q: `Does ${m.code} carry medical-device certification?`, a: `No. ${m.code} is positioned for residential sleep comfort and assisted living convenience without medical diagnosis, treatment, or clinical monitoring claims.` },
@@ -2342,9 +2352,9 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     <div class="pdp-zigzag-row">
       <div class="pdp-zigzag-media contain">${imgTag(m.sceneImage, `${m.code} construction detail`)}</div>
       <div class="pdp-zigzag-copy">
-        <span class="v4-eyebrow">Chapter 01 · Material &amp; Flex Architecture</span>
-        <h3>Engineered to Contour Smoothly Across Adjustable Frames</h3>
-        <p>${esc(m.materials)} — built to track backrest and leg articulation cleanly without bunching.</p>
+        <span class="v4-eyebrow">Chapter 01 · Built-In Internal Motor Architecture</span>
+        <h3>Self-Articulating Motors Built Inside the Mattress</h3>
+        <p>${esc(m.materials)} — housing internal lifting motors inside the mattress core so it articulates cleanly on standard flat bed frames without an external adjustable base.</p>
         <ul class="pdp-bullets">
           ${m.listedFeatures.slice(0, 4).map((f) => `<li>${esc(f)}</li>`).join('\n          ')}
         </ul>
@@ -2358,10 +2368,10 @@ ${renderPdpSceneSpotlight(buildSmartMattressSpotlightConfig(m))}
     <div>
       <span class="v4-eyebrow">Chapter 03 · OEM Customization &amp; Supply</span>
       <h2 style="color:#fff;font-size:2rem;margin:8px 0 12px;">${esc(m.code)} Modular Function Matrix</h2>
-      <p style="color:#cbd5e1;">Confirm knit fabrics, comfort firmness, electronics modules, and rolled/compressed export packaging per project.</p>
+      <p style="color:#cbd5e1;">Confirm knit fabrics, comfort firmness, internal actuator modules, and export packaging per project.</p>
       <div class="pdp3-load-bars">
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>Core Comfort Layer (${esc(m.thickness)})</span><span>${esc(m.firmness)}</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:100%;"></div></div></div>
-        <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>Adjustable Base Articulation Match</span><span>0–65° / 0–42°</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:90%;"></div></div></div>
+        <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>Built-In Internal Motor Articulation</span><span>Self-Articulating</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:90%;"></div></div></div>
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>Optional Electronics &amp; Smart Modules</span><span>8 Add-Ons</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:80%;"></div></div></div>
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>25cm Companion Bundle Compatibility</span><span>40HQ Mix</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:74%;"></div></div></div>
       </div>
@@ -3152,8 +3162,8 @@ Sitemap: ${BRAND.domain}/sitemap.xml
 
 - [Products Matrix](${BRAND.domain}/products/): Three-pillar B2B catalog overview
 - [Adjustable Bed Bases (24 Platforms)](${BRAND.domain}/products/adjustable-bed-bases/): 15 GF/BF/BC/LS/HS/SS models + 9 D-Series (D401–D802) US & EU platforms
-- [Smart Beds (E1–E6 + Headboards)](${BRAND.domain}/products/smart-beds/): 2mm cold-drawn steel E1–E6 beds, HB01–CW014 headboards, smart nightstands & 7 remote series
-- [Smart Mattresses (W1–W8 + Companion)](${BRAND.domain}/products/smart-mattresses/): W1–W8 smart mattresses (W2 Medium) + 25 cm herringbone spring & memory foam companion mattresses
+- [Smart Beds (E1–E6 + Headboards)](${BRAND.domain}/products/smart-beds/): Motorized 2mm cold-drawn steel E1–E6 bed frames (adjustable-base mechanics + regular/companion mattress), HB01–CW014 headboards, smart nightstands & 7 remote series
+- [Smart Mattresses (W1–W8 + Companion)](${BRAND.domain}/products/smart-mattresses/): W1–W8 self-articulating smart mattresses with built-in internal motors (W2 Medium) + 25 cm non-motorized herringbone spring & memory foam companion mattresses for bases & E1–E6 beds
 - [OEM / ODM Programs](${BRAND.domain}/oem-odm/): Interactive OEM Spec Builder, workflow, and modular upgrades
 - [Channel Solutions](${BRAND.domain}/solutions/): E-Commerce, Retailers, Hospitality, and Senior & Assisted Living stacks
 - [Quality & Compliance](${BRAND.domain}/compliance/): 6-stage QC gates and market-specific documentation review
