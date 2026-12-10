@@ -75,6 +75,7 @@
 
   // 5. Product Gallery Thumbnails + Variant Switcher
   document.querySelectorAll('[data-v4-gallery]').forEach((gal) => {
+    const stage = gal.querySelector('.v4-gallery-stage');
     const mainImg = gal.querySelector('[data-gallery-main]');
     const thumbs = [...gal.querySelectorAll('[data-gallery-thumb]')];
     thumbs.forEach((btn) => {
@@ -82,6 +83,7 @@
         if (!mainImg) return;
         mainImg.src = btn.dataset.src || mainImg.src;
         if (btn.dataset.alt) mainImg.alt = btn.dataset.alt;
+        if (stage) stage.classList.toggle('is-cover', btn.dataset.fit === 'cover');
         thumbs.forEach((t) => t.classList.toggle('active', t === btn));
       });
     });

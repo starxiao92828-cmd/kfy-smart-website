@@ -244,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261208-1">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261210-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -256,7 +256,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js"></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261210-2" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261210-3" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -1404,7 +1404,7 @@ ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 }
 
 // 3. BUILD ALL 38 PRODUCT DETAIL PAGES
-const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261207-2">';
+const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261210-1">';
 const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261207-2" defer></script>';
 
 function resolveSkuMedia(categoryDir, code, fallbackHero, fallbackFeature, fallbackHuman, fallbackDetail) {
@@ -1434,7 +1434,7 @@ function resolveSkuMedia(categoryDir, code, fallbackHero, fallbackFeature, fallb
         ...(s4 ? [{ src: s4, alt: `${code} lifestyle interaction view` }] : []),
       ]
     : [];
-  return { heroImg, featureImg, humanImg, detailImg, thumbs };
+  return { heroImg, featureImg, humanImg, detailImg, thumbs, hasNewGallery };
 }
 
 function renderPdpGallery(mainImg, mainAlt, thumbs) {
@@ -1447,7 +1447,7 @@ function renderPdpGallery(mainImg, mainAlt, thumbs) {
   return `<div data-v4-gallery>
   <div class="v4-gallery-stage">${imgTag(mainImg, mainAlt, { cls: 'active', loading: 'eager' }).replace('<img ', '<img data-gallery-main ')}</div>
   <div class="${thumbCls}">
-    ${thumbs.map((t, idx) => `<button type="button" class="v4-thumb${idx === 0 ? ' active' : ''}" data-gallery-thumb data-src="${esc(t.src)}" data-alt="${esc(t.alt)}">${imgTag(t.src, t.alt, { loading: 'eager' })}</button>`).join('\n    ')}
+    ${thumbs.map((t, idx) => `<button type="button" class="v4-thumb${idx === 0 ? ' active' : ' is-cover'}" data-gallery-thumb data-fit="${idx === 0 ? 'contain' : 'cover'}" data-src="${esc(t.src)}" data-alt="${esc(t.alt)}">${imgTag(t.src, t.alt, { loading: 'eager' })}</button>`).join('\n    ')}
   </div>
 </div>`;
 }
@@ -2005,7 +2005,7 @@ function buildProductDetailPages() {
               ${b.sizes.map((s) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(s.size)} (${esc(s.packing)})</span><span>${s.qty40HQ} pcs</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.round((s.qty40HQ / maxBarQty) * 100)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
+          <div class="v4-card-media cover" style="aspect-ratio:16/9;border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`
       : `<section class="v4-section v4-section-dark">
@@ -2018,7 +2018,7 @@ function buildProductDetailPages() {
               ${b.variants.slice(0, 4).map((v, idx) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(v.code)} · ${esc(v.motorSpec)}</span><span>${esc(v.remoteSpec)}</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.min(100, 55 + idx * 15)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
+          <div class="v4-card-media cover" style="aspect-ratio:16/9;border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`;
 
@@ -2278,7 +2278,7 @@ ${renderPdpSceneSpotlight({ ...bedSpotlight, sceneImg: bedMedia.humanImg })}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>HB01–CW014 Headboard &amp; Nightstand</span><span>Optional Suite</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:70%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(bedMedia.detailImg, `${b.code} ${bedQc.alt}`)}</div>
+    <div class="v4-card-media cover" style="aspect-ratio:16/9;border-radius:18px;overflow:hidden;">${imgTag(bedMedia.detailImg, `${b.code} ${bedQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
@@ -2417,7 +2417,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
 <section class="v4-section">
   <div class="v4-container">
     <div class="pdp-zigzag-row">
-      <div class="pdp-zigzag-media contain">${imgTag(matMedia.featureImg, `${m.code} construction detail`)}</div>
+      <div class="pdp-zigzag-media ${matMedia.hasNewGallery ? 'cover' : 'contain'}">${imgTag(matMedia.featureImg, `${m.code} construction detail`)}</div>
       <div class="pdp-zigzag-copy">
         <span class="v4-eyebrow">Chapter 01 · Built-In Internal Motor Architecture</span>
         <h3>Self-Articulating Motors Built Inside the Mattress</h3>
@@ -2443,7 +2443,7 @@ ${renderPdpSceneSpotlight({ ...matSpotlight, sceneImg: matMedia.humanImg })}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>25cm Companion Bundle Compatibility</span><span>40HQ Mix</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:74%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(matMedia.detailImg, `${m.code} ${matQc.alt}`)}</div>
+    <div class="v4-card-media cover" style="aspect-ratio:16/9;border-radius:18px;overflow:hidden;">${imgTag(matMedia.detailImg, `${m.code} ${matQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
@@ -3105,9 +3105,9 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261208-1">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261210-1">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261208-1');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261210-1');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
@@ -3119,9 +3119,9 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261210-2" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261210-3" defer></script>\n</body>');
     } else {
-      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-2');
+      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-3');
     }
 
     // Convert any leftover /contact/?product=... query links to hash links (zero query-param crawl variants!)
