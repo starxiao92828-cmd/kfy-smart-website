@@ -1407,6 +1407,36 @@ ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261207-2">';
 const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261207-2" defer></script>';
 
+function resolveSkuMedia(categoryDir, code, fallbackHero, fallbackFeature, fallbackHuman, fallbackDetail) {
+  const codeLower = code.toLowerCase();
+  const findSlot = (suffix) => {
+    for (const ext of ['webp', 'png']) {
+      const rel = `/assets/images/products/${categoryDir}/${codeLower}/${codeLower}-${suffix}.${ext}`;
+      if (fs.existsSync(path.join(ROOT, rel.slice(1)))) return rel;
+    }
+    return null;
+  };
+  const s1 = findSlot('01-hero');
+  const s2 = findSlot('02-lifestyle');
+  const s3 = findSlot('03-feature');
+  const s4 = findSlot('04-human');
+  const s5 = findSlot('05-detail');
+  const heroImg = s1 || fallbackHero;
+  const featureImg = s3 || fallbackFeature;
+  const humanImg = s4 || fallbackHuman;
+  const detailImg = s5 || fallbackDetail;
+  const hasNewGallery = Boolean(s2 || s3 || s4);
+  const thumbs = hasNewGallery
+    ? [
+        { src: heroImg, alt: `${code} studio product view` },
+        ...(s2 ? [{ src: s2, alt: `${code} bedroom lifestyle view` }] : []),
+        ...(s3 ? [{ src: s3, alt: `${code} engineering feature view` }] : []),
+        ...(s4 ? [{ src: s4, alt: `${code} lifestyle interaction view` }] : []),
+      ]
+    : [];
+  return { heroImg, featureImg, humanImg, detailImg, thumbs };
+}
+
 function renderPdpGallery(mainImg, mainAlt, thumbs) {
   if (!thumbs || thumbs.length <= 1) {
     return `<div data-v4-gallery>
@@ -1959,7 +1989,9 @@ function buildProductDetailPages() {
     const hbPick = PDP_HEADBOARDS[i % PDP_HEADBOARDS.length];
     const qcPick = PDP_FACTORY_QC[i % PDP_FACTORY_QC.length];
     const ch3Img = PDP_FACTORY_QC[(i + 1) % PDP_FACTORY_QC.length];
-    const thumbs = [];
+    const baseSpotlight = buildBaseSpotlightConfig(b);
+    const skuMedia = resolveSkuMedia('adjustable-bed-bases', b.code, b.heroImage, b.sceneImage, baseSpotlight.sceneImg, ch3Img.src);
+    const thumbs = skuMedia.thumbs;
 
     const maxBarQty = isIndustrial ? Math.max(...b.sizes.map((s) => s.qty40HQ), 1) : 1;
     const chapterDarkHtml = isIndustrial
@@ -1973,7 +2005,7 @@ function buildProductDetailPages() {
               ${b.sizes.map((s) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(s.size)} (${esc(s.packing)})</span><span>${s.qty40HQ} pcs</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.round((s.qty40HQ / maxBarQty) * 100)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(ch3Img.src, `${b.code} ${ch3Img.alt}`)}</div>
+          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`
       : `<section class="v4-section v4-section-dark">
@@ -1986,7 +2018,7 @@ function buildProductDetailPages() {
               ${b.variants.slice(0, 4).map((v, idx) => `<div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>${esc(v.code)} · ${esc(v.motorSpec)}</span><span>${esc(v.remoteSpec)}</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:${Math.min(100, 55 + idx * 15)}%;"></div></div></div>`).join('\n              ')}
             </div>
           </div>
-          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(ch3Img.src, `${b.code} ${ch3Img.alt}`)}</div>
+          <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(skuMedia.detailImg, `${b.code} ${ch3Img.alt}`)}</div>
         </div>
       </section>`;
 
@@ -2042,7 +2074,7 @@ function buildProductDetailPages() {
   <div class="v4-container">
     <nav class="v4-breadcrumb" style="color:#94a3b8;padding-top:0;" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/products/">Products</a><span>›</span><a href="/products/adjustable-bed-bases/">Adjustable Bed Bases</a><span>›</span><span aria-current="page">${esc(b.code)}</span></nav>
     <div class="v4-pd-hero" style="padding-bottom:16px;">
-      ${renderPdpGallery(b.heroImage, b.name, thumbs)}
+      ${renderPdpGallery(skuMedia.heroImg, b.name, thumbs)}
       <div>
         <div class="v4-chip-row" style="margin-bottom:10px;"><span class="v4-chip">${esc(b.code)}</span><span class="v4-chip v4-chip-bronze">${esc(b.tier)}</span>${b.upsReady ? '<span class="v4-chip v4-chip-dark">UPS Parcel Ready</span>' : ''}</div>
         <h1 style="font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.08;margin:0 0 12px;color:#fff;">${esc(b.name)}</h1>
@@ -2072,11 +2104,11 @@ function buildProductDetailPages() {
 <section class="v4-section">
   <div class="v4-container">
     <div class="pdp-zigzag-row">
-      <div class="pdp-zigzag-media cover">${imgTag(b.sceneImage, `${b.code} bedroom installation`)}</div>
+      <div class="pdp-zigzag-media cover">${imgTag(skuMedia.featureImg, `${b.code} bedroom installation`)}</div>
       <div class="pdp-zigzag-copy">
         <span class="v4-eyebrow">Chapter 01 · Bedroom Architecture</span>
         <h3>Engineered for Seamless Mattress &amp; Frame Integration</h3>
-        <p>Pair ${esc(b.code)} with KFY SMART 10"–13" smart mattresses or 25 cm companion pocket-spring cores for a turnkey retail or DTC assortment.</p>
+        <p>Pair ${esc(b.code)} with flexible 8"–13" foam/hybrid mattresses or KFY SMART 25 cm companion pocket-spring &amp; memory foam mattresses for a turnkey retail or DTC assortment.</p>
         <ul class="pdp-bullets">
           <li>${esc(b.motors)}-motor architecture (${esc(b.angles)})</li>
           <li>Compatible with HB01–CW014 upholstered headboards &amp; 7 remote series</li>
@@ -2086,7 +2118,7 @@ function buildProductDetailPages() {
     </div>
   </div>
 </section>
-${renderPdpSceneSpotlight(buildBaseSpotlightConfig(b))}
+${renderPdpSceneSpotlight({ ...baseSpotlight, sceneImg: skuMedia.humanImg })}
 ${chapterDarkHtml}
 <section class="v4-section v4-section-white">
   <div class="v4-container">
@@ -2167,7 +2199,9 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     ];
 
     const bedQc = PDP_FACTORY_QC[(i + 2) % PDP_FACTORY_QC.length];
-    const bedThumbs = [];
+    const bedSpotlight = buildSmartBedSpotlightConfig(b);
+    const bedMedia = resolveSkuMedia('smart-beds', b.code, b.heroImage, b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png', bedSpotlight.sceneImg, bedQc.src);
+    const bedThumbs = bedMedia.thumbs;
 
     const bedSizesMap = {};
     const bedSizeList = [];
@@ -2186,7 +2220,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
   <div class="v4-container">
     <nav class="v4-breadcrumb" style="color:#94a3b8;padding-top:0;" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/products/">Products</a><span>›</span><a href="/products/smart-beds/">Smart Beds</a><span>›</span><span aria-current="page">${esc(b.code)}</span></nav>
     <div class="v4-pd-hero" style="padding-bottom:16px;">
-      ${renderPdpGallery(b.heroImage, b.name, bedThumbs)}
+      ${renderPdpGallery(bedMedia.heroImg, b.name, bedThumbs)}
       <div>
         <div class="v4-chip-row" style="margin-bottom:10px;"><span class="v4-chip">${esc(b.code)}</span><span class="v4-chip v4-chip-bronze">2mm Cold-Drawn Steel</span><span class="v4-chip v4-chip-dark">2026 Smart Bed</span></div>
         <h1 style="font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.08;margin:0 0 12px;color:#fff;">${esc(b.name)}</h1>
@@ -2216,7 +2250,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
 <section class="v4-section">
   <div class="v4-container">
     <div class="pdp-zigzag-row">
-      <div class="pdp-zigzag-media cover">${imgTag(b.gallery[1] || '/assets/images/products/applications/scene-hospitality.png', `${b.code} upholstered smart bed suite`)}</div>
+      <div class="pdp-zigzag-media cover">${imgTag(bedMedia.featureImg, `${b.code} upholstered smart bed suite`)}</div>
       <div class="pdp-zigzag-copy">
         <span class="v4-eyebrow">Chapter 01 · Motorized Bed Frame · Flexible Mattress Pairing</span>
         <h3>Adjustable-Base Frame Mechanics Inside a Complete Bed Suite</h3>
@@ -2230,7 +2264,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpSceneSpotlight(buildSmartBedSpotlightConfig(b))}
+${renderPdpSceneSpotlight({ ...bedSpotlight, sceneImg: bedMedia.humanImg })}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
@@ -2244,7 +2278,7 @@ ${renderPdpSceneSpotlight(buildSmartBedSpotlightConfig(b))}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>HB01–CW014 Headboard &amp; Nightstand</span><span>Optional Suite</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:70%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(bedQc.src, `${b.code} ${bedQc.alt}`)}</div>
+    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(bedMedia.detailImg, `${b.code} ${bedQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
@@ -2332,7 +2366,9 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     ];
 
     const matQc = PDP_FACTORY_QC[(i + 3) % PDP_FACTORY_QC.length];
-    const matThumbs = [];
+    const matSpotlight = buildSmartMattressSpotlightConfig(m);
+    const matMedia = resolveSkuMedia('smart-mattresses', m.code, m.heroImage, m.sceneImage, matSpotlight.sceneImg, matQc.src);
+    const matThumbs = matMedia.thumbs;
 
     const matSizesMap = {};
     const matSizeList = [];
@@ -2351,7 +2387,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
   <div class="v4-container">
     <nav class="v4-breadcrumb" style="color:#94a3b8;padding-top:0;" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/products/">Products</a><span>›</span><a href="/products/smart-mattresses/">Smart Mattresses</a><span>›</span><span aria-current="page">${esc(m.code)}</span></nav>
     <div class="v4-pd-hero" style="padding-bottom:16px;">
-      ${renderPdpGallery(m.heroImage, m.name, matThumbs)}
+      ${renderPdpGallery(matMedia.heroImg, m.name, matThumbs)}
       <div>
         <div class="v4-chip-row" style="margin-bottom:10px;"><span class="v4-chip">${esc(m.code)} · ${esc(m.thickness)}</span><span class="v4-chip v4-chip-bronze">${esc(m.firmness)}</span><span class="v4-chip v4-chip-dark">${esc(m.segment)}</span></div>
         <h1 style="font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.08;margin:0 0 12px;color:#fff;">${esc(m.name)}</h1>
@@ -2381,7 +2417,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
 <section class="v4-section">
   <div class="v4-container">
     <div class="pdp-zigzag-row">
-      <div class="pdp-zigzag-media contain">${imgTag(m.sceneImage, `${m.code} construction detail`)}</div>
+      <div class="pdp-zigzag-media contain">${imgTag(matMedia.featureImg, `${m.code} construction detail`)}</div>
       <div class="pdp-zigzag-copy">
         <span class="v4-eyebrow">Chapter 01 · Built-In Internal Motor Architecture</span>
         <h3>Self-Articulating Motors Built Inside the Mattress</h3>
@@ -2393,7 +2429,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     </div>
   </div>
 </section>
-${renderPdpSceneSpotlight(buildSmartMattressSpotlightConfig(m))}
+${renderPdpSceneSpotlight({ ...matSpotlight, sceneImg: matMedia.humanImg })}
 <section class="v4-section v4-section-dark">
   <div class="v4-container v4-grid-2" style="align-items:center;">
     <div>
@@ -2407,7 +2443,7 @@ ${renderPdpSceneSpotlight(buildSmartMattressSpotlightConfig(m))}
         <div class="pdp3-bar-row"><div class="pdp3-bar-head"><span>25cm Companion Bundle Compatibility</span><span>40HQ Mix</span></div><div class="pdp3-bar-track"><div class="pdp3-bar-fill" style="width:74%;"></div></div></div>
       </div>
     </div>
-    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(matQc.src, `${m.code} ${matQc.alt}`)}</div>
+    <div class="v4-card-media cover" style="border-radius:18px;overflow:hidden;">${imgTag(matMedia.detailImg, `${m.code} ${matQc.alt}`)}</div>
   </div>
 </section>
 <section class="v4-section v4-section-white">
