@@ -3135,6 +3135,26 @@
     "w": 960,
     "h": 600
   },
+  "/assets/images/products/smart-mattresses/w2/w2-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w2/w2-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w2/w2-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w2/w2-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w2/w2-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
   "/assets/images/products/smart-mattresses/w2/w2-d01-functional-product-beauty-shot-1200.webp": {
     "w": 1200,
     "h": 750
@@ -3362,6 +3382,26 @@
   "/assets/images/products/smart-mattresses/w3/main/kfy-smart-w3-04-fabric-close-up-960.webp": {
     "w": 960,
     "h": 600
+  },
+  "/assets/images/products/smart-mattresses/w3/w3-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w3/w3-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w3/w3-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w3/w3-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w3/w3-05-detail.png": {
+    "w": 1600,
+    "h": 900
   },
   "/assets/images/products/smart-mattresses/w3/w3-d01-premium-pillow-top-beauty-shot-1200.webp": {
     "w": 1200,
@@ -3591,6 +3631,26 @@
     "w": 960,
     "h": 600
   },
+  "/assets/images/products/smart-mattresses/w4/w4-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w4/w4-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w4/w4-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w4/w4-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w4/w4-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
   "/assets/images/products/smart-mattresses/w4/w4-d01-integrated-product-beauty-shot-1200.webp": {
     "w": 1200,
     "h": 750
@@ -3718,5 +3778,85 @@
   "/assets/images/products/smart-mattresses/w4/w4-smart-mattress-04-integrated-care-detail.webp": {
     "w": 1586,
     "h": 992
+  },
+  "/assets/images/products/smart-mattresses/w5/w5-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w5/w5-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w5/w5-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w5/w5-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w5/w5-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w6/w6-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w6/w6-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w6/w6-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w6/w6-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w6/w6-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w7/w7-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w7/w7-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w7/w7-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w7/w7-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w7/w7-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w8/w8-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/smart-mattresses/w8/w8-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w8/w8-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w8/w8-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/smart-mattresses/w8/w8-05-detail.png": {
+    "w": 1600,
+    "h": 900
   }
 }
