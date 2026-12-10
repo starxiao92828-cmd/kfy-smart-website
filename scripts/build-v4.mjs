@@ -256,7 +256,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js"></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261210-1" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261210-2" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -393,8 +393,8 @@ function renderOemBuilderSection(idPrefix = 'home') {
 </section>`.replace('class="oem1-stage-img"', 'data-vb-preview-img');
 }
 
-// Container calculator dataset (all 15 industrial models with verified 40HQ quantities & gross weights)
-const CONTAINER_DATASET = ADJUSTABLE_BASES.filter((b) => b.seriesGroup === 'industrial').map((b) => ({
+// Container calculator dataset (15 industrial models + D-Series variants with verified packing & weight)
+const INDUSTRIAL_CALC_MODELS = ADJUSTABLE_BASES.filter((b) => b.seriesGroup === 'industrial').map((b) => ({
   code: b.code,
   tagline: b.tagline,
   sizes: b.sizes.map((s) => ({
@@ -404,6 +404,32 @@ const CONTAINER_DATASET = ADJUSTABLE_BASES.filter((b) => b.seriesGroup === 'indu
     qty40HQ: s.qty40HQ,
   })),
 }));
+
+const DSERIES_CALC_MODELS = ADJUSTABLE_BASES.filter((b) => b.seriesGroup !== 'industrial').flatMap((b) =>
+  (b.variants || []).map((v) => {
+    const validRows = (v.rows || []).filter((r) => {
+      const m = String(r.packingCm || '').match(/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)$/i);
+      return m && typeof r.grossKg === 'number' && r.grossKg > 0;
+    });
+    if (!validRows.length) return null;
+    return {
+      code: v.code,
+      tagline: `${v.label} · D-Series`,
+      sizes: validRows.map((r) => {
+        const m = String(r.packingCm).match(/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)$/i);
+        const unitCbm = (parseFloat(m[1]) * parseFloat(m[2]) * parseFloat(m[3])) / 1000000;
+        return {
+          size: r.sizeIn || r.sku,
+          packing: `${r.packingCm} cm`,
+          grossLbs: Math.round(r.grossKg * 2.20462),
+          qty40HQ: Math.max(1, Math.floor(68 / unitCbm)),
+        };
+      }),
+    };
+  }).filter(Boolean)
+);
+
+const CONTAINER_DATASET = [...INDUSTRIAL_CALC_MODELS, ...DSERIES_CALC_MODELS];
 
 function renderContainerCalculatorWidget(heading = 'Interactive 40HQ Container Mix-Load Estimator') {
   return `<div class="v4-calc-grid" data-v4-calculator>
@@ -3057,9 +3083,9 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261210-1" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261210-2" defer></script>\n</body>');
     } else {
-      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-1');
+      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-2');
     }
 
     // Convert any leftover /contact/?product=... query links to hash links (zero query-param crawl variants!)

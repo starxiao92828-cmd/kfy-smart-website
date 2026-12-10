@@ -184,6 +184,9 @@
       const h = parseFloat(dimMatch[3]);
       const multMatch = s.match(/[×x*]\s*(\d+)\s*$/);
       const mult = multMatch ? parseInt(multMatch[1], 10) : 1;
+      if (/\bcm\b/i.test(s)) {
+        return (l * w * h * mult) / 1000000;
+      }
       // 1 cubic inch = 0.000016387064 cubic meters
       return l * w * h * 0.000016387064 * mult;
     };
