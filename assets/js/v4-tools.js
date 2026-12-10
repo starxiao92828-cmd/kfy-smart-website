@@ -166,10 +166,27 @@
     const fillBar = calc.querySelector('[data-calc-meter]');
     const fillText = calc.querySelector('[data-calc-pct]');
     const unitsText = calc.querySelector('[data-calc-units]');
+    const cbmText = calc.querySelector('[data-calc-cbm]');
     const weightText = calc.querySelector('[data-calc-weight]');
+    const alertBox = calc.querySelector('[data-calc-alert]');
     const quoteBtn = calc.querySelector('[data-calc-quote]');
     const copyBtn = calc.querySelector('[data-calc-copy]');
     const lines = [];
+    const MAX_40HQ_CBM = 68.0;
+    const MAX_40HQ_KG = 26000;
+
+    const parseUnitCbm = (packingStr, qty40HQ) => {
+      const s = String(packingStr || '');
+      const dimMatch = s.match(/(\d+(?:\.\d+)?)\s*["”″]?\s*[×x*]\s*(\d+(?:\.\d+)?)\s*["”″]?\s*[×x*]\s*(\d+(?:\.\d+)?)/i);
+      if (!dimMatch) return qty40HQ ? (MAX_40HQ_CBM / qty40HQ) : 0;
+      const l = parseFloat(dimMatch[1]);
+      const w = parseFloat(dimMatch[2]);
+      const h = parseFloat(dimMatch[3]);
+      const multMatch = s.match(/[×x*]\s*(\d+)\s*$/);
+      const mult = multMatch ? parseInt(multMatch[1], 10) : 1;
+      // 1 cubic inch = 0.000016387064 cubic meters
+      return l * w * h * 0.000016387064 * mult;
+    };
 
     const populateSizes = () => {
       const m = dataset.find((x) => x.code === modelSel.value);
@@ -186,16 +203,26 @@
       let totalPct = 0;
       let totalUnits = 0;
       let totalLbs = 0;
+      let totalCbm = 0;
       if (tbody) {
         tbody.replaceChildren(...lines.map((line, idx) => {
           const share = (line.qty / line.qty40HQ) * 100;
+          const lineCbm = line.qty * line.unitCbm;
           totalPct += share;
           totalUnits += line.qty;
           totalLbs += line.qty * line.grossLbs;
+          totalCbm += lineCbm;
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td><strong>${line.code}</strong></td><td>${line.size}</td><td>${line.packing}</td><td>${line.qty}</td><td>${share.toFixed(1)}%</td><td><button type="button" class="v4-btn v4-btn-outline v4-btn-sm" data-rm="${idx}">Remove</button></td>`;
+          tr.innerHTML = `<td><strong>${line.code}</strong></td><td>${line.size}</td><td>${line.packing}</td><td><input type="number" min="1" step="1" value="${line.qty}" data-row-qty="${idx}" style="width:68px;padding:4px 6px;border:1px solid var(--v4-line,#cbd5e1);border-radius:6px;font-weight:600;"></td><td>${lineCbm.toFixed(2)} m³</td><td>${share.toFixed(1)}%</td><td><button type="button" class="v4-btn v4-btn-outline v4-btn-sm" data-rm="${idx}">Remove</button></td>`;
           return tr;
         }));
+        tbody.querySelectorAll('[data-row-qty]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            const i = Number(inp.dataset.rowQty);
+            lines[i].qty = Math.max(1, parseInt(inp.value || '1', 10) || 1);
+            renderCalc();
+          });
+        });
         tbody.querySelectorAll('[data-rm]').forEach((b) => {
           b.addEventListener('click', () => {
             lines.splice(Number(b.dataset.rm), 1);
@@ -204,27 +231,47 @@
         });
       }
       const totalKg = totalLbs * 0.453592;
+      const cbmPct = (totalCbm / MAX_40HQ_CBM) * 100;
+      const effectivePct = Math.max(totalPct, cbmPct);
       if (fillBar) {
-        fillBar.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
-        fillBar.classList.toggle('over', totalPct > 100);
+        fillBar.style.width = `${Math.min(100, effectivePct).toFixed(1)}%`;
+        fillBar.classList.toggle('over', effectivePct > 100 || totalKg > MAX_40HQ_KG);
       }
-      if (fillText) fillText.textContent = `${totalPct.toFixed(1)}% of 40HQ`;
+      if (fillText) fillText.textContent = `${totalPct.toFixed(1)}% ref. (${cbmPct.toFixed(1)}% vol.)`;
       if (unitsText) unitsText.textContent = `${totalUnits} units`;
+      if (cbmText) cbmText.textContent = `${totalCbm.toFixed(2)} / ${MAX_40HQ_CBM.toFixed(0)} CBM`;
       if (weightText) weightText.textContent = `${Math.round(totalLbs).toLocaleString()} lbs (${Math.round(totalKg).toLocaleString()} kg)`;
 
+      if (alertBox) {
+        const warnings = [];
+        if (totalPct > 100 || totalCbm > MAX_40HQ_CBM) {
+          warnings.push(`Exceeds 1×40HQ capacity (${totalCbm.toFixed(2)} CBM / ${totalPct.toFixed(1)}% ref.) — reduce quantities or split across multiple containers.`);
+        }
+        if (totalKg > MAX_40HQ_KG) {
+          warnings.push(`Gross weight (${Math.round(totalKg).toLocaleString()} kg) exceeds 26,000 kg standard 40HQ ocean payload benchmark.`);
+        }
+        if (warnings.length) {
+          alertBox.hidden = false;
+          alertBox.textContent = `⚠ ${warnings.join(' ')}`;
+        } else {
+          alertBox.hidden = true;
+          alertBox.textContent = '';
+        }
+      }
+
       const summary = lines.length
-        ? lines.map((l) => `${l.code} ${l.size} x ${l.qty} pcs (${((l.qty / l.qty40HQ) * 100).toFixed(1)}% 40HQ)`).join('; ')
+        ? lines.map((l) => `${l.code} ${l.size} x ${l.qty} pcs (${(l.qty * l.unitCbm).toFixed(2)} CBM, ${((l.qty / l.qty40HQ) * 100).toFixed(1)}% 40HQ)`).join('; ')
         : 'No models added yet';
       if (quoteBtn) {
         const hash = new URLSearchParams({
           category: 'Adjustable Bed Bases',
           product: lines.map((l) => l.code).filter((v, i, a) => a.indexOf(v) === i).join(', ') || '40HQ Mix Load',
-          qty: `${totalUnits} pcs (${totalPct.toFixed(1)}% 40HQ)`,
+          qty: `${totalUnits} pcs (${totalCbm.toFixed(2)} CBM / ${totalPct.toFixed(1)}% 40HQ)`,
           container: summary,
         }).toString();
         quoteBtn.href = `/contact/#${hash}`;
       }
-      if (copyBtn) copyBtn.dataset.summary = `KFY SMART 40HQ Mix-Load Estimate (${totalPct.toFixed(1)}%): ${summary}`;
+      if (copyBtn) copyBtn.dataset.summary = `KFY SMART 40HQ Mix-Load Estimate (${totalCbm.toFixed(2)} CBM / ${totalPct.toFixed(1)}% ref., ${Math.round(totalKg).toLocaleString()} kg): ${summary}`;
     };
 
     if (modelSel && dataset.length) {
@@ -244,7 +291,20 @@
         const s = m?.sizes.find((x) => x.size === sizeSel.value);
         const qty = Math.max(1, parseInt(qtyInput?.value || '20', 10) || 20);
         if (!m || !s) return;
-        lines.push({ code: m.code, size: s.size, packing: s.packing, grossLbs: s.grossLbs, qty40HQ: s.qty40HQ, qty });
+        const existing = lines.find((l) => l.code === m.code && l.size === s.size);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          lines.push({
+            code: m.code,
+            size: s.size,
+            packing: s.packing,
+            grossLbs: s.grossLbs,
+            qty40HQ: s.qty40HQ,
+            unitCbm: parseUnitCbm(s.packing, s.qty40HQ),
+            qty,
+          });
+        }
         renderCalc();
       });
     }
