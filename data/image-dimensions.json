@@ -739,6 +739,46 @@
     "w": 960,
     "h": 360
   },
+  "/assets/images/products/adjustable-bed-bases/bc101/bc101-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bc101/bc101-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc101/bc101-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc101/bc101-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc101/bc101-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc201/bc201-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bc201/bc201-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc201/bc201-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc201/bc201-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bc201/bc201-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
   "/assets/images/products/adjustable-bed-bases/bf105/bf105-01-hero.png": {
     "w": 1200,
     "h": 896
@@ -759,9 +799,109 @@
     "w": 1600,
     "h": 900
   },
+  "/assets/images/products/adjustable-bed-bases/bf109/bf109-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bf109/bf109-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf109/bf109-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf109/bf109-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf109/bf109-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/bf111-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/bf111-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/bf111-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/bf111-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf111/bf111-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
   "/assets/images/products/adjustable-bed-bases/bf111/scene-remote-human.png": {
     "w": 1376,
     "h": 768
+  },
+  "/assets/images/products/adjustable-bed-bases/bf201/bf201-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bf201/bf201-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf201/bf201-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf201/bf201-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf201/bf201-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf301/bf301-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bf301/bf301-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf301/bf301-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf301/bf301-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf301/bf301-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf501/bf501-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/bf501/bf501-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf501/bf501-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf501/bf501-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/bf501/bf501-05-detail.png": {
+    "w": 1600,
+    "h": 900
   },
   "/assets/images/products/adjustable-bed-bases/e1/detail/kfy-smart-e1-detail-01-overview-1200.webp": {
     "w": 1200,
@@ -1674,6 +1814,146 @@
   "/assets/images/products/adjustable-bed-bases/e4/main/kfy-smart-e4-04-flagship-visual-960.webp": {
     "w": 960,
     "h": 600
+  },
+  "/assets/images/products/adjustable-bed-bases/gf105/gf105-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/gf105/gf105-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf105/gf105-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf105/gf105-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf105/gf105-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf202/gf202-01-hero.png": {
+    "w": 1600,
+    "h": 1200
+  },
+  "/assets/images/products/adjustable-bed-bases/gf202/gf202-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf202/gf202-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf202/gf202-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/gf202/gf202-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs101/hs101-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/adjustable-bed-bases/hs101/hs101-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs101/hs101-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs101/hs101-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs101/hs101-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs301/hs301-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/adjustable-bed-bases/hs301/hs301-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs301/hs301-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs301/hs301-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/hs301/hs301-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls201/ls201-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/adjustable-bed-bases/ls201/ls201-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls201/ls201-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls201/ls201-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls201/ls201-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls301/ls301-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/adjustable-bed-bases/ls301/ls301-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls301/ls301-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls301/ls301-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ls301/ls301-05-detail.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ss301/ss301-01-hero.png": {
+    "w": 1200,
+    "h": 896
+  },
+  "/assets/images/products/adjustable-bed-bases/ss301/ss301-02-lifestyle.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ss301/ss301-03-feature.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ss301/ss301-04-human.png": {
+    "w": 1600,
+    "h": 900
+  },
+  "/assets/images/products/adjustable-bed-bases/ss301/ss301-05-detail.png": {
+    "w": 1600,
+    "h": 900
   },
   "/assets/images/products/applications/base-scene-couples-split.png": {
     "w": 1376,
