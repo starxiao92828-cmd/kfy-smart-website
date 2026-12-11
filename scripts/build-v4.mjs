@@ -244,7 +244,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261210-1">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261211-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -256,7 +256,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js"></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261210-3" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -934,8 +934,10 @@ function renderHomeSectionsBelowHero() {
             : item.code.startsWith('E')
             ? `/products/smart-beds/${item.slug}/`
             : `/products/smart-mattresses/${item.slug}/`;
+          const catDir = isBase ? 'adjustable-bed-bases' : item.code.startsWith('E') ? 'smart-beds' : 'smart-mattresses';
+          const cardHero = resolveHeroImage(catDir, item.code, item.heroImage);
           return `<article class="v4-card v4-carousel-item">
-            <a class="v4-card-media" href="${href}">${imgTag(item.heroImage, item.name)}</a>
+            <a class="v4-card-media" href="${href}">${imgTag(cardHero, item.name)}</a>
             <div class="v4-card-body">
               <div class="v4-chip-row"><span class="v4-chip">${esc(item.code)}</span><span class="v4-chip v4-chip-bronze">${esc(item.tagline || item.segment || '2026 Platform')}</span></div>
               <h3><a href="${href}">${esc(item.name)}</a></h3>
@@ -1082,7 +1084,7 @@ ${renderOemBuilderSection('products')}`;
     const searchStr = `${b.code} ${b.name} ${b.tagline} ${b.specialty.join(' ')} ${b.shortDesc}`;
     const loadBadge = b.max40HQ ? `Up to ${b.max40HQ} / 40HQ` : `${b.motors}M Modular`;
     return `<article class="v4-card" data-base-card data-tags="${esc(tags)}" data-search="${esc(searchStr)}">
-      <a class="v4-card-media" href="/products/adjustable-bed-bases/${b.slug}/">${imgTag(b.heroImage, b.name)}</a>
+      <a class="v4-card-media" href="/products/adjustable-bed-bases/${b.slug}/">${imgTag(resolveHeroImage('adjustable-bed-bases', b.code, b.heroImage), b.name)}</a>
       <div class="v4-card-body">
         <div class="v4-chip-row">
           <span class="v4-chip">${esc(b.code)}</span>
@@ -1195,7 +1197,7 @@ ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
 
   // /products/smart-beds/index.html
   const smartBedCards = SMART_BEDS.map((b) => `<article class="v4-card">
-    <a class="v4-card-media" href="/products/smart-beds/${b.slug}/">${imgTag(b.heroImage, b.name)}</a>
+    <a class="v4-card-media" href="/products/smart-beds/${b.slug}/">${imgTag(resolveHeroImage('smart-beds', b.code, b.heroImage), b.name)}</a>
     <div class="v4-card-body">
       <div class="v4-chip-row"><span class="v4-chip">${esc(b.code)}</span><span class="v4-chip v4-chip-bronze">2mm Cold-Drawn Steel</span></div>
       <h3><a href="/products/smart-beds/${b.slug}/">${esc(b.name)}</a></h3>
@@ -1305,7 +1307,7 @@ ${renderFaqSection('Smart Beds & Bedroom Suite FAQ', sbFaqs)}`;
 
   // /products/smart-mattresses/index.html
   const renderMattressGrid = (items) => items.map((m) => `<article class="v4-card">
-    <a class="v4-card-media" href="/products/smart-mattresses/${m.slug}/">${imgTag(m.heroImage, m.name)}</a>
+    <a class="v4-card-media" href="/products/smart-mattresses/${m.slug}/">${imgTag(resolveHeroImage('smart-mattresses', m.code, m.heroImage), m.name)}</a>
     <div class="v4-card-body">
       <div class="v4-chip-row"><span class="v4-chip">${esc(m.code)} · ${esc(m.thickness)}</span><span class="v4-chip v4-chip-bronze">${esc(m.firmness)}</span></div>
       <h3><a href="/products/smart-mattresses/${m.slug}/">${esc(m.name)}</a></h3>
@@ -1406,6 +1408,15 @@ ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 // 3. BUILD ALL 38 PRODUCT DETAIL PAGES
 const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261210-1">';
 const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261207-2" defer></script>';
+
+function resolveHeroImage(categoryDir, code, fallbackHero) {
+  const codeLower = code.toLowerCase();
+  for (const ext of ['webp', 'png']) {
+    const rel = `/assets/images/products/${categoryDir}/${codeLower}/${codeLower}-01-hero.${ext}`;
+    if (fs.existsSync(path.join(ROOT, rel.slice(1)))) return rel;
+  }
+  return fallbackHero;
+}
 
 function resolveSkuMedia(categoryDir, code, fallbackHero, fallbackFeature, fallbackHuman, fallbackDetail) {
   const codeLower = code.toLowerCase();
@@ -1919,8 +1930,8 @@ function renderPdpEcosystem(category = 'Adjustable Bed Bases', idx = 0) {
   const base = ADJUSTABLE_BASES[idx % ADJUSTABLE_BASES.length];
 
   const card3 = category === 'Smart Mattresses'
-    ? `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(base.heroImage, base.name)}</div><div class="pdp-eco-body"><strong>${esc(base.code)} Adjustable Base</strong><span>Contour-matched 0–65° / 0–42° elevation</span></div></article>`
-    : `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(mat.heroImage, mat.name)}</div><div class="pdp-eco-body"><strong>${esc(mat.code)} Smart Mattress</strong><span>${esc(mat.thickness)} · ${esc(mat.firmness)} contour core</span></div></article>`;
+    ? `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(resolveHeroImage('adjustable-bed-bases', base.code, base.heroImage), base.name)}</div><div class="pdp-eco-body"><strong>${esc(base.code)} Adjustable Base</strong><span>Contour-matched 0–65° / 0–42° elevation</span></div></article>`
+    : `<article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(resolveHeroImage('smart-mattresses', mat.code, mat.heroImage), mat.name)}</div><div class="pdp-eco-body"><strong>${esc(mat.code)} Smart Mattress</strong><span>${esc(mat.thickness)} · ${esc(mat.firmness)} contour core</span></div></article>`;
 
   return `<div class="pdp-eco-grid">
   <article class="pdp-eco-card"><div class="pdp-eco-media">${imgTag(remote.src, remote.label)}</div><div class="pdp-eco-body"><strong>${esc(remote.label)}</strong><span>Zero-G, TV, Anti-Snore &amp; custom OEM branding</span></div></article>
@@ -2135,7 +2146,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
   <div class="v4-container">
     <h2 style="margin-bottom:20px;">Related Adjustable Bed Base Platforms</h2>
     <div class="v4-grid-3">
-      ${related.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/adjustable-bed-bases/${r.slug}/">${imgTag(r.heroImage, r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/adjustable-bed-bases/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/adjustable-bed-bases/${r.slug}/">View Platform →</a></div></div></article>`).join('')}
+      ${related.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/adjustable-bed-bases/${r.slug}/">${imgTag(resolveHeroImage('adjustable-bed-bases', r.code, r.heroImage), r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/adjustable-bed-bases/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/adjustable-bed-bases/${r.slug}/">View Platform →</a></div></div></article>`).join('')}
     </div>
   </div>
 </section>`;
@@ -2305,7 +2316,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
   <div class="v4-container">
     <h2 style="margin-bottom:20px;">Related Smart Bed Platforms</h2>
     <div class="v4-grid-3">
-      ${relatedBeds.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/smart-beds/${r.slug}/">${imgTag(r.heroImage, r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/smart-beds/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/smart-beds/${r.slug}/">View Smart Bed →</a></div></div></article>`).join('')}
+      ${relatedBeds.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/smart-beds/${r.slug}/">${imgTag(resolveHeroImage('smart-beds', r.code, r.heroImage), r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/smart-beds/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/smart-beds/${r.slug}/">View Smart Bed →</a></div></div></article>`).join('')}
     </div>
   </div>
 </section>`;
@@ -2470,7 +2481,7 @@ ${renderFaqSection(`${m.code} Smart Mattress FAQ`, faqs)}
   <div class="v4-container">
     <h2 style="margin-bottom:20px;">Related Smart Mattress Platforms</h2>
     <div class="v4-grid-3">
-      ${relatedMat.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/smart-mattresses/${r.slug}/">${imgTag(r.heroImage, r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/smart-mattresses/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/smart-mattresses/${r.slug}/">View Mattress →</a></div></div></article>`).join('')}
+      ${relatedMat.map((r) => `<article class="v4-card"><a class="v4-card-media" href="/products/smart-mattresses/${r.slug}/">${imgTag(resolveHeroImage('smart-mattresses', r.code, r.heroImage), r.name)}</a><div class="v4-card-body"><span class="v4-chip">${esc(r.code)}</span><h3><a href="/products/smart-mattresses/${r.slug}/">${esc(r.name)}</a></h3><div class="v4-card-foot"><a class="v4-btn v4-btn-outline v4-btn-sm" href="/products/smart-mattresses/${r.slug}/">View Mattress →</a></div></div></article>`).join('')}
     </div>
   </div>
 </section>`;
@@ -3105,9 +3116,9 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261210-1">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261211-1">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261210-1');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261211-1');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
@@ -3119,7 +3130,7 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261210-3" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>\n</body>');
     } else {
       html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-3');
     }

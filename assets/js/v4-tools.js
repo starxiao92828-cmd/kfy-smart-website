@@ -73,20 +73,97 @@
     if (searchInput) searchInput.addEventListener('input', applyFilter);
   }
 
-  // 5. Product Gallery Thumbnails + Variant Switcher
+  // 5. Product Gallery Thumbnails + Auto-Rotation + Variant Switcher
   document.querySelectorAll('[data-v4-gallery]').forEach((gal) => {
     const stage = gal.querySelector('.v4-gallery-stage');
     const mainImg = gal.querySelector('[data-gallery-main]');
     const thumbs = [...gal.querySelectorAll('[data-gallery-thumb]')];
-    thumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!mainImg) return;
+    if (!mainImg || thumbs.length === 0) return;
+
+    let currentIdx = Math.max(0, thumbs.findIndex((t) => t.classList.contains('active')));
+    let timerId = null;
+    let paused = false;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const showSlide = (idx, withFade = true) => {
+      const targetIdx = ((idx % thumbs.length) + thumbs.length) % thumbs.length;
+      const btn = thumbs[targetIdx];
+      if (!btn || targetIdx === currentIdx && mainImg.src === btn.dataset.src) return;
+      currentIdx = targetIdx;
+      const applySwap = () => {
         mainImg.src = btn.dataset.src || mainImg.src;
         if (btn.dataset.alt) mainImg.alt = btn.dataset.alt;
         if (stage) stage.classList.toggle('is-cover', btn.dataset.fit === 'cover');
-        thumbs.forEach((t) => t.classList.toggle('active', t === btn));
+        thumbs.forEach((t, i) => t.classList.toggle('active', i === currentIdx));
+        mainImg.classList.remove('is-fading');
+      };
+      if (withFade && !reducedMotion) {
+        mainImg.classList.add('is-fading');
+        window.setTimeout(applySwap, 160);
+      } else {
+        applySwap();
+      }
+    };
+
+    const stopAuto = () => {
+      if (timerId) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (thumbs.length <= 1 || reducedMotion || paused || document.hidden) return;
+      timerId = window.setInterval(() => showSlide(currentIdx + 1, true), 4500);
+    };
+
+    if (stage && thumbs.length > 1) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'v4-gallery-nav v4-gallery-prev';
+      prevBtn.setAttribute('aria-label', 'Previous image');
+      prevBtn.textContent = '‹';
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'v4-gallery-nav v4-gallery-next';
+      nextBtn.setAttribute('aria-label', 'Next image');
+      nextBtn.textContent = '›';
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(currentIdx - 1, true);
+        startAuto();
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(currentIdx + 1, true);
+        startAuto();
+      });
+      stage.append(prevBtn, nextBtn);
+    }
+
+    thumbs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        showSlide(idx, true);
+        startAuto();
       });
     });
+
+    gal.addEventListener('mouseenter', () => { paused = true; stopAuto(); });
+    gal.addEventListener('mouseleave', () => { paused = false; startAuto(); });
+    gal.addEventListener('focusin', () => { paused = true; stopAuto(); });
+    gal.addEventListener('focusout', (e) => {
+      if (!gal.contains(e.relatedTarget)) {
+        paused = false;
+        startAuto();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    startAuto();
   });
 
   document.querySelectorAll('[data-v4-variants]').forEach((wrap) => {
