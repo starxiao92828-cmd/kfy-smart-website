@@ -1249,8 +1249,8 @@ ${renderOemBuilderSection('products')}`;
 ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
 
   writePage('products/adjustable-bed-bases/index.html', renderShell({
-    title: 'Adjustable Bed Base Manufacturer & OEM/ODM | 24 Platforms | KFY SMART',
-    description: 'Source 24 B2B adjustable bed base platforms from KFY SMART: UPS slim cartons up to 650/40HQ, zero-clearance, head-split, 4-motor lumbar, Hi-Low & D-Series.',
+    title: 'Adjustable Bed Base Manufacturer | 24 OEM Models | KFY SMART',
+    description: 'Factory-direct 24 B2B adjustable bed bases (Since 2001): UPS slim cartons up to 650/40HQ, zero-clearance, head-split, 4-motor lumbar & Hi-Low. MOQ 20+, UL/CE.',
     canonical: '/products/adjustable-bed-bases/',
     ogImage: '/assets/images/products/adjustable-bed-bases/bf111/hero.png',
     activeNav: 'products',
@@ -1359,8 +1359,8 @@ ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
 ${renderFaqSection('Smart Beds & Bedroom Suite FAQ', sbFaqs)}`;
 
   writePage('products/smart-beds/index.html', renderShell({
-    title: 'Smart Beds OEM/ODM (E1–E6) & Custom Headboards | KFY SMART',
-    description: 'Explore KFY SMART E1–E6 smart beds in 2mm cold-drawn steel plus HB01–HB08/CW012–CW014 custom headboards, smart nightstands, and 7 remote handset families.',
+    title: 'Smart Beds OEM Factory (E1–E6) | Steel Frames | KFY SMART',
+    description: 'OEM/ODM E1–E6 smart beds in 2mm cold-drawn steel with HB01–CW014 headboards, smart nightstands & 7 remotes. Pair with any standard mattress. MOQ 20+.',
     canonical: '/products/smart-beds/',
     ogImage: '/assets/images/products/smart-beds/e5/hero.png',
     activeNav: 'products',
@@ -1458,8 +1458,8 @@ ${renderFaqSection('Smart Beds & Bedroom Suite FAQ', sbFaqs)}`;
 ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 
   writePage('products/smart-mattresses/index.html', renderShell({
-    title: 'Smart Mattresses OEM/ODM (W1–W8) & 25cm Companion Mattresses | KFY SMART',
-    description: 'Source W1–W8 integrated smart mattresses (8"–13", W2 Medium) and 25 cm herringbone spring & memory foam adjustable-base companion mattresses from KFY SMART.',
+    title: 'Smart Mattresses OEM (W1–W8) | Built-In Motors | KFY SMART',
+    description: 'Source W1–W8 smart mattresses with built-in articulation motors (8"–13") & 25cm companion mattresses. CertiPUR-US, OEKO-TEX 100 & GRS 4.0 certified.',
     canonical: '/products/smart-mattresses/',
     ogImage: '/assets/images/products/smart-mattresses/w6/hero.png',
     activeNav: 'products',
