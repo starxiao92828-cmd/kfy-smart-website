@@ -13,7 +13,7 @@ import {
 } from '../data/v4-catalog.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-10';
+const TODAY = '2026-12-15';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
@@ -42,8 +42,16 @@ function orgNode() {
     '@type': 'Organization',
     '@id': `${BRAND.domain}/#organization`,
     name: BRAND.name,
+    alternateName: ['KFYSMART', 'KFY Smart Sleep', 'Anhui Care For You Network Technology', '凯福佑智能'],
     legalName: BRAND.legalName,
-    parentOrganization: { '@type': 'Organization', name: BRAND.group },
+    parentOrganization: {
+      '@type': 'Organization',
+      name: BRAND.group,
+      alternateName: ['凯福佑集团', 'KFY'],
+      subOrganization: [
+        { '@type': 'Organization', name: 'KFY Freight', url: 'https://www.kfyfreight.com/' },
+      ],
+    },
     url: `${BRAND.domain}/`,
     logo: `${BRAND.domain}/assets/logo/favicon-512.png`,
     description: `${BRAND.summary} Backed by partner manufacturing heritage since 2001 across four specialized equity-backed factories.`,
@@ -58,6 +66,14 @@ function orgNode() {
       '40HQ Container Mixed-SKU Export',
       'CertiPUR-US & OEKO-TEX 100 Material Compliance',
     ],
+    employee: {
+      '@type': 'Person',
+      name: 'Xing Xiao',
+      alternateName: ['Chris Xiao'],
+      jobTitle: 'Market Operations Director',
+      worksFor: { '@id': `${BRAND.domain}/#organization` },
+      sameAs: 'https://www.linkedin.com/in/chris-xiao-kfysmart/',
+    },
     sameAs: BRAND.sameAs,
     contactPoint: {
       '@type': 'ContactPoint',
