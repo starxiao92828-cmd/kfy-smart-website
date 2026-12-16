@@ -13,6 +13,11 @@
       "statusCode": 301
     },
     {
+      "source": "/news/smart-beds-vs-adjustable-bed-bases/",
+      "destination": "/news/smart-bed-vs-smart-mattress-oem-b2b-guide/",
+      "statusCode": 301
+    },
+    {
       "source": "/about.html",
       "destination": "/about/",
       "statusCode": 301

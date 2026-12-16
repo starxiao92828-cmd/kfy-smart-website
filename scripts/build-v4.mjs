@@ -3297,6 +3297,7 @@ ${newsLinks.join('\n')}
     redirects: [
       { source: '/index.html', destination: '/', statusCode: 301 },
       { source: '/news.html', destination: '/news/', statusCode: 301 },
+      { source: '/news/smart-beds-vs-adjustable-bed-bases/', destination: '/news/smart-bed-vs-smart-mattress-oem-b2b-guide/', statusCode: 301 },
       { source: '/about.html', destination: '/about/', statusCode: 301 },
       { source: '/contact.html', destination: '/contact/', statusCode: 301 },
       { source: '/products.html', destination: '/products/', statusCode: 301 },
