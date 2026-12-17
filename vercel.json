@@ -18,6 +18,26 @@
       "statusCode": 301
     },
     {
+      "source": "/news/adjustable-bed-bases-add-value/",
+      "destination": "/products/adjustable-bed-bases/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/three-core-product-lines/",
+      "destination": "/products/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/smart-sleep-hotels-senior-care/",
+      "destination": "/solutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/kfy-smart-new-b2b-website/",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
       "source": "/about.html",
       "destination": "/about/",
       "statusCode": 301
