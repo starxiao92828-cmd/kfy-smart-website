@@ -1225,6 +1225,16 @@ ${renderOemBuilderSection('products')}`;
     <div class="geo-meta"><span>MOQ: From 20 pcs (50 OKIN Ref.)</span><span>Lead Time: ~45 Days Ref.</span><span>Up to 650 / 40HQ</span><a href="/tools/container-calculator/">40HQ Mix Calculator ↗</a></div>
   </div>
 
+  <div style="margin:24px 0 32px;">
+    <h2 style="font-size:1.35rem;margin:0 0 12px;">Which Adjustable Bed Base Is Right for Your Channel?</h2>
+    <div class="v4-grid-4">
+      <div class="v4-trust-item" style="background:#fff;"><span>E-Commerce &amp; UPS Parcel</span><strong>BF111 / BC101 / D701</strong><p style="margin:6px 0 8px;color:var(--v4-muted);font-size:0.88rem;">4.3"–17 cm foldable cartons loading up to 650 Twin / 482 Queen per 40HQ for FedEx/UPS fulfillment.</p><a href="/products/adjustable-bed-bases/bf111-lightweight-ups-adjustable-bed-base/">View BF111 →</a></div>
+      <div class="v4-trust-item" style="background:#fff;"><span>Senior &amp; Assisted Living</span><strong>D704 / HS101 Hi-Low</strong><p style="margin:6px 0 8px;color:var(--v4-muted);font-size:0.88rem;">Vertical elevation &amp; dual-tilt frames with caster options for home care and senior comfort.</p><a href="/products/adjustable-bed-bases/d704-hi-low-tilt-adjustable-bed-base/">View D704 →</a></div>
+      <div class="v4-trust-item" style="background:#fff;"><span>UK &amp; European Slatted</span><strong>LS101 / LS301 Series</strong><p style="margin:6px 0 8px;color:var(--v4-muted);font-size:0.88rem;">European slatted suspension decks in EU 90–180×200 cm footprints up to 4-motor lumbar.</p><a href="/products/adjustable-bed-bases/ls301-4-motor-lumbar-neck-adjustable-bed-base/">View LS301 →</a></div>
+      <div class="v4-trust-item" style="background:#fff;"><span>Showroom &amp; Storage Upsell</span><strong>D702 / D801 Surround</strong><p style="margin:6px 0 8px;color:var(--v4-muted);font-size:0.88rem;">5-tier modular 2M–4M platforms and motorized under-bed storage surrounds for retail floors.</p><a href="/products/adjustable-bed-bases/d801-electric-storage-adjustable-bed-base/">View D801 →</a></div>
+    </div>
+  </div>
+
   <div class="v4-filter-bar" data-v4-base-filter>
     <div class="v4-filter-pills" role="group" aria-label="Filter adjustable bed bases">
       <button type="button" class="v4-pill active" data-filter-tag="all">All 24 Platforms</button>
@@ -1558,6 +1568,109 @@ function renderPdpSizeSelector(sizeList, sizesMap, labels = { a: 'Base Dimension
   </div>
   <script type="application/json" data-pdp-sizes>${JSON.stringify(sizesMap)}</script>
 </div>`;
+}
+
+function renderPdpDecisionFit({ sku, chooseBullets, switchText, switchHref, switchLabel }) {
+  return `<div class="v4-grid-2" style="margin:0 0 28px;">
+  <div class="v4-trust-item" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+    <span style="color:#15803d;">Choose ${esc(sku)} if you want</span>
+    <strong>Best Channel &amp; Spec Fit</strong>
+    <ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-ink);font-size:0.92rem;line-height:1.55;">
+      ${chooseBullets.map((x) => `<li>${esc(x)}</li>`).join('\n      ')}
+    </ul>
+  </div>
+  <div class="v4-trust-item" style="background:#fff7ed;border:1px solid #fed7aa;">
+    <span style="color:#b45309;">Choose another platform if you want</span>
+    <strong>Recommended Alternative</strong>
+    <p style="margin:8px 0 10px;color:var(--v4-ink);font-size:0.92rem;line-height:1.55;">${esc(switchText)}</p>
+    <a class="v4-btn v4-btn-outline v4-btn-sm" href="${esc(switchHref)}">${esc(switchLabel)} →</a>
+  </div>
+</div>`;
+}
+
+function buildBaseDecisionFit(b) {
+  if (/D704|HS101/i.test(b.code)) {
+    return {
+      sku: b.code,
+      chooseBullets: [
+        'Hi-Low vertical elevation or dual-tilt assisted-living ergonomics',
+        'Heavy-duty steel frame with residential upholstery or care casters',
+        'MOQ 20+ mixed-container sourcing backed by 4 partner factories since 2001',
+      ],
+      switchText: 'Need ultra-compact UPS/FedEx parcel cartons (up to 650 Twin / 40HQ) for e-commerce rather than Hi-Low elevation? Switch to BF111.',
+      switchHref: '/products/adjustable-bed-bases/bf111-lightweight-ups-adjustable-bed-base/',
+      switchLabel: 'Compare BF111 UPS Base',
+    };
+  }
+  if (/^LS/i.test(b.code)) {
+    return {
+      sku: b.code,
+      chooseBullets: [
+        'European slatted deck suspension for UK & EU mattress programs',
+        `${b.motors}-motor articulation (${b.angles}) in European footprints`,
+        'Custom private-label upholstery and container-mix flexibility',
+      ],
+      switchText: 'Need a 5-tier US/EU foldable platform with 4.3" slim parcel shipping instead of European slats? Compare D702 or BF111.',
+      switchHref: '/products/adjustable-bed-bases/d702-5-tier-modular-adjustable-bed-base/',
+      switchLabel: 'Compare D702 Modular Base',
+    };
+  }
+  if (b.upsReady) {
+    return {
+      sku: b.code,
+      chooseBullets: [
+        `Parcel-ready foldable carton engineering${b.max40HQ ? ` (up to ${b.max40HQ} units per 40HQ)` : ''}`,
+        `${b.motors}-motor articulation (${b.angles}) for high-velocity DTC/retail programs`,
+        'Low MOQ (20+ units) with CertiPUR-US / OEKO-TEX / CCC supply-chain compliance',
+      ],
+      switchText: 'Want a full-length upholstered surround frame or motorized under-bed storage lift for showroom upsells instead of a slim parcel base? See D801.',
+      switchHref: '/products/adjustable-bed-bases/d801-electric-storage-adjustable-bed-base/',
+      switchLabel: 'Compare D801 Storage Base',
+    };
+  }
+  return {
+    sku: b.code,
+    chooseBullets: [
+      `${b.motors}-motor ${b.tier} configuration (${b.angles})`,
+      'Modular BOM options (Bluetooth, massage, USB, LED, zero-clearance) for retail differentiation',
+      'MOQ 20+ trial flexibility with ~45-day production lead time',
+    ],
+    switchText: 'Prioritizing maximum 40HQ container density and UPS/FedEx small-parcel eligibility (650 Twin / 40HQ)? Compare BF111 Foldable Base.',
+    switchHref: '/products/adjustable-bed-bases/bf111-foldable-ups-adjustable-bed-base/',
+    switchLabel: 'Compare BF111 UPS Base',
+  };
+}
+
+function buildProductGroupNode({ urlPath, name, sku, category, images, description, additionalProperty, variantList }) {
+  return {
+    '@type': 'ProductGroup',
+    '@id': `${BRAND.domain}${urlPath}#product`,
+    name,
+    productGroupID: sku,
+    category,
+    brand: { '@type': 'Brand', name: BRAND.name },
+    manufacturer: { '@id': `${BRAND.domain}/#organization` },
+    image: images,
+    description,
+    url: `${BRAND.domain}${urlPath}`,
+    variesBy: ['https://schema.org/size'],
+    additionalProperty,
+    hasVariant: variantList.map((v) => ({
+      '@type': 'Product',
+      name: `${name} (${v.label})`,
+      sku: `${sku}-${String(v.key).replace(/[^a-zA-Z0-9]+/g, '-').toUpperCase()}`,
+      size: v.label,
+      image: images[0],
+      description: `${name} — ${v.label}`,
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `${BRAND.domain}/contact/#product=${encodeURIComponent(sku)}`,
+        seller: { '@id': `${BRAND.domain}/#organization` },
+      },
+    })),
+  };
 }
 
 const PDP_REMOTES = [
@@ -2190,6 +2303,7 @@ function buildProductDetailPages() {
     <p>${esc(b.quickAnswer)}</p>
     <div class="geo-meta"><span>Brand: KFY SMART</span><span>${b.motors}-Motor Platform</span><span>${b.foldable ? 'Foldable' : 'Non-Folding Surround'}</span><a href="/products/adjustable-bed-bases/">Compare All 24 Bases ↗</a></div>
   </div>
+  ${renderPdpDecisionFit(buildBaseDecisionFit(b))}
 </div>
 <section class="v4-section">
   <div class="v4-container">
@@ -2218,6 +2332,17 @@ ${chapterDarkHtml}
     </div>
     ${renderPdpEcosystem('Adjustable Bed Bases', i)}
     ${specTablesHtml}
+    <div style="margin-top:36px;">
+      <h3 style="margin:0 0 12px;">Compare ${esc(b.code)} with Sibling Adjustable Bed Bases</h3>
+      <div class="geo-table-wrap">
+        <table class="geo-table">
+          <thead><tr><th>Model</th><th>Motors</th><th>Foldable</th><th>UPS Ready</th><th>Key Positioning</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[b, ...related].map((r, idx) => `<tr><th>${esc(r.code)}${idx === 0 ? ' (Current)' : ''}</th><td>${r.motors}M</td><td>${r.foldable ? 'Yes' : 'No'}</td><td>${r.upsReady ? 'Yes' : 'Project Confirmed'}</td><td>${esc(r.tagline)}</td><td>${idx === 0 ? 'Selected' : `<a href="/products/adjustable-bed-bases/${r.slug}/">View ${esc(r.code)} →</a>`}</td></tr>`).join('\n            ')}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
@@ -2230,32 +2355,21 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
   </div>
 </section>`;
 
-    const productNode = {
-      '@type': 'Product',
-      '@id': `${BRAND.domain}${urlPath}#product`,
+    const productNode = buildProductGroupNode({
+      urlPath,
       name: b.name,
       sku: b.code,
-      mpn: b.code,
       category: 'Adjustable Bed Bases',
-      brand: { '@type': 'Brand', name: BRAND.name },
-      manufacturer: { '@id': `${BRAND.domain}/#organization` },
-      image: [`${BRAND.domain}${b.heroImage}`, `${BRAND.domain}${b.sceneImage}`],
+      images: [`${BRAND.domain}${b.heroImage}`, `${BRAND.domain}${b.sceneImage}`],
       description: b.shortDesc,
-      url: `${BRAND.domain}${urlPath}`,
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Motors', value: `${b.motors}` },
         { '@type': 'PropertyValue', name: 'Articulation', value: b.angles },
         { '@type': 'PropertyValue', name: 'Foldable Structure', value: b.foldable ? 'Yes' : 'No' },
         { '@type': 'PropertyValue', name: 'UPS Parcel Eligible', value: b.upsReady ? 'Yes' : 'Project Confirmed' },
       ],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        url: `${BRAND.domain}/contact/#product=${encodeURIComponent(b.code)}`,
-        seller: { '@id': `${BRAND.domain}/#organization` },
-      },
-    };
+      variantList: sizeList,
+    });
 
     const html = renderShell({
       title: `${b.code} ${b.tagline.split('·')[0].trim()} Adjustable Base | KFY SMART`,
@@ -2336,6 +2450,17 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
     <p>${esc(b.quickAnswer)}</p>
     <div class="geo-meta"><span>2026 Smart Bed Catalog</span><span>2mm Cold-Drawn Steel</span><span>OEM/ODM Configurable</span><a href="/products/smart-beds/">All Smart Beds ↗</a></div>
   </div>
+  ${renderPdpDecisionFit({
+    sku: b.code,
+    chooseBullets: [
+      'A motorized 2 mm cold-drawn steel bed chassis paired with any standard or 25 cm companion mattress',
+      'Optional upholstered surrounds, HB01–CW014 headboards, and matching smart nightstands',
+      'MOQ 20+ turnkey bedroom suite OEM/ODM backed by 4 equity partner factories',
+    ],
+    switchText: 'Need an all-in-one mattress with motors built inside the mattress core so it works on a flat non-motorized bed frame? Switch to W1–W8 Smart Mattresses.',
+    switchHref: '/products/smart-mattresses/',
+    switchLabel: 'Compare W1–W8 Smart Mattresses',
+  })}
 </div>
 <section class="v4-section">
   <div class="v4-container">
@@ -2388,6 +2513,17 @@ ${renderPdpSceneSpotlight({ ...bedSpotlight, sceneImg: bedMedia.humanImg })}
         <tbody>${b.packingRef.map((r) => `<tr><th>${esc(r.size)}</th><td>${esc(r.carton)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
+    <div style="margin-top:36px;">
+      <h3 style="margin:0 0 12px;">Compare ${esc(b.code)} with Sibling Smart Bed Platforms</h3>
+      <div class="geo-table-wrap">
+        <table class="geo-table">
+          <thead><tr><th>Model</th><th>Frame Structure</th><th>Standard Lift</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[b, ...relatedBeds].map((r, idx) => `<tr><th>${esc(r.code)}${idx === 0 ? ' (Current)' : ''}</th><td>${esc(r.frameStructure)}</td><td>${esc(r.basicFunctions.join(', '))}</td><td>${idx === 0 ? 'Selected' : `<a href="/products/smart-beds/${r.slug}/">View ${esc(r.code)} →</a>`}</td></tr>`).join('\n            ')}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
@@ -2400,30 +2536,19 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
   </div>
 </section>`;
 
-    const productNode = {
-      '@type': 'Product',
-      '@id': `${BRAND.domain}${urlPath}#product`,
+    const productNode = buildProductGroupNode({
+      urlPath,
       name: b.name,
       sku: b.code,
-      mpn: b.code,
       category: 'Smart Beds',
-      brand: { '@type': 'Brand', name: BRAND.name },
-      manufacturer: { '@id': `${BRAND.domain}/#organization` },
-      image: b.gallery.map((g) => `${BRAND.domain}${g}`),
+      images: b.gallery.map((g) => `${BRAND.domain}${g}`),
       description: b.frameStructure,
-      url: `${BRAND.domain}${urlPath}`,
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Frame Material', value: 'Cold-drawn steel, 2 mm wall thickness' },
         { '@type': 'PropertyValue', name: 'Standard Lift', value: b.basicFunctions.join(', ') },
       ],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        url: `${BRAND.domain}/contact/#product=${encodeURIComponent(b.code)}`,
-        seller: { '@id': `${BRAND.domain}/#organization` },
-      },
-    };
+      variantList: bedSizeList,
+    });
 
     writePage(`products/smart-beds/${b.slug}/index.html`, renderShell({
       title: `${b.code} Smart Bed OEM/ODM | 2mm Steel Frame | KFY SMART`,
@@ -2503,6 +2628,17 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
     <p>${esc(m.quickAnswer)}</p>
     <div class="geo-meta"><span>Thickness: ${esc(m.thickness)}</span><span>Firmness: ${esc(m.firmness)}</span><span>Segment: ${esc(m.segment)}</span><a href="/products/smart-mattresses/">Compare W1–W8 ↗</a></div>
   </div>
+  ${renderPdpDecisionFit({
+    sku: m.code,
+    chooseBullets: [
+      `Built-in internal articulation motors (${m.thickness} · ${m.firmness}) for flat bed frames`,
+      `${m.segment} positioning with CertiPUR-US® / OEKO-TEX® 100 / GRS 4.0 material standards`,
+      'MOQ 20+ private-label readiness with up to 10-year selected warranty reference',
+    ],
+    switchText: 'Prefer an external motorized steel adjustable base where customers can swap or upgrade standard mattresses independently? Switch to Adjustable Bed Bases or E1–E6 Smart Beds.',
+    switchHref: '/products/adjustable-bed-bases/',
+    switchLabel: 'Compare 24 Adjustable Bases',
+  })}
 </div>
 <section class="v4-section">
   <div class="v4-container">
@@ -2553,6 +2689,17 @@ ${renderPdpSceneSpotlight({ ...matSpotlight, sceneImg: matMedia.humanImg })}
         <tbody>${m.packingRef.map((r) => `<tr><th>${esc(r.size)}</th><td>${esc(r.carton)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
+    <div style="margin-top:36px;">
+      <h3 style="margin:0 0 12px;">Compare ${esc(m.code)} with Sibling Smart Mattresses</h3>
+      <div class="geo-table-wrap">
+        <table class="geo-table">
+          <thead><tr><th>Model</th><th>Thickness</th><th>Firmness</th><th>Target Segment</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[m, ...relatedMat].map((r, idx) => `<tr><th>${esc(r.code)}${idx === 0 ? ' (Current)' : ''}</th><td>${esc(r.thickness)}</td><td>${esc(r.firmness)}</td><td>${esc(r.segment)}</td><td>${idx === 0 ? 'Selected' : `<a href="/products/smart-mattresses/${r.slug}/">View ${esc(r.code)} →</a>`}</td></tr>`).join('\n            ')}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 ${renderFaqSection(`${m.code} Smart Mattress FAQ`, faqs)}
@@ -2565,31 +2712,20 @@ ${renderFaqSection(`${m.code} Smart Mattress FAQ`, faqs)}
   </div>
 </section>`;
 
-    const productNode = {
-      '@type': 'Product',
-      '@id': `${BRAND.domain}${urlPath}#product`,
+    const productNode = buildProductGroupNode({
+      urlPath,
       name: m.name,
       sku: m.code,
-      mpn: m.code,
       category: 'Smart Mattresses',
-      brand: { '@type': 'Brand', name: BRAND.name },
-      manufacturer: { '@id': `${BRAND.domain}/#organization` },
-      image: [`${BRAND.domain}${m.heroImage}`, `${BRAND.domain}${m.sceneImage}`],
+      images: [`${BRAND.domain}${m.heroImage}`, `${BRAND.domain}${m.sceneImage}`],
       description: m.shortDesc,
-      url: `${BRAND.domain}${urlPath}`,
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Thickness', value: m.thickness },
         { '@type': 'PropertyValue', name: 'Firmness', value: m.firmness },
         { '@type': 'PropertyValue', name: 'Materials', value: m.materials },
       ],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        url: `${BRAND.domain}/contact/#product=${encodeURIComponent(m.code)}`,
-        seller: { '@id': `${BRAND.domain}/#organization` },
-      },
-    };
+      variantList: matSizeList,
+    });
 
     writePage(`products/smart-mattresses/${m.slug}/index.html`, renderShell({
       title: `${m.code} ${m.thickness} ${m.firmness} Smart Mattress OEM | KFY SMART`,
@@ -2851,6 +2987,26 @@ ${renderFaqSection('Container Loading & Freight FAQ', calcFaqs)}`,
     <p>KFY SMART (operated by Anhui Care For You Network Technology Co., Ltd., part of KFY Group in Hefei, China) combines equity interests in four specialized partner factories (with manufacturing roots since 2001) with unified export logistics. Buyers can mix 24 Adjustable Bed Base platforms (loading up to 650 Twin / 380 Queen units per 40HQ in 4.3" slim UPS cartons), E1–E6 Smart Beds, and W1–W8 Smart Mattresses from 20-unit MOQs under ~45-day production schedules and 6-stage pre-shipment inspection.</p>
     <div class="geo-meta"><span>Entity: Anhui Care For You Network Technology Co., Ltd.</span><span>Partner Heritage: Since 2001</span><span>4 Equity Partner Factories</span><a href="/contact/">Request Company Profile ↗</a></div>
   </div>
+  <div class="v4-grid-2" style="margin:0 0 32px;">
+    <div class="v4-trust-item" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+      <span style="color:#15803d;">What We Supply (B2B Scope)</span>
+      <strong>OEM / ODM &amp; Wholesale Programs</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-ink);font-size:0.9rem;line-height:1.55;">
+        <li>Brand, retailer, importer &amp; hospitality orders from <strong>MOQ 20+ units</strong> (50 OKIN ref.)</li>
+        <li>Mixed 40HQ container loading across bases, smart beds, headboards &amp; 25 cm mattresses</li>
+        <li>Private-label packaging, carton drop-test engineering &amp; 6-stage AQL QC</li>
+      </ul>
+    </div>
+    <div class="v4-trust-item" style="background:#fff7ed;border:1px solid #fed7aa;">
+      <span style="color:#b45309;">What We Don’t Do (Clear Boundaries)</span>
+      <strong>Explicit Procurement Limits</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;color:var(--v4-ink);font-size:0.9rem;line-height:1.55;">
+        <li>No single-unit B2C retail orders or individual consumer drop-shipping</li>
+        <li>No medical-device, clinical diagnosis, or hospital treatment claims on Hi-Low/care models</li>
+        <li>E1–E6 Smart Beds ship as motorized frames; mattresses are sourced or bundled separately</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <section class="v4-section v4-section-white">
@@ -3081,9 +3237,17 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
       <a class="contact-method" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener"><b>WhatsApp</b><span>${BRAND.whatsapp}</span></a>
       <a class="contact-method" href="mailto:${BRAND.email}"><b>Email</b><span>${BRAND.email}</span></a>
       <a class="contact-method" href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>KFY SMART</span></a>
-      <div class="contact-method" style="border-bottom:0;"><b>Headquarters</b><span>Hefei, Anhui, China · ${BRAND.group}</span></div>
-      <div style="margin-top:18px;padding:14px;border-radius:12px;background:var(--v4-bg);border:1px solid var(--v4-line);font-size:0.86rem;color:var(--v4-muted);">
-        Need container loading numbers first? <a style="color:var(--v4-accent);font-weight:700;" href="/tools/container-calculator/">Open the 40HQ Calculator →</a>
+      <div class="contact-method" style="border-bottom:0;"><b>Legal Entity &amp; HQ</b><span>${esc(BRAND.legalName)} · ${esc(BRAND.location)} (${esc(BRAND.group)})</span></div>
+      <div style="margin-top:14px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid var(--v4-line);font-size:0.86rem;color:var(--v4-ink);">
+        <strong style="display:block;margin-bottom:6px;color:var(--v4-navy);">What Happens Next (Response SLA)</strong>
+        <ol style="margin:0;padding-left:18px;color:var(--v4-muted);line-height:1.55;">
+          <li>Reply within <strong>1 business day (24h)</strong> from our Hefei B2B desk</li>
+          <li>Receive itemized SKU spec sheet, MOQ (20+) &amp; 40HQ container mix plan</li>
+          <li>Confirm sample / video factory audit (~45d standard production)</li>
+        </ol>
+      </div>
+      <div style="margin-top:14px;padding:14px;border-radius:12px;background:var(--v4-bg);border:1px solid var(--v4-line);font-size:0.86rem;color:var(--v4-muted);">
+        Need container math or warranty terms first? <a style="color:var(--v4-accent);font-weight:700;" href="/tools/container-calculator/">40HQ Calculator →</a> · <a style="color:var(--v4-accent);font-weight:700;" href="/shipping-and-warranty/">Shipping &amp; Warranty Policy →</a>
       </div>
     </aside>
   </div>
@@ -3099,6 +3263,77 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
     extraScripts: '<script src="/assets/js/contact-form.js?v=20261204" defer></script>',
     graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }])],
     body: contactBody,
+  }));
+
+  // /shipping-and-warranty/index.html — B2B Delivery, Container Loading & Warranty Policy
+  const swFaqs = [
+    { q: 'What is KFY SMART’s standard MOQ and production lead time for OEM/ODM orders?', a: 'Standard trial and wholesale orders start at MOQ 20 units (50 units for select OKIN motor builds), with typical production lead time around 45 days after specification freeze and deposit.' },
+    { q: 'How many adjustable bed bases fit in a 40HQ container, and can SKUs be mixed?', a: 'Yes, buyers can mix adjustable bed bases, E1–E6 smart beds, headboards, and 25 cm companion mattresses in one 40HQ container. Ultra-slim 4.3" UPS-ready foldable models (such as BF111 and BC101) load up to 650 Twin XL or 380–482 Queen units per 40HQ.' },
+    { q: 'What warranty and after-sales spare-parts policy applies to KFY SMART products?', a: 'Selected smart mattress programs reference up to a 10-year mattress warranty, while adjustable bed base steel frames, actuators, control boxes, and remote handsets carry project-confirmed multi-year component warranties backed by spare-parts kits shipped with container orders.' },
+    { q: 'Does KFY SMART handle C-end consumer returns or single-unit retail parcel shipping?', a: 'No. KFY SMART operates strictly as a B2B OEM/ODM manufacturer and wholesale exporter. All warranty claims, spare-parts replacements, and pre-shipment AQL inspections are handled directly with our B2B importer, brand, or retail partners.' },
+  ];
+  const swBody = `
+<section class="v4-hero" style="padding:48px 0;">
+  <div class="v4-container">
+    <span class="v4-eyebrow">B2B Logistics, MOQ &amp; After-Sales Standards</span>
+    <h1>Shipping, 40HQ Container Loading &amp; OEM Warranty Policy</h1>
+    <p class="v4-hero-lead">Clear, machine-readable B2B terms for MOQ (20+ units), ~45-day production lead times, UPS/FedEx drop-test parcel cartons, mixed 40HQ loading, and component warranty &amp; spare-parts support.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+      <a class="v4-btn v4-btn-primary" href="/tools/container-calculator/">Open 40HQ Mix Calculator →</a>
+      <a class="v4-btn v4-btn-ghost-light" href="/contact/">Request Freight &amp; BOM Quote</a>
+    </div>
+  </div>
+</section>
+<div class="v4-container">
+  <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span aria-current="page">Shipping &amp; Warranty</span></nav>
+  <div class="geo-brief">
+    <span class="geo-eyebrow">Quick Answer · B2B Delivery &amp; Warranty</span>
+    <h2>What Are KFY SMART’s Standard MOQ, Lead Time, Container Mix &amp; Warranty Terms?</h2>
+    <p>KFY SMART (operated by ${esc(BRAND.legalName)}, ${esc(BRAND.group)}) supplies B2B OEM/ODM orders from <strong>20-unit MOQ</strong> (50 units for select OKIN builds) with typical <strong>~45-day production lead times</strong>. Buyers can mix 24 Adjustable Bed Bases (loading up to <strong>650 Twin XL / 482 Queen per 40HQ</strong> in UPS-ready cartons), E1–E6 Smart Beds, headboards, and 25 cm companion mattresses in one container. Selected smart mattresses carry up to a <strong>10-year warranty reference</strong>, and adjustable bases are supported by project-confirmed frame/actuator warranties and container-packed spare parts.</p>
+    <div class="geo-meta"><span>MOQ: 20+ Units</span><span>Lead Time: ~45 Days</span><span>40HQ Mix-Load Enabled</span><a href="/compliance/">6-Stage QC Gates ↗</a></div>
+  </div>
+
+  <section class="v4-section" style="padding-top:16px;">
+    <h2 style="margin-bottom:14px;">Packaging, Container Density &amp; Delivery Matrix</h2>
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <thead><tr><th>Program Type</th><th>Representative SKUs</th><th>Packaging Architecture</th><th>40HQ Load Benchmark</th><th>Typical Lead Time</th></tr></thead>
+        <tbody>
+          <tr><th>UPS / FedEx Parcel Foldable Bases</th><td>BF111, BC101, BC201, D401, D701</td><td>4.3"–17 cm slim foldable export cartons</td><td>Up to 650 Twin / 380–482 Queen / 454 King</td><td>~45 Days (MOQ 20+)</td></tr>
+          <tr><th>Modular &amp; Hi-Low Surround Bases</th><td>D702, D703, D704, D801, HS101, LS301</td><td>Reinforced multi-zone or surround cartons</td><td>Confirmed per SKU &amp; size mix</td><td>~45 Days (MOQ 20+)</td></tr>
+          <tr><th>Smart Beds (2mm Steel Chassis)</th><td>E1–E6 + HB01–CW014</td><td>Knock-down steel chassis + upholstered panels</td><td>Co-loadable with 25 cm companion mattresses</td><td>~45 Days (MOQ 20+)</td></tr>
+          <tr><th>Smart &amp; Companion Mattresses</th><td>W1–W8 + 25 cm Companion</td><td>Compressed roll-pack or flat palletized</td><td>Co-loadable in mixed 40HQ containers</td><td>~45 Days (MOQ 20+)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v4-section v4-section-white" style="padding:36px;border-radius:18px;border:1px solid var(--v4-line);margin-bottom:36px;">
+    <h2 style="margin-top:0;">Warranty Scope, Spare Parts &amp; Pre-Shipment Inspection</h2>
+    <div class="v4-grid-2" style="margin-top:16px;">
+      <div class="v4-trust-item" style="background:var(--v4-bg);">
+        <span>Pre-Shipment Quality Assurance</span>
+        <strong>6-Stage QC + Third-Party Audits</strong>
+        <p style="margin-top:8px;color:var(--v4-muted);">Every batch undergoes frame weld checks, actuator load-cycle testing, drop-test carton verification, and AQL pre-shipment photo/video sign-off (SGS / Intertek inspections welcome).</p>
+      </div>
+      <div class="v4-trust-item" style="background:var(--v4-bg);">
+        <span>After-Sales &amp; Component Coverage</span>
+        <strong>Spare-Parts Kits + Written BOM Terms</strong>
+        <p style="margin-top:8px;color:var(--v4-muted);">Container orders include agreed spare actuators, control boxes, and remote handsets to keep dealer after-sales resolution fast without international return shipping of whole frames.</p>
+      </div>
+    </div>
+  </section>
+</div>
+${renderFaqSection('B2B Shipping & Warranty FAQ', swFaqs)}`;
+
+  writePage('shipping-and-warranty/index.html', renderShell({
+    title: 'B2B Shipping, 40HQ Loading & OEM Warranty Policy | KFY SMART',
+    description: 'KFY SMART B2B OEM/ODM delivery terms: MOQ 20+, ~45-day production, up to 650 UPS-ready bases per 40HQ, mixed-container loading, and component warranty support.',
+    canonical: '/shipping-and-warranty/',
+    ogImage: '/assets/images/about-v2/oem-odm/06-loading-dispatch.webp',
+    activeNav: 'about',
+    graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Shipping & Warranty', url: '/shipping-and-warranty/' }]), faqNode(swFaqs)],
+    body: swBody,
   }));
 
   // /404.html (keep noindex, nofollow)
@@ -3269,6 +3504,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml
 - [OEM / ODM Programs](${BRAND.domain}/oem-odm/): Interactive OEM Spec Builder, workflow, and modular upgrades
 - [Channel Solutions](${BRAND.domain}/solutions/): E-Commerce, Retailers, Hospitality, and Senior & Assisted Living stacks
 - [Quality & Compliance](${BRAND.domain}/compliance/): 6-stage QC gates and market-specific documentation review
+- [Shipping & Warranty Policy](${BRAND.domain}/shipping-and-warranty/): MOQ 20+, ~45-day lead time, 40HQ mixed-load rules, and OEM spare-parts/warranty terms
 - [40HQ Container Calculator](${BRAND.domain}/tools/container-calculator/): Interactive mixed-SKU 40HQ fill & weight estimator
 
 ## Adjustable Bed Base Platforms (24)

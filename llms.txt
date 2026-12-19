@@ -25,6 +25,7 @@
 - [OEM / ODM Programs](https://www.kfysmart.com/oem-odm/): Interactive OEM Spec Builder, workflow, and modular upgrades
 - [Channel Solutions](https://www.kfysmart.com/solutions/): E-Commerce, Retailers, Hospitality, and Senior & Assisted Living stacks
 - [Quality & Compliance](https://www.kfysmart.com/compliance/): 6-stage QC gates and market-specific documentation review
+- [Shipping & Warranty Policy](https://www.kfysmart.com/shipping-and-warranty/): MOQ 20+, ~45-day lead time, 40HQ mixed-load rules, and OEM spare-parts/warranty terms
 - [40HQ Container Calculator](https://www.kfysmart.com/tools/container-calculator/): Interactive mixed-SKU 40HQ fill & weight estimator
 
 ## Adjustable Bed Base Platforms (24)
