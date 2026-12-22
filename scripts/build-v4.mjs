@@ -24,11 +24,12 @@ function esc(s = '') {
     .replace(/"/g, '&quot;');
 }
 
-function imgTag(src, alt, { cls = '', loading = 'lazy', fallbackW = 1200, fallbackH = 750 } = {}) {
+function imgTag(src, alt, { cls = '', loading = 'lazy', fetchpriority = '', fallbackW = 1200, fallbackH = 750 } = {}) {
   const d = DIMS[src] || { w: fallbackW, h: fallbackH };
   const cAttr = cls ? ` class="${esc(cls)}"` : '';
   const lAttr = loading ? ` loading="${loading}"` : '';
-  return `<img src="${esc(src)}" alt="${esc(alt)}" width="${d.w}" height="${d.h}"${cAttr}${lAttr}>`;
+  const fpAttr = fetchpriority ? ` fetchpriority="${esc(fetchpriority)}"` : '';
+  return `<img src="${esc(src)}" alt="${esc(alt)}" width="${d.w}" height="${d.h}"${cAttr}${lAttr}${fpAttr} decoding="async">`;
 }
 
 function writePage(relPath, html) {
@@ -244,7 +245,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
 <html lang="en">
 <head>
   <link rel="stylesheet" href="/assets/css/analytics-consent.css?v=3d6fb00">
-  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts"></script>
+  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)}</title>
@@ -270,7 +271,7 @@ ${headerHtml(activeNav)}
 ${body}
 </main>
 ${footerHtml()}
-<script src="/assets/js/site-config.js"></script>
+<script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
 <script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>
 ${extraScripts}
@@ -297,17 +298,17 @@ function renderOemSharedStep1Html() {
   <div class="oem-step-head"><h3>1. Select Product Pillar</h3><span>Choose your core category</span></div>
   <div class="oem-pillar-grid">
     <button type="button" class="oem-pillar-card active" data-vb-line="Adjustable Bed Bases">
-      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.png', 'Adjustable Bed Bases', { loading: 'eager' })}</div>
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.webp', 'Adjustable Bed Bases', { loading: 'lazy' })}</div>
       <strong>Adjustable Bed Bases</strong>
       <small>24 Platforms · Up to 650/40HQ</small>
     </button>
     <button type="button" class="oem-pillar-card" data-vb-line="Smart Beds">
-      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-beds/e5/hero.png', 'Smart Beds E1 to E6', { loading: 'eager' })}</div>
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-beds/e5/hero.png', 'Smart Beds E1 to E6', { loading: 'lazy' })}</div>
       <strong>Smart Beds</strong>
       <small>E1–E6 + Headboards &amp; Remotes</small>
     </button>
     <button type="button" class="oem-pillar-card" data-vb-line="Smart Mattresses">
-      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-mattresses/w6/hero.png', 'Smart Mattresses W1 to W8', { loading: 'eager' })}</div>
+      <div class="oem-pillar-thumb">${imgTag('/assets/images/products/smart-mattresses/w6/hero.webp', 'Smart Mattresses W1 to W8', { loading: 'lazy' })}</div>
       <strong>Smart Mattresses</strong>
       <small>W1–W8 + 25cm Companion</small>
     </button>
@@ -385,7 +386,7 @@ function renderOemBuilderSection(idPrefix = 'home') {
         </div>
         <div class="oem1-stage">
           <span class="oem1-stage-tag" data-vb-preview-tag>Adjustable Bed Bases · Up to 650 / 40HQ</span>
-          ${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.png', 'Selected KFY SMART platform preview', { loading: 'eager', cls: 'oem1-stage-img' })}
+          ${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.webp', 'Selected KFY SMART platform preview', { loading: 'lazy', cls: 'oem1-stage-img' })}
           <span class="oem1-stage-size" data-vb-preview-size>US Sizes</span>
         </div>
         <div>
@@ -809,7 +810,7 @@ function renderHomeSectionsBelowHero() {
           </div>
         </div>
         <div class="v4-card-media" style="border:1px solid var(--v4-line);border-radius:16px;">
-          ${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.png', 'BF111 lightweight UPS adjustable bed base', { loading: 'eager' })}
+          ${imgTag('/assets/images/products/adjustable-bed-bases/bf111/hero.webp', 'BF111 lightweight UPS adjustable bed base', { loading: 'eager', fetchpriority: 'high' })}
         </div>
       </div>
 
@@ -831,7 +832,7 @@ function renderHomeSectionsBelowHero() {
           </div>
         </div>
         <div class="v4-card-media cover" style="border:1px solid var(--v4-line);border-radius:16px;">
-          ${imgTag('/assets/images/products/adjustable-bed-bases/ls301/scene.png', 'LS301 4-motor adjustable bed base showroom scene', { loading: 'eager' })}
+          ${imgTag('/assets/images/products/adjustable-bed-bases/ls301/scene.webp', 'LS301 4-motor adjustable bed base showroom scene', { loading: 'lazy' })}
         </div>
       </div>
 
@@ -853,7 +854,7 @@ function renderHomeSectionsBelowHero() {
           </div>
         </div>
         <div class="v4-card-media" style="border:1px solid var(--v4-line);border-radius:16px;">
-          ${imgTag('/assets/images/products/smart-beds/e5/hero.png', 'E5 integral frame smart bed with headboard', { loading: 'eager' })}
+          ${imgTag('/assets/images/products/smart-beds/e5/hero.png', 'E5 integral frame smart bed with headboard', { loading: 'lazy' })}
         </div>
       </div>
 
@@ -875,7 +876,7 @@ function renderHomeSectionsBelowHero() {
           </div>
         </div>
         <div class="v4-card-media" style="border:1px solid var(--v4-line);border-radius:16px;">
-          ${imgTag('/assets/images/products/adjustable-bed-bases/hs101/hero.png', 'HS101 Hi-Low vertical lift adjustable bed base', { loading: 'eager' })}
+          ${imgTag('/assets/images/products/adjustable-bed-bases/hs101/hero.png', 'HS101 Hi-Low vertical lift adjustable bed base', { loading: 'lazy' })}
         </div>
       </div>
     </div>
@@ -892,7 +893,7 @@ function renderHomeSectionsBelowHero() {
     <div class="v4-grid-3">
       <article class="v4-card">
         <a class="v4-card-media cover" href="/products/adjustable-bed-bases/">
-          ${imgTag('/assets/images/products/applications/base-scene-flagship-surround.png', 'Adjustable bed bases real product lifestyle showcase')}
+          ${imgTag('/assets/images/products/applications/base-scene-flagship-surround.webp', 'Adjustable bed bases real product lifestyle showcase')}
         </a>
         <div class="v4-card-body">
           <span class="v4-eyebrow">Pillar 01 · 24 Platforms</span>
@@ -1090,7 +1091,7 @@ function buildHome() {
     description: 'B2B manufacturer-backed supplier of 24 adjustable bed base platforms, E1–E6 smart beds, W1–W8 smart mattresses, and custom OEM/ODM sleep programs.',
     canonical: '/',
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
-    extraHead: '<link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261204-3">\n  <link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
+    extraHead: '<link rel="preload" as="image" href="/assets/images/products/adjustable-bed-bases/bf111/hero.webp" fetchpriority="high">\n  <link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261204-3">\n  <link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
     extraScripts: '<script src="/assets/js/v4-hero-prototypes.js?v=20261204-3" defer></script>\n<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
     graph: [...PRODUCT_PROOF_VIDEO_NODES],
     body,
@@ -1275,8 +1276,8 @@ ${renderOemBuilderSection('products')}`;
 ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
 
   writePage('products/adjustable-bed-bases/index.html', renderShell({
-    title: 'Adjustable Bed Base Manufacturer | 24 OEM Models | KFY SMART',
-    description: 'Factory-direct 24 B2B adjustable bed bases (Since 2001): UPS slim cartons up to 650/40HQ, zero-clearance, head-split, 4-motor lumbar & Hi-Low. MOQ 20+, UL/CE.',
+    title: 'Adjustable Bed Base Factory | 24 OEM Models, MOQ 20+ | KFY SMART',
+    description: 'Factory-direct 24 B2B adjustable bed bases (4 equity partner factories since 2001): 650/40HQ UPS foldable cartons, UL/CE/CertiPUR-US & direct 40HQ quote. MOQ 20+.',
     canonical: '/products/adjustable-bed-bases/',
     ogImage: '/assets/images/products/adjustable-bed-bases/bf111/hero.png',
     activeNav: 'products',
@@ -1385,8 +1386,8 @@ ${renderFaqSection('Adjustable Bed Base Sourcing FAQ', basesFaqs)}`;
 ${renderFaqSection('Smart Beds & Bedroom Suite FAQ', sbFaqs)}`;
 
   writePage('products/smart-beds/index.html', renderShell({
-    title: 'Smart Beds OEM Factory (E1–E6) | Steel Frames | KFY SMART',
-    description: 'OEM/ODM E1–E6 smart beds in 2mm cold-drawn steel with HB01–CW014 headboards, smart nightstands & 7 remotes. Pair with any standard mattress. MOQ 20+.',
+    title: 'Smart Bed Frame OEM Factory (E1–E6) | MOQ 20+ | KFY SMART',
+    description: 'OEM/ODM E1–E6 smart bed frames in 2mm cold-drawn steel with custom headboards & nightstands. Pair with any mattress. MOQ 20+ · direct factory quote.',
     canonical: '/products/smart-beds/',
     ogImage: '/assets/images/products/smart-beds/e5/hero.png',
     activeNav: 'products',
@@ -3210,6 +3211,16 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
   <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span aria-current="page">Contact</span></nav>
   <div class="contact-grid" style="margin-bottom:48px;">
     <div>
+      <div style="margin:0 0 18px;padding:16px 20px;border-radius:14px;background:#0f172a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+        <div>
+          <strong style="display:block;font-size:0.98rem;">Fast-Track B2B Inquiry (No Form Required)</strong>
+          <span style="font-size:0.84rem;color:#cbd5e1;">Get our 2026 PDF catalog, MOQ 20+ price tiers &amp; 40HQ landed-cost estimate directly.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="v4-btn v4-btn-primary v4-btn-sm" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20B2B%20catalog%20and%2040HQ%20quote." target="_blank" rel="noopener">WhatsApp Direct →</a>
+          <a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="mailto:${BRAND.email}?subject=KFY%20SMART%20B2B%20Catalog%20%26%20Quote%20Request">Email Us</a>
+        </div>
+      </div>
       <form class="form-card contact-form-card" id="inquiry-form" data-contact-form novalidate>
         <p class="inquiry-guidance" data-inquiry-guidance hidden></p>
         <p style="margin:0 0 18px;color:var(--v4-muted);font-size:0.9rem;">Fields marked with * are required.</p>
@@ -3219,9 +3230,9 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
           <label for="companyName"><span class="form-label">Company Name <span class="required-mark" aria-hidden="true">*</span></span><input id="companyName" name="companyName" autocomplete="organization" minlength="2" maxlength="150" required aria-describedby="companyName-error"><span class="field-error" id="companyName-error"></span></label>
           <label for="country"><span class="form-label">Country / Region <span class="required-mark" aria-hidden="true">*</span></span><input id="country" name="country" list="country-options" autocomplete="country-name" maxlength="100" required aria-describedby="country-error"><datalist id="country-options"></datalist><span class="field-error" id="country-error"></span></label>
           <label for="productInterest"><span class="form-label">Product Interest <span class="required-mark" aria-hidden="true">*</span></span><select id="productInterest" name="productInterest" required aria-describedby="productInterest-error"><option value="">Select a product interest</option><option>Adjustable Bed Bases</option><option>Smart Beds</option><option>Smart Mattresses</option><option>OEM / ODM &amp; Private Label</option><option>Hotel / Project Solutions</option><option>Other / Not Sure</option></select><span class="field-error" id="productInterest-error"></span></label>
-          <label for="specificProduct"><span class="form-label">Specific Product or Model</span><input id="specificProduct" name="specificProduct" maxlength="100" aria-describedby="specificProduct-error"><span class="field-error" id="specificProduct-error"></span></label>
-          <label for="estimatedQuantity"><span class="form-label">Estimated Quantity</span><input id="estimatedQuantity" name="estimatedQuantity" maxlength="100" placeholder="e.g. 50 pcs, trial order, 1x 40HQ" aria-describedby="estimatedQuantity-error"><span class="field-error" id="estimatedQuantity-error"></span></label>
-          <label for="phone"><span class="form-label">Phone / WhatsApp</span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label>
+          <label for="specificProduct"><span class="form-label">Specific Product or Model <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="specificProduct" name="specificProduct" maxlength="100" aria-describedby="specificProduct-error"><span class="field-error" id="specificProduct-error"></span></label>
+          <label for="estimatedQuantity"><span class="form-label">Estimated Quantity <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="estimatedQuantity" name="estimatedQuantity" maxlength="100" placeholder="e.g. 50 pcs, trial order, 1x 40HQ" aria-describedby="estimatedQuantity-error"><span class="field-error" id="estimatedQuantity-error"></span></label>
+          <label for="phone"><span class="form-label">Phone / WhatsApp <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label>
           <label class="full" for="message"><span class="form-label" id="message-label">Message <span class="required-mark" aria-hidden="true">*</span></span><textarea id="message" name="message" minlength="10" maxlength="2000" placeholder="Tell us your target market, sizes, functions and estimated quantity." required aria-labelledby="message-label" aria-describedby="inquiry-message-help message-error"></textarea><span class="inquiry-message-help" id="inquiry-message-help" data-inquiry-message-help>Start with your target market, sizes, functions and estimated quantity. Mark undecided details as “not sure”.</span><span class="field-error" id="message-error"></span></label>
           <label class="full privacy-consent" for="privacyAgreement"><input id="privacyAgreement" type="checkbox" name="privacyAgreement" required aria-describedby="privacyAgreement-error privacy-note"><span>I acknowledge that I have read the <a style="color:var(--v4-accent);text-decoration:underline;" href="/privacy-policy/">Privacy Policy</a> and understand that KFY SMART will use my information to respond to my inquiry.</span><span class="field-error" id="privacyAgreement-error"></span></label>
           <p class="full privacy-note" id="privacy-note">Your information will only be used to review and respond to your business inquiry. We do not sell your personal information.</p>
@@ -3407,6 +3418,21 @@ function syncExistingPages() {
 
     // Update old Organization description inside news pages to match 4-factory + KFY Group consistent positioning
     html = html.replace(/KFY SMART operates as an integrated manufacturing and trading business with equity interests in four factories, supporting B2B adjustable bed base, smart bed and smart mattress programs\./g, BRAND.summary);
+
+    // Add high-intent B2B Sourcing Fast-Track Strip right after .article-quick-answer on top 3 traffic guides
+    const topGuideSlugs = [
+      'news/adjustable-bed-base-power-outage-emergency-lowering-b2b-guide/index.html',
+      'news/zero-clearance-adjustable-bed-base-b2b-guide/index.html',
+      'news/adjustable-bed-base-mattress-retainer-b2b-guide/index.html',
+    ];
+    if (topGuideSlugs.includes(rel) && !html.includes('data-v4-b2b-strip')) {
+      const strip = `\n<div data-v4-b2b-strip style="margin:20px 0 24px;padding:16px 20px;border-radius:14px;background:#0f172a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;"><div><strong style="display:block;font-size:0.96rem;color:#fff;">Sourcing for a Mattress Brand, Retailer, or Hotel?</strong><span style="font-size:0.84rem;color:#cbd5e1;">B2B OEM/ODM only · MOQ 20+ · 4 Equity Partner Factories Since 2001 (650/40HQ UPS Cartons).</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="v4-btn v4-btn-primary v4-btn-sm" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20spec%20and%20price%20sheet." target="_blank" rel="noopener">WhatsApp for 2026 Spec &amp; Price Sheet</a><a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="/products/adjustable-bed-bases/">Compare 24 Adjustable Bases →</a></div></div>\n`;
+      if (html.includes('</aside>')) {
+        html = html.replace('</aside>', `</aside>${strip}`);
+      } else {
+        html = html.replace(/(class="article-quick-answer"[\s\S]*?<\/section>)/i, `$1${strip}`);
+      }
+    }
 
     // Add V4 conversion & 40HQ tool cross-link block inside article pages before </main> if not present
     if (rel.startsWith('news/') && !isNewsIndex && !rel.includes('news/videos/') && !html.includes('data-v4-hub-bridge')) {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <link rel="stylesheet" href="/assets/css/analytics-consent.css?v=3d6fb00">
-  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts"></script>
+  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Contact KFY SMART | B2B Smart Sleep Inquiry</title>
@@ -97,6 +97,16 @@
   <nav class="v4-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span aria-current="page">Contact</span></nav>
   <div class="contact-grid" style="margin-bottom:48px;">
     <div>
+      <div style="margin:0 0 18px;padding:16px 20px;border-radius:14px;background:#0f172a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+        <div>
+          <strong style="display:block;font-size:0.98rem;">Fast-Track B2B Inquiry (No Form Required)</strong>
+          <span style="font-size:0.84rem;color:#cbd5e1;">Get our 2026 PDF catalog, MOQ 20+ price tiers &amp; 40HQ landed-cost estimate directly.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="v4-btn v4-btn-primary v4-btn-sm" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20B2B%20catalog%20and%2040HQ%20quote." target="_blank" rel="noopener">WhatsApp Direct →</a>
+          <a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="mailto:yinquan@kfygroup.com?subject=KFY%20SMART%20B2B%20Catalog%20%26%20Quote%20Request">Email Us</a>
+        </div>
+      </div>
       <form class="form-card contact-form-card" id="inquiry-form" data-contact-form novalidate>
         <p class="inquiry-guidance" data-inquiry-guidance hidden></p>
         <p style="margin:0 0 18px;color:var(--v4-muted);font-size:0.9rem;">Fields marked with * are required.</p>
@@ -106,9 +116,9 @@
           <label for="companyName"><span class="form-label">Company Name <span class="required-mark" aria-hidden="true">*</span></span><input id="companyName" name="companyName" autocomplete="organization" minlength="2" maxlength="150" required aria-describedby="companyName-error"><span class="field-error" id="companyName-error"></span></label>
           <label for="country"><span class="form-label">Country / Region <span class="required-mark" aria-hidden="true">*</span></span><input id="country" name="country" list="country-options" autocomplete="country-name" maxlength="100" required aria-describedby="country-error"><datalist id="country-options"></datalist><span class="field-error" id="country-error"></span></label>
           <label for="productInterest"><span class="form-label">Product Interest <span class="required-mark" aria-hidden="true">*</span></span><select id="productInterest" name="productInterest" required aria-describedby="productInterest-error"><option value="">Select a product interest</option><option>Adjustable Bed Bases</option><option>Smart Beds</option><option>Smart Mattresses</option><option>OEM / ODM &amp; Private Label</option><option>Hotel / Project Solutions</option><option>Other / Not Sure</option></select><span class="field-error" id="productInterest-error"></span></label>
-          <label for="specificProduct"><span class="form-label">Specific Product or Model</span><input id="specificProduct" name="specificProduct" maxlength="100" aria-describedby="specificProduct-error"><span class="field-error" id="specificProduct-error"></span></label>
-          <label for="estimatedQuantity"><span class="form-label">Estimated Quantity</span><input id="estimatedQuantity" name="estimatedQuantity" maxlength="100" placeholder="e.g. 50 pcs, trial order, 1x 40HQ" aria-describedby="estimatedQuantity-error"><span class="field-error" id="estimatedQuantity-error"></span></label>
-          <label for="phone"><span class="form-label">Phone / WhatsApp</span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label>
+          <label for="specificProduct"><span class="form-label">Specific Product or Model <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="specificProduct" name="specificProduct" maxlength="100" aria-describedby="specificProduct-error"><span class="field-error" id="specificProduct-error"></span></label>
+          <label for="estimatedQuantity"><span class="form-label">Estimated Quantity <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="estimatedQuantity" name="estimatedQuantity" maxlength="100" placeholder="e.g. 50 pcs, trial order, 1x 40HQ" aria-describedby="estimatedQuantity-error"><span class="field-error" id="estimatedQuantity-error"></span></label>
+          <label for="phone"><span class="form-label">Phone / WhatsApp <span style="font-weight:500;color:var(--v4-muted);">(Optional)</span></span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label>
           <label class="full" for="message"><span class="form-label" id="message-label">Message <span class="required-mark" aria-hidden="true">*</span></span><textarea id="message" name="message" minlength="10" maxlength="2000" placeholder="Tell us your target market, sizes, functions and estimated quantity." required aria-labelledby="message-label" aria-describedby="inquiry-message-help message-error"></textarea><span class="inquiry-message-help" id="inquiry-message-help" data-inquiry-message-help>Start with your target market, sizes, functions and estimated quantity. Mark undecided details as “not sure”.</span><span class="field-error" id="message-error"></span></label>
           <label class="full privacy-consent" for="privacyAgreement"><input id="privacyAgreement" type="checkbox" name="privacyAgreement" required aria-describedby="privacyAgreement-error privacy-note"><span>I acknowledge that I have read the <a style="color:var(--v4-accent);text-decoration:underline;" href="/privacy-policy/">Privacy Policy</a> and understand that KFY SMART will use my information to respond to my inquiry.</span><span class="field-error" id="privacyAgreement-error"></span></label>
           <p class="full privacy-note" id="privacy-note">Your information will only be used to review and respond to your business inquiry. We do not sell your personal information.</p>
@@ -190,7 +200,7 @@
     <a href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer" aria-label="KFY SMART on LinkedIn">in</a>
   </div>
 </div>
-<script src="/assets/js/site-config.js"></script>
+<script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
 <script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>
 <script src="/assets/js/contact-form.js?v=20261204" defer></script>
