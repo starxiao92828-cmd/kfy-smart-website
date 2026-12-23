@@ -13,7 +13,7 @@ import {
 } from '../data/v4-catalog.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-15';
+const TODAY = '2026-12-23';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
@@ -1637,7 +1637,7 @@ function buildBaseDecisionFit(b) {
       'MOQ 20+ trial flexibility with ~45-day production lead time',
     ],
     switchText: 'Prioritizing maximum 40HQ container density and UPS/FedEx small-parcel eligibility (650 Twin / 40HQ)? Compare BF111 Foldable Base.',
-    switchHref: '/products/adjustable-bed-bases/bf111-foldable-ups-adjustable-bed-base/',
+    switchHref: '/products/adjustable-bed-bases/bf111-lightweight-ups-adjustable-bed-base/',
     switchLabel: 'Compare BF111 UPS Base',
   };
 }
