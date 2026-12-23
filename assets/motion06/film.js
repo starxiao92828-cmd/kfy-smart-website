@@ -151,7 +151,7 @@
     return resetCoverage;
   }
 
-  if (location.protocol === 'https:' && ['www.kfysmart.com','kfysmart.com'].includes(location.hostname)) {
-    mount(document.querySelector('[data-motion06]'),consent,item => (window.dataLayer = window.dataLayer || []).push(item));
-  }
+  const production = location.protocol === 'https:' && ['www.kfysmart.com','kfysmart.com'].includes(location.hostname);
+  mount(document.querySelector('[data-motion06]'), () => production && consent(),
+    item => (window.dataLayer = window.dataLayer || []).push(item));
 })();
