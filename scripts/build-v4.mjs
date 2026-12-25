@@ -13,7 +13,7 @@ import {
 } from '../data/v4-catalog.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-23';
+const TODAY = '2026-12-25';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
