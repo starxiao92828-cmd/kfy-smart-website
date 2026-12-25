@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { dealerWorksheets } from './dealer-worksheets.mjs';
 import {
   BRAND,
   ADJUSTABLE_BASES,
@@ -2154,6 +2155,7 @@ function buildProductDetailPages() {
   // A. 24 Adjustable Bed Bases (Unified Scheme 3 Apple Story + Scenes & Applications)
   for (let i = 0; i < ADJUSTABLE_BASES.length; i++) {
     const b = ADJUSTABLE_BASES[i];
+    const worksheets = dealerWorksheets(b);
     const urlPath = `/products/adjustable-bed-bases/${b.slug}/`;
     const related = [ADJUSTABLE_BASES[(i + 1) % ADJUSTABLE_BASES.length], ADJUSTABLE_BASES[(i + 2) % ADJUSTABLE_BASES.length], ADJUSTABLE_BASES[(i + 3) % ADJUSTABLE_BASES.length]];
     const faqs = [
@@ -2287,7 +2289,7 @@ function buildProductDetailPages() {
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <a class="v4-btn v4-btn-primary" data-pdp-quote href="/contact/#product=${encodeURIComponent(b.code)}&category=Adjustable%20Bed%20Bases">Request ${esc(b.code)} Quote →</a>
           <a class="v4-btn v4-btn-ghost-light" href="/tools/container-calculator/">40HQ Mix Calculator</a>
-        </div>
+        </div>${worksheets.jump}
       </div>
     </div>
     <div class="pdp3-kpi-row">
@@ -2298,7 +2300,7 @@ function buildProductDetailPages() {
   </div>
 </section>
 <div class="v4-container">
-  <div class="geo-brief">
+  ${worksheets.section}<div class="geo-brief">
     <span class="geo-eyebrow">Quick Answer · ${esc(b.code)}</span>
     <h2>Who Should Source the KFY SMART ${esc(b.code)}?</h2>
     <p>${esc(b.quickAnswer)}</p>
@@ -2378,7 +2380,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
       canonical: urlPath,
       ogImage: b.heroImage,
       activeNav: 'products',
-      extraHead: PDP_EXTRA_HEAD,
+      extraHead: PDP_EXTRA_HEAD + worksheets.head,
       extraScripts: PDP_EXTRA_SCRIPTS,
       graph: [
         breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }, { name: 'Adjustable Bed Bases', url: '/products/adjustable-bed-bases/' }, { name: b.code, url: urlPath }]),
@@ -2393,6 +2395,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
   // B. 6 Smart Beds (E1–E6) — Unified Scheme 3 Apple Story + Scenes & Applications
   for (let i = 0; i < SMART_BEDS.length; i++) {
     const b = SMART_BEDS[i];
+    const worksheets = dealerWorksheets(b);
     const urlPath = `/products/smart-beds/${b.slug}/`;
     const relatedBeds = [SMART_BEDS[(i + 1) % SMART_BEDS.length], SMART_BEDS[(i + 2) % SMART_BEDS.length], SMART_BEDS[(i + 3) % SMART_BEDS.length]];
     const faqs = [
@@ -2434,7 +2437,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <a class="v4-btn v4-btn-primary" data-pdp-quote href="/contact/#product=${encodeURIComponent(b.code)}&category=Smart%20Beds">Request ${esc(b.code)} Quote →</a>
           <a class="v4-btn v4-btn-ghost-light" href="/products/smart-beds/#headboards">Pair with Headboards</a>
-        </div>
+        </div>${worksheets.jump}
       </div>
     </div>
     <div class="pdp3-kpi-row">
@@ -2445,7 +2448,7 @@ ${renderFaqSection(`${b.code} Procurement FAQ`, faqs)}
   </div>
 </section>
 <div class="v4-container">
-  <div class="geo-brief">
+  ${worksheets.section}<div class="geo-brief">
     <span class="geo-eyebrow">Quick Answer · ${esc(b.code)}</span>
     <h2>What Does the KFY SMART ${esc(b.code)} Smart Bed Offer?</h2>
     <p>${esc(b.quickAnswer)}</p>
@@ -2557,7 +2560,7 @@ ${renderFaqSection(`${b.code} Smart Bed FAQ`, faqs)}
       canonical: urlPath,
       ogImage: b.heroImage,
       activeNav: 'products',
-      extraHead: PDP_EXTRA_HEAD,
+      extraHead: PDP_EXTRA_HEAD + worksheets.head,
       extraScripts: PDP_EXTRA_SCRIPTS,
       graph: [
         breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }, { name: 'Smart Beds', url: '/products/smart-beds/' }, { name: b.code, url: urlPath }]),
