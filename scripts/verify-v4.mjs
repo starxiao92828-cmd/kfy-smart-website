@@ -111,8 +111,34 @@ if (xhtmlLinksCount !== LOCALIZED_ROUTES.length * SUPPORTED_LOCALES.length * (SU
   errors.push(`sitemap.xml expected ${LOCALIZED_ROUTES.length * SUPPORTED_LOCALES.length * (SUPPORTED_LOCALES.length + 1)} xhtml:link tags, found ${xhtmlLinksCount}`);
 }
 
+// 1:1 structural parity check across all 30 DE/ES/FR pages vs English originals
+let parityOk = 0;
+for (const route of LOCALIZED_ROUTES) {
+  const enRel = route === '/' ? 'index.html' : `${route.slice(1)}index.html`;
+  const enHtml = fs.readFileSync(path.join(root, enRel), 'utf8');
+  const enSections = (enHtml.match(/<section\b/gi) || []).length;
+  const enBaseCards = (enHtml.match(/data-base-card/g) || []).length;
+  const enFaqs = (enHtml.match(/<details\b/gi) || []).length;
+  const enFlags = ['data-v4-oem-builder', 'data-v4-calculator', 'data-v4-video', 'data-contact-form'].map((f) => enHtml.includes(f));
+
+  for (const lang of ['de', 'es', 'fr']) {
+    const locRel = route === '/' ? `${lang}/index.html` : `${lang}/${route.slice(1)}index.html`;
+    const locHtml = fs.readFileSync(path.join(root, locRel), 'utf8');
+    const locSections = (locHtml.match(/<section\b/gi) || []).length;
+    const locBaseCards = (locHtml.match(/data-base-card/g) || []).length;
+    const locFaqs = (locHtml.match(/<details\b/gi) || []).length;
+    const locFlags = ['data-v4-oem-builder', 'data-v4-calculator', 'data-v4-video', 'data-contact-form'].map((f) => locHtml.includes(f));
+
+    if (locSections !== enSections || locBaseCards !== enBaseCards || locFaqs !== enFaqs || JSON.stringify(locFlags) !== JSON.stringify(enFlags)) {
+      errors.push(`${locRel} failed 1:1 parity vs ${enRel} (sec ${locSections}/${enSections}, cards ${locBaseCards}/${enBaseCards}, faqs ${locFaqs}/${enFaqs})`);
+    } else {
+      parityOk++;
+    }
+  }
+}
+
 if (errors.length) {
   console.error('VERIFY-V4 FAILED:\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`VERIFY-V4 PASSED: ${htmlFiles.length} HTML files (${sitemapUrls.length} in sitemap.xml), ${hreflangOk}/40 hreflang mesh OK, ${productWithOfferFaqBrief}/${productPages} product pages with Product+Offer+FAQPage+geo-brief+geo-table-wrap, 0 query links, 0 supplier leaks.`);
+console.log(`VERIFY-V4 PASSED: ${htmlFiles.length} HTML files (${sitemapUrls.length} in sitemap.xml), ${hreflangOk}/40 hreflang mesh OK, ${parityOk}/30 1:1 parity OK, ${productWithOfferFaqBrief}/${productPages} product pages with Product+Offer+FAQPage+geo-brief+geo-table-wrap, 0 query links, 0 supplier leaks.`);

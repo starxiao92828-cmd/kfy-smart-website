@@ -286,7 +286,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261226-1" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -3413,7 +3413,7 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261211-1" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261226-1" defer></script>\n</body>');
     } else {
       html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-3');
     }

@@ -60,7 +60,11 @@
         card.hidden = !vis;
         if (vis) shown += 1;
       });
-      if (countEl) countEl.textContent = `${shown} of ${cards.length} platforms`;
+      if (countEl) {
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        const tpl = { de: `${shown} von ${cards.length} Plattformen`, es: `${shown} de ${cards.length} plataformas`, fr: `${shown} sur ${cards.length} plateformes` };
+        countEl.textContent = tpl[lang] || `${shown} of ${cards.length} platforms`;
+      }
     };
 
     pills.forEach((pill) => {
@@ -320,7 +324,11 @@
         fillBar.classList.toggle('over', effectivePct > 100 || totalKg > MAX_40HQ_KG);
       }
       if (fillText) fillText.textContent = `${totalPct.toFixed(1)}% ref. (${cbmPct.toFixed(1)}% vol.)`;
-      if (unitsText) unitsText.textContent = `${totalUnits} units`;
+      if (unitsText) {
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        const uLabel = { de: 'Stk.', es: 'uds.', fr: 'unités' }[lang] || 'units';
+        unitsText.textContent = `${totalUnits} ${uLabel}`;
+      }
       if (cbmText) cbmText.textContent = `${totalCbm.toFixed(2)} / ${MAX_40HQ_CBM.toFixed(0)} CBM`;
       if (weightText) weightText.textContent = `${Math.round(totalLbs).toLocaleString()} lbs (${Math.round(totalKg).toLocaleString()} kg)`;
 
@@ -395,8 +403,11 @@
         const text = copyBtn.dataset.summary || '';
         if (text && navigator.clipboard) {
           await navigator.clipboard.writeText(text).catch(() => {});
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => { copyBtn.textContent = 'Copy Mix Summary'; }, 1600);
+          const lang = (document.documentElement.lang || 'en').slice(0, 2);
+          const copiedLabel = { de: 'Kopiert!', es: '¡Copiado!', fr: 'Copié !' }[lang] || 'Copied!';
+          const resetLabel = { de: 'Zusammenfassung kopieren', es: 'Copiar resumen', fr: 'Copier le résumé' }[lang] || 'Copy Mix Summary';
+          copyBtn.textContent = copiedLabel;
+          setTimeout(() => { copyBtn.textContent = resetLabel; }, 1600);
         }
       });
     }
