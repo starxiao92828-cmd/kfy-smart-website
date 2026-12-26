@@ -222,7 +222,7 @@
   "B2B Engineering & Sourcing Library": "B2B-Engineering- & Sourcing-Bibliothek",
   "Featured Procurement & Compatibility Guides": "Ausgewählte Einkaufs- & Kompatibilitätsleitfäden",
   "Actionable checklists written for mattress brands, adjustable base importers, and retail category managers.": "Praxisnahe Checklisten für Matratzenmarken, Importeure verstellbarer Bettgestelle und Category Manager im Handel.",
-  "Sourcing": "Sourcing",
+  "Sourcing": "Beschaffung",
   "How to Choose an Adjustable Bed Base Manufacturer in China": "So wählen Sie einen Hersteller für verstellbare Bettgestelle in China",
   "Factory audit checkpoints, actuator specs, MOQ tradeoffs, and sampling validation.": "Prüfpunkte beim Werksaudit, Aktuator-Spezifikationen, MOQ-Abwägungen und Mustervalidierung.",
   "Read Guide →": "Leitfaden lesen →",
@@ -886,7 +886,7 @@
   "Country / Region": "Land / Region",
   "Product Interest": "Produktinteresse",
   "Select a product interest": "Produktinteresse auswählen",
-  "OEM / ODM & Private Label": "OEM / ODM & Private Label",
+  "OEM / ODM & Private Label": "OEM / ODM & Eigenmarke",
   "Hotel / Project Solutions": "Hotel- / Projektlösungen",
   "Other / Not Sure": "Sonstiges / Noch unsicher",
   "Specific Product or Model": "Konkretes Produkt oder Modell",
@@ -914,5 +914,8 @@
   "Confirm sample / video factory audit (~45d standard production)": "Abstimmung von Muster / Video-Werksaudit (~45 Tage Standardproduktion)",
   "Need container math or warranty terms first?": "Benötigen Sie vorab Containerdaten oder Garantiebedingungen?",
   "40HQ Calculator →": "40HQ-Kalkulator →",
-  "Shipping & Warranty Policy →": "Versand- & Garantierichtlinie →"
+  "Shipping & Warranty Policy →": "Versand- & Garantierichtlinie →",
+  "HEAD": "KOPF",
+  "FOOT": "FUSS",
+  "HEIGHT": "HÖHE"
 }

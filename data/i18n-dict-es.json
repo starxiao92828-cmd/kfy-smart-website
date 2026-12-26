@@ -886,7 +886,7 @@
   "Country / Region": "País / Región",
   "Product Interest": "Producto de interés",
   "Select a product interest": "Seleccione un producto de interés",
-  "OEM / ODM & Private Label": "OEM / ODM y marca blanca",
+  "OEM / ODM & Private Label": "OEM / ODM y Marca Privada",
   "Hotel / Project Solutions": "Soluciones para hoteles / proyectos",
   "Other / Not Sure": "Otro / No estoy seguro",
   "Specific Product or Model": "Producto o modelo específico",
@@ -914,5 +914,8 @@
   "Confirm sample / video factory audit (~45d standard production)": "Confirme muestra / auditoría de fábrica por vídeo (~45 d de producción estándar)",
   "Need container math or warranty terms first?": "¿Necesita primero cálculos de contenedor o condiciones de garantía?",
   "40HQ Calculator →": "Calculadora 40HQ →",
-  "Shipping & Warranty Policy →": "Política de envíos y garantía →"
+  "Shipping & Warranty Policy →": "Política de envíos y garantía →",
+  "HEAD": "CABEZA",
+  "FOOT": "PIES",
+  "HEIGHT": "ALTURA"
 }

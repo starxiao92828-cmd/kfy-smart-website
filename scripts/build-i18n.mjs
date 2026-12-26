@@ -63,13 +63,21 @@ export function renderOgLocales(currentLang, routePath) {
 export function renderLangSwitcher(currentLang = 'en', routePath = '/') {
   const norm = normalizeRoutePath(routePath);
   const isLocalized = LOCALIZED_ROUTES.includes(norm);
-  const links = SUPPORTED_LOCALES.map((l) => {
+  const curMeta = LOCALE_META[currentLang] || LOCALE_META.en;
+  const items = SUPPORTED_LOCALES.map((l) => {
     const meta = LOCALE_META[l];
     const target = isLocalized ? `${meta.prefix}${norm}` : (l === 'en' ? norm : `${meta.prefix}/`);
     const cur = l === currentLang ? ' aria-current="page"' : '';
-    return `<a href="${esc(target)}" hreflang="${l}" lang="${l}"${cur}>${meta.label}</a>`;
+    return `<a role="menuitem" href="${esc(target)}" hreflang="${l}" lang="${l}"${cur}>${esc(meta.nameNative)} <span>${meta.label}</span></a>`;
   });
-  return `<div class="v4-lang-switch" role="navigation" aria-label="Language">${links.join('')}</div>`;
+  return `<div class="v4-lang-dropdown" data-lang-dropdown>
+    <button class="v4-lang-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+      <span aria-hidden="true">🌐</span><span>${curMeta.label}</span><span aria-hidden="true">▾</span>
+    </button>
+    <div class="v4-lang-menu" role="menu">
+      ${items.join('\n      ')}
+    </div>
+  </div>`;
 }
 
 function translateTagAttributes(tag, lang, dict) {
@@ -300,10 +308,16 @@ export function buildLocalizedPages({
     const enMain = (enHtml.match(/<main>([\s\S]*?)<\/main>/i) || ['', ''])[1];
     const enOgImage = (enHtml.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i) || [, `${BRAND.domain}/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp`])[1];
     const extraPreloads = [...enHtml.matchAll(/<link\s+rel="preload"[^>]*>/gi)].map((m) => m[0]).join('\n  ');
+    const extraCss = [...enHtml.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/gi)]
+      .map((m) => m[0])
+      .filter((t) => !t.includes('analytics-consent.css') && !t.includes('v4-redesign.css'))
+      .join('\n  ');
     const inlineStyles = [...enHtml.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi)].map((m) => m[0]).join('\n  ');
-    const extraHead = [extraPreloads, inlineStyles].filter(Boolean).join('\n  ');
-    const hasContactScript = enHtml.includes('contact-form.js');
-    const extraScripts = hasContactScript ? '<script src="/assets/js/contact-form.js?v=20261204" defer></script>' : '';
+    const extraHead = [extraPreloads, extraCss, inlineStyles].filter(Boolean).join('\n  ');
+    const extraScripts = [...enHtml.matchAll(/<script[^>]+src="[^"]+"[^>]*><\/script>/gi)]
+      .map((m) => m[0])
+      .filter((t) => !t.includes('analytics-consent.js') && !t.includes('site-config.js') && !t.includes('inquiry-context.js') && !t.includes('v4-tools.js'))
+      .join('\n');
 
     for (const lang of ['de', 'es', 'fr']) {
       const t = I18N_CONTENT[lang].ui;
@@ -359,7 +373,7 @@ ${renderOgLocales(lang, routePath)}
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -371,7 +385,7 @@ ${translatedMain}
 ${footerHtml(lang)}
 <script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261226-1" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>
 ${extraScripts}
 </body>
 </html>`;

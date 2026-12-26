@@ -222,7 +222,7 @@
   "B2B Engineering & Sourcing Library": "Bibliothèque d'ingénierie & sourcing B2B",
   "Featured Procurement & Compatibility Guides": "Guides phares d'approvisionnement & de compatibilité",
   "Actionable checklists written for mattress brands, adjustable base importers, and retail category managers.": "Checklists opérationnelles rédigées pour les marques de matelas, importateurs de sommiers électriques de relaxation et responsables de catégories retail.",
-  "Sourcing": "Sourcing",
+  "Sourcing": "Sourcing B2B",
   "How to Choose an Adjustable Bed Base Manufacturer in China": "Comment choisir un fabricant de sommiers électriques de relaxation en Chine",
   "Factory audit checkpoints, actuator specs, MOQ tradeoffs, and sampling validation.": "Points de contrôle d'audit d'usine, spécifications des vérins, arbitrages MOQ et validation des échantillons.",
   "Read Guide →": "Lire le guide →",
@@ -886,7 +886,7 @@
   "Country / Region": "Pays / Région",
   "Product Interest": "Produit d'intérêt",
   "Select a product interest": "Sélectionnez un produit d'intérêt",
-  "OEM / ODM & Private Label": "OEM / ODM et marque blanche",
+  "OEM / ODM & Private Label": "OEM / ODM & Marque Blanche",
   "Hotel / Project Solutions": "Solutions hôtellerie / projets",
   "Other / Not Sure": "Autre / À définir",
   "Specific Product or Model": "Produit ou modèle spécifique",
@@ -914,5 +914,8 @@
   "Confirm sample / video factory audit (~45d standard production)": "Confirmez votre échantillon ou audit d'usine en vidéo (~45 j de production standard)",
   "Need container math or warranty terms first?": "Besoin d'abord du calcul conteneur ou des conditions de garantie ?",
   "40HQ Calculator →": "Calculateur 40HQ →",
-  "Shipping & Warranty Policy →": "Politique d'expédition et garantie →"
+  "Shipping & Warranty Policy →": "Politique d'expédition et garantie →",
+  "HEAD": "TÊTE",
+  "FOOT": "PIEDS",
+  "HEIGHT": "HAUTEUR"
 }

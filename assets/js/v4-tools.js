@@ -520,4 +520,27 @@
       stage.replaceChildren(iframe);
     });
   });
+
+  // 10. Language Dropdown Toggle (Desktop & Touch/Mobile)
+  document.querySelectorAll('[data-lang-dropdown]').forEach((dd) => {
+    const trigger = dd.querySelector('.v4-lang-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dd.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
 })();

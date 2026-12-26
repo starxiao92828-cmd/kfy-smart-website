@@ -274,7 +274,7 @@ ${renderOgLocales('en', canonical)}
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -286,7 +286,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261226-1" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -3399,7 +3399,7 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-1">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">\n</head>');
     } else {
       html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261226-1');
     }
@@ -3413,7 +3413,7 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261226-1" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>\n</body>');
     } else {
       html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-3');
     }
