@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { LOCALIZED_ROUTES, SUPPORTED_LOCALES, localizedUrl } from './build-i18n.mjs';
 
 const root = process.cwd();
 const errors = [];
@@ -72,8 +73,46 @@ if (productPages !== 38) {
   errors.push(`Expected 38 product detail pages, found ${productPages}`);
 }
 
+// Hreflang full-mesh validation (40 localized URLs: 10 routes × 4 locales)
+const DOMAIN = 'https://www.kfysmart.com';
+if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+  errors.push('sitemap.xml missing xmlns:xhtml namespace for hreflang');
+}
+let hreflangOk = 0;
+for (const route of LOCALIZED_ROUTES) {
+  for (const lang of SUPPORTED_LOCALES) {
+    const prefix = lang === 'en' ? '' : `${lang}/`;
+    const rel = route === '/' ? `${prefix}index.html` : `${prefix}${route.slice(1)}index.html`;
+    const fullPath = path.join(root, rel);
+    if (!fs.existsSync(fullPath)) {
+      errors.push(`Missing localized page: ${rel}`);
+      continue;
+    }
+    const html = fs.readFileSync(fullPath, 'utf8');
+    const expectedCanonical = localizedUrl(DOMAIN, lang, route);
+    if (!html.includes(`<html lang="${lang}">`)) {
+      errors.push(`${rel} missing <html lang="${lang}">`);
+    }
+    if (!html.includes(`<link rel="canonical" href="${expectedCanonical}">`)) {
+      errors.push(`${rel} canonical mismatch (expected ${expectedCanonical})`);
+    }
+    const expectedAlts = [
+      ...SUPPORTED_LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${localizedUrl(DOMAIN, l, route)}">`),
+      `<link rel="alternate" hreflang="x-default" href="${localizedUrl(DOMAIN, 'en', route)}">`,
+    ];
+    for (const tag of expectedAlts) {
+      if (!html.includes(tag)) errors.push(`${rel} missing hreflang tag: ${tag}`);
+    }
+    hreflangOk++;
+  }
+}
+const xhtmlLinksCount = (sitemap.match(/<xhtml:link\s+rel="alternate"/g) || []).length;
+if (xhtmlLinksCount !== LOCALIZED_ROUTES.length * SUPPORTED_LOCALES.length * (SUPPORTED_LOCALES.length + 1)) {
+  errors.push(`sitemap.xml expected ${LOCALIZED_ROUTES.length * SUPPORTED_LOCALES.length * (SUPPORTED_LOCALES.length + 1)} xhtml:link tags, found ${xhtmlLinksCount}`);
+}
+
 if (errors.length) {
   console.error('VERIFY-V4 FAILED:\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`VERIFY-V4 PASSED: ${htmlFiles.length} HTML files (${sitemapUrls.length} in sitemap.xml), ${productWithOfferFaqBrief}/${productPages} product pages with Product+Offer+FAQPage+geo-brief+geo-table-wrap, 0 query links, 0 supplier leaks.`);
+console.log(`VERIFY-V4 PASSED: ${htmlFiles.length} HTML files (${sitemapUrls.length} in sitemap.xml), ${hreflangOk}/40 hreflang mesh OK, ${productWithOfferFaqBrief}/${productPages} product pages with Product+Offer+FAQPage+geo-brief+geo-table-wrap, 0 query links, 0 supplier leaks.`);

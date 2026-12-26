@@ -11,9 +11,19 @@ import {
   COMPANION_MATTRESSES,
   MODULAR_ADDONS,
 } from '../data/v4-catalog.mjs';
+import {
+  LOCALIZED_ROUTES,
+  SUPPORTED_LOCALES,
+  localizedUrl,
+  normalizeRoutePath,
+  renderHreflangTags,
+  renderOgLocales,
+  renderLangSwitcher,
+  buildLocalizedPages,
+} from './build-i18n.mjs';
 
 const ROOT = process.cwd();
-const TODAY = '2026-12-25';
+const TODAY = '2026-12-26';
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-dimensions.json'), 'utf8').replace(/^\uFEFF/, ''));
 
 function esc(s = '') {
@@ -119,7 +129,7 @@ function faqNode(faqs) {
   };
 }
 
-function headerHtml(activeSection = '') {
+function headerHtml(activeSection = '', routePath = '/') {
   const act = (k) => (activeSection === k ? ' active' : '');
   return `<header class="v4-header" data-site-header>
   <nav class="v4-nav v4-container" aria-label="Main navigation">
@@ -178,6 +188,7 @@ function headerHtml(activeSection = '') {
       <a class="v4-nav-link${act('contact')}" href="/contact/">Contact</a>
     </div>
     <div class="v4-nav-actions">
+      ${renderLangSwitcher('en', routePath)}
       <a class="v4-btn v4-btn-primary v4-btn-sm" href="/contact/">Get a Quote</a>
     </div>
   </nav>
@@ -252,7 +263,9 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${esc(robots)}">
   <link rel="canonical" href="${esc(fullCanonical)}">
+${renderHreflangTags(BRAND.domain, canonical)}
   <meta property="og:type" content="website">
+${renderOgLocales('en', canonical)}
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(fullCanonical)}">
@@ -261,12 +274,12 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261211-1">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
-${headerHtml(activeNav)}
+${headerHtml(activeNav, canonical)}
 <main>
 ${body}
 </main>
@@ -3386,9 +3399,9 @@ function syncExistingPages() {
 
     // Ensure v4-redesign.css is loaded alongside styles.css with fresh cache version
     if (!html.includes('/assets/css/v4-redesign.css')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261211-1">\n</head>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-1">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261211-1');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261226-1');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
@@ -3545,6 +3558,12 @@ ${SMART_BEDS.map((b) => `- [${b.code} — ${b.name}](${BRAND.domain}/products/sm
 
 ${SMART_MATTRESSES.map((m) => `- [${m.code} — ${m.name}](${BRAND.domain}/products/smart-mattresses/${m.slug}/): ${m.shortDesc}`).join('\n')}
 
+## Multilingual B2B Hubs (DE / ES / FR)
+
+- [Deutsch (DE) — Verstellbare Bettgestelle & Smarte Betten](${BRAND.domain}/de/) | [24 Motorrahmen](${BRAND.domain}/de/products/adjustable-bed-bases/) | [Smarte Betten](${BRAND.domain}/de/products/smart-beds/) | [Smarte Matratzen](${BRAND.domain}/de/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/de/oem-odm/) | [Kontakt](${BRAND.domain}/de/contact/)
+- [Español (ES) — Bases Ajustables y Camas Inteligentes](${BRAND.domain}/es/) | [24 Bases Ajustables](${BRAND.domain}/es/products/adjustable-bed-bases/) | [Camas E1–E6](${BRAND.domain}/es/products/smart-beds/) | [Colchones W1–W8](${BRAND.domain}/es/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/es/oem-odm/) | [Contacto](${BRAND.domain}/es/contact/)
+- [Français (FR) — Sommiers Électriques & Lits Intelligents](${BRAND.domain}/fr/) | [24 Sommiers](${BRAND.domain}/fr/products/adjustable-bed-bases/) | [Lits E1–E6](${BRAND.domain}/fr/products/smart-beds/) | [Matelas W1–W8](${BRAND.domain}/fr/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/fr/oem-odm/) | [Contact](${BRAND.domain}/fr/contact/)
+
 ## B2B Buyer Guides & Insights
 
 ${newsLinks.join('\n')}
@@ -3605,7 +3624,24 @@ ${newsLinks.join('\n')}
     }
   }
   walkHtml(ROOT);
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.sort().map((u) => `  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  const localizedUrlMap = new Map();
+  for (const r of LOCALIZED_ROUTES) {
+    for (const l of SUPPORTED_LOCALES) {
+      localizedUrlMap.set(localizedUrl(BRAND.domain, l, r), r);
+    }
+  }
+  const urlEntries = urls.sort().map((u) => {
+    const baseRoute = localizedUrlMap.get(u);
+    if (!baseRoute) {
+      return `  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`;
+    }
+    const alts = SUPPORTED_LOCALES.map(
+      (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${localizedUrl(BRAND.domain, l, baseRoute)}"/>`
+    );
+    alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl(BRAND.domain, 'en', baseRoute)}"/>`);
+    return `  <url>\n    <loc>${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alts.join('\n')}\n  </url>`;
+  });
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlEntries.join('\n')}\n</urlset>\n`;
   writePage('sitemap.xml', sitemapXml);
   console.log(`Generated robots.txt, llms.txt, vercel.json, and sitemap.xml (${urls.length} URLs).`);
 }
@@ -3614,5 +3650,17 @@ buildHome();
 buildProductsAndCategories();
 buildProductDetailPages();
 buildCommercialAndCorePages();
+buildLocalizedPages({
+  ROOT,
+  BRAND,
+  ADJUSTABLE_BASES,
+  SMART_BEDS,
+  SMART_MATTRESSES,
+  COMPANION_MATTRESSES,
+  TODAY,
+  DIMS,
+  orgNode,
+  writePage,
+});
 syncExistingPages();
 buildGeoAndConfigFiles();
