@@ -72,8 +72,8 @@ export const I18N_CONTENT = {
     },
     pages: {
       '/': {
-        title: 'KFY SMART | Verstellbare Bettgestelle & Smarte Betten OEM/ODM',
-        description: 'B2B OEM/ODM-Hersteller für 24 verstellbare Lattenroste, smarte Betten (E1–E6) und smarte Matratzen (W1–W8). MOQ 20+, 650/40HQ UPS-Kartons.',
+        title: 'KFY SMART | Elektrische Lattenroste & Smarte Betten OEM/ODM',
+        description: 'B2B OEM/ODM-Hersteller für 24 elektrische Lattenroste & verstellbare Bettgestelle, smarte Betten (E1–E6) und smarte Matratzen (W1–W8). MOQ 20+, 650/40HQ.',
         eyebrow: 'B2B-Hersteller & Export-Supply-Chain · Seit 2001',
         h1: 'Motorisierte Lattenroste, Smarte Betten & Matratzen für Ihren Markt.',
         lead: 'KFY SMART verbindet 4 spezialisierte Partnerwerke mit Kapitalbeteiligung und KFY Group Containerlogistik: 24 verstellbare Bettgestelle, E1–E6 Smart Beds und W1–W8 Smart-Matratzen ab MOQ 20 Stück.',
@@ -108,8 +108,8 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/adjustable-bed-bases/': {
-        title: 'Verstellbare Lattenroste & Bettgestelle OEM (24 Modelle) | KFY SMART',
-        description: '24 verstellbare Bettgestelle (1–4 Motoren) für Europa & Nordamerika: UPS-Faltkartons (650/40HQ), Zero-Clearance BF105, Hi-Low & D-Serie.',
+        title: 'Elektrische Lattenroste & Motorrahmen OEM (24 Modelle) | KFY SMART',
+        description: '24 elektrische Lattenroste & verstellbare Bettgestelle (1–4 Motoren) für EU & US: UPS-Faltkartons (650/40HQ), Zero-Clearance BF105, Hi-Low & D-Serie.',
         eyebrow: 'Produktlinie 01 · 24 Verstellbare Bettgestelle',
         h1: 'OEM/ODM Verstellbare Lattenroste & Motorisierte Bettgestelle',
         lead: '15 Industrieplattformen (GF/BF/BC/LS/HS/SS) plus 9 modulare D-Serien-Modelle (D401–D802) für EU- und US-Märkte – von 4,3"-Paketkartons bis zum Hi-Low-Pflegerahmen.',
@@ -123,7 +123,7 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/smart-beds/': {
-        title: 'Smarte Betten OEM/ODM (E1–E6) | 2-mm-Stahlrahmen | KFY SMART',
+        title: 'Smarte Betten & Elektrische Bettrahmen OEM (E1–E6) | KFY SMART',
         description: 'E1–E6 motorisierte Smart Beds aus 2 mm kaltgezogenem Stahl mit Polsterkopfteilen (HB01–CW014) und Nachttischen. Kombinierbar mit jeder Matratze.',
         eyebrow: 'Produktlinie 02 · E1–E6 Smart Beds',
         h1: 'OEM/ODM Smarte Betten (E1–E6) & Modulare Schlafzimmer-Suites',
@@ -315,8 +315,8 @@ export const I18N_CONTENT = {
     },
     pages: {
       '/': {
-        title: 'KFY SMART | Bases Ajustables y Camas Inteligentes OEM/ODM',
-        description: 'Fabricante B2B OEM/ODM de 24 bases de cama ajustables, camas inteligentes E1–E6 y colchones motorizados W1–W8. MOQ 20+, hasta 650 uds/40HQ.',
+        title: 'KFY SMART | Camas Articuladas Eléctricas y Somieres OEM/ODM',
+        description: 'Fabricante B2B OEM/ODM de 24 somieres articulados eléctricos, camas articuladas e inteligentes E1–E6 y colchones W1–W8. MOQ 20+, hasta 650 uds/40HQ.',
         eyebrow: 'Fabricación Integrada y Exportación B2B · Desde 2001',
         h1: 'Bases Ajustables, Camas Inteligentes y Colchones OEM/ODM.',
         lead: 'KFY SMART conecta 4 fábricas asociadas con participación accionarial y logística KFY Group: 24 bases articuladas, camas E1–E6 y colchones W1–W8 desde MOQ 20 unidades.',
@@ -351,8 +351,8 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/adjustable-bed-bases/': {
-        title: 'Bases de Cama Ajustables OEM (24 Modelos) | KFY SMART',
-        description: '24 bases ajustables B2B de 1–4 motores: cajas UPS 4,3" (650/40HQ), Zero-Clearance BF105, elevación vertical Hi-Low y Serie D401–D802.',
+        title: 'Bases y Somieres Articulados Eléctricos OEM (24) | KFY SMART',
+        description: '24 somieres articulados eléctricos y bases ajustables B2B (1–4 motores): cajas UPS 4,3" (650/40HQ), Zero-Clearance BF105, Hi-Low y Serie D401–D802.',
         eyebrow: 'Pilar 01 · 24 Bases Ajustables OEM',
         h1: 'Bases de Cama Ajustables y Somieres Articulados OEM/ODM',
         lead: '15 plataformas industriales (GF/BF/BC/LS/HS/SS) y 9 modelos modulares Serie D (D401–D802) en medidas EE. UU. y UE, desde cajas ultradelgadas hasta bases con almacenaje eléctrico.',
@@ -366,7 +366,7 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/smart-beds/': {
-        title: 'Camas Inteligentes OEM (E1–E6) | Acero 2 mm | KFY SMART',
+        title: 'Camas Articuladas e Inteligentes OEM (E1–E6) | KFY SMART',
         description: 'Camas inteligentes E1–E6 con bastidor de acero de 2 mm, cabeceros HB01–CW014 y mesitas inteligentes. Compatibles con colchón estándar. MOQ 20+.',
         eyebrow: 'Pilar 02 · Camas Inteligentes E1–E6',
         h1: 'Camas Inteligentes OEM/ODM (E1–E6) y Conjuntos de Dormitorio',
@@ -558,8 +558,8 @@ export const I18N_CONTENT = {
     },
     pages: {
       '/': {
-        title: 'KFY SMART | Sommiers Électriques & Lits Intelligents OEM/ODM',
-        description: 'Fabricant B2B OEM/ODM de 24 sommiers électriques articulés, lits intelligents E1–E6 et matelas motorisés W1–W8. MOQ 20+, jusqu’à 650/40HQ.',
+        title: 'KFY SMART | Sommiers Électriques & Lits Articulés OEM/ODM',
+        description: 'Fabricant B2B OEM/ODM de 24 sommiers électriques et lits articulés, lits intelligents E1–E6 et matelas motorisés W1–W8. MOQ 20+, jusqu’à 650/40HQ.',
         eyebrow: 'Fabrication Intégrée & Export B2B · Depuis 2001',
         h1: 'Sommiers Électriques, Lits Intelligents & Matelas OEM/ODM.',
         lead: 'KFY SMART réunit 4 usines partenaires spécialisées et la logistique conteneur KFY Group : 24 sommiers de relaxation, lits E1–E6 et matelas W1–W8 dès MOQ 20 unités.',
@@ -594,8 +594,8 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/adjustable-bed-bases/': {
-        title: 'Sommiers Électriques OEM/ODM (24 Plateformes) | KFY SMART',
-        description: '24 sommiers de relaxation B2B (1–4 moteurs) : cartons UPS 4,3" (650/40HQ), Zero-Clearance BF105, coffre électrique D801 & série Hi-Low.',
+        title: 'Sommiers Électriques & Cadres Articulés OEM (24) | KFY SMART',
+        description: '24 sommiers électriques et cadres articulés B2B (1–4 moteurs) : cartons UPS 4,3" (650/40HQ), Zero-Clearance BF105, coffre D801 & série Hi-Low.',
         eyebrow: 'Pilier 01 · 24 Sommiers Électriques OEM',
         h1: 'Sommiers Électriques & Cadres Articulés OEM/ODM',
         lead: '15 plateformes industrielles (GF/BF/BC/LS/HS/SS) et 9 modèles modulaires Série D (D401–D802) pour l’Europe et l’Amérique du Nord.',
@@ -609,7 +609,7 @@ export const I18N_CONTENT = {
         ],
       },
       '/products/smart-beds/': {
-        title: 'Lits Intelligents OEM (E1–E6) | Acier 2 mm | KFY SMART',
+        title: 'Lits Articulés & Lits Intelligents OEM (E1–E6) | KFY SMART',
         description: 'Lits intelligents E1–E6 en acier laminé à froid 2 mm avec têtes de lit HB01–CW014 et chevets connectés. Compatibles matelas standard. MOQ 20+.',
         eyebrow: 'Pilier 02 · Lits Intelligents E1–E6',
         h1: 'Lits Intelligents OEM/ODM (E1–E6) & Ensembles Chambre',

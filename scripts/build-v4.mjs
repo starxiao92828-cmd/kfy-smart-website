@@ -3560,9 +3560,9 @@ ${SMART_MATTRESSES.map((m) => `- [${m.code} — ${m.name}](${BRAND.domain}/produ
 
 ## Multilingual B2B Hubs (DE / ES / FR)
 
-- [Deutsch (DE) — Verstellbare Bettgestelle & Smarte Betten](${BRAND.domain}/de/) | [24 Motorrahmen](${BRAND.domain}/de/products/adjustable-bed-bases/) | [Smarte Betten](${BRAND.domain}/de/products/smart-beds/) | [Smarte Matratzen](${BRAND.domain}/de/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/de/oem-odm/) | [Kontakt](${BRAND.domain}/de/contact/)
-- [Español (ES) — Bases Ajustables y Camas Inteligentes](${BRAND.domain}/es/) | [24 Bases Ajustables](${BRAND.domain}/es/products/adjustable-bed-bases/) | [Camas E1–E6](${BRAND.domain}/es/products/smart-beds/) | [Colchones W1–W8](${BRAND.domain}/es/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/es/oem-odm/) | [Contacto](${BRAND.domain}/es/contact/)
-- [Français (FR) — Sommiers Électriques & Lits Intelligents](${BRAND.domain}/fr/) | [24 Sommiers](${BRAND.domain}/fr/products/adjustable-bed-bases/) | [Lits E1–E6](${BRAND.domain}/fr/products/smart-beds/) | [Matelas W1–W8](${BRAND.domain}/fr/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/fr/oem-odm/) | [Contact](${BRAND.domain}/fr/contact/)
+- [Deutsch (DE) — Elektrische Lattenroste & Smarte Betten](${BRAND.domain}/de/) | [24 Elektrische Lattenroste](${BRAND.domain}/de/products/adjustable-bed-bases/) | [Smarte Betten](${BRAND.domain}/de/products/smart-beds/) | [Smarte Matratzen](${BRAND.domain}/de/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/de/oem-odm/) | [Kontakt](${BRAND.domain}/de/contact/)
+- [Español (ES) — Camas Articuladas Eléctricas y Somieres](${BRAND.domain}/es/) | [24 Somieres Articulados](${BRAND.domain}/es/products/adjustable-bed-bases/) | [Camas E1–E6](${BRAND.domain}/es/products/smart-beds/) | [Colchones W1–W8](${BRAND.domain}/es/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/es/oem-odm/) | [Contacto](${BRAND.domain}/es/contact/)
+- [Français (FR) — Sommiers Électriques & Lits Articulés](${BRAND.domain}/fr/) | [24 Sommiers Électriques](${BRAND.domain}/fr/products/adjustable-bed-bases/) | [Lits Articulés E1–E6](${BRAND.domain}/fr/products/smart-beds/) | [Matelas W1–W8](${BRAND.domain}/fr/products/smart-mattresses/) | [OEM/ODM](${BRAND.domain}/fr/oem-odm/) | [Contact](${BRAND.domain}/fr/contact/)
 
 ## B2B Buyer Guides & Insights
 
