@@ -355,7 +355,7 @@ export function buildLocalizedPages({
 <html lang="${lang}">
 <head>
   <link rel="stylesheet" href="/assets/css/analytics-consent.css?v=3d6fb00">
-  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts" defer></script>
+  <script src="/assets/js/analytics-consent.js?v=20261229-journey" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(pMeta.title)}</title>

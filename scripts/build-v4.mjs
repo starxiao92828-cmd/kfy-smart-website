@@ -257,7 +257,7 @@ function renderShell({ title, description, canonical, ogImage, activeNav = '', r
 <html lang="en">
 <head>
   <link rel="stylesheet" href="/assets/css/analytics-consent.css?v=3d6fb00">
-  <script src="/assets/js/analytics-consent.js?v=20260811-production-hosts" defer></script>
+  <script src="/assets/js/analytics-consent.js?v=20261229-journey" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)}</title>
@@ -3287,7 +3287,7 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
     activeNav: 'contact',
     extraHead: contactExtraHead,
-    extraScripts: '<script src="/assets/js/contact-form.js?v=20261204" defer></script>',
+    extraScripts: '<script src="/assets/js/contact-form.js?v=20261229-journey" defer></script>',
     graph: [breadcrumbNode([{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }])],
     body: contactBody,
   }));

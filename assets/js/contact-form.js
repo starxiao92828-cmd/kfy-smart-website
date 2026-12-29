@@ -343,7 +343,11 @@
         && result.ok === true
         && typeof result.submissionId === 'string'
         && result.submissionId.trim() !== '';
-      if (isConfirmedSubmission) pushLeadAnalyticsEvent(payload);
+      if (isConfirmedSubmission) {
+        try { window.KFY_CONTACT_EVENTS?.formSubmitted(result.submissionId); }
+        catch { /* A reporting failure must not affect a successful inquiry. */ }
+        pushLeadAnalyticsEvent(payload);
+      }
       form.reset();
       Object.keys(fields).forEach((fieldName) => setFieldError(fieldName));
       setStatus(messages.success, 'success');
