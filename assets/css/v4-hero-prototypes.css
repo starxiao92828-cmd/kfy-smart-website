@@ -68,15 +68,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
-  animation: heroPulseDot 2.2s infinite;
-}
-
-@keyframes heroPulseDot {
-  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
-  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  background: #d4b07f;
 }
 
 .hero-a-title {
@@ -157,14 +149,14 @@
 .hero-a-stage {
   position: relative;
   border-radius: 24px;
-  background: linear-gradient(165deg, rgba(16, 23, 39, 0.95) 0%, rgba(8, 12, 22, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(165deg, #12141a 0%, #090a0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     0 32px 80px rgba(0, 0, 0, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  padding: 15px 16px 14px;
+  padding: 14px;
   overflow: visible;
-  transition: box-shadow 0.45s ease;
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-a-stage.is-led-on {
@@ -204,6 +196,8 @@
   color: #f8fafc;
   font-size: 0.84rem;
   font-weight: 750;
+  font-family: var(--dg-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-a-telemetry .hud-ref {
@@ -225,18 +219,23 @@
   min-height: 31px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.04);
   color: #cbd5e1;
   font-size: 0.73rem;
   font-weight: 650;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .hero-a-mode-btn:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
+}
+
+.hero-a-mode-btn:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 .hero-a-mode-btn[aria-pressed="true"] {
@@ -278,15 +277,8 @@
 }
 
 .hero-a-stage.is-auto-demo .hero-a-demo-dot {
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
-  animation: demoPulseGreen 1.8s infinite;
-}
-
-@keyframes demoPulseGreen {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
 }
 
 .hero-a-demo-toggle {
@@ -301,7 +293,12 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-a-demo-toggle:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 .hero-a-demo-toggle:hover {
@@ -313,10 +310,10 @@
 .hero-a-canvas-box {
   position: relative;
   margin: 8px 0 8px;
-  border-radius: 16px;
+  border-radius: 14px;
   background:
     radial-gradient(ellipse 80% 65% at 54% 48%, rgba(36, 51, 79, 0.45) 0%, rgba(7, 10, 19, 0.94) 80%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: visible;
 }
 
@@ -407,7 +404,7 @@
   transform: translate(-50%, -50%);
   box-shadow: 0 0 0 0 rgba(212, 176, 127, 0.65), 0 8px 18px rgba(0, 0, 0, 0.48);
   animation: hotspotPulse 2.6s infinite;
-  transition: left 0.14s linear, top 0.14s linear, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
   z-index: 6;
 }
 
@@ -505,13 +502,18 @@
   overflow: hidden;
   min-height: 44px;
   padding: 7px 8px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(255, 255, 255, 0.04);
   color: #e2e8f0;
   cursor: pointer;
   text-align: center;
-  transition: all 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.hero-a-preset-btn:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 .hero-a-preset-progress {
@@ -568,7 +570,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  padding: 9px 14px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -577,15 +579,19 @@
 .hero-a-slider-field label {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 0.75rem;
   font-weight: 650;
   color: #cbd5e1;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
 
 .hero-a-slider-field label strong {
-  color: #e6c799;
+  color: #38bdf8;
+  font-family: var(--dg-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
 }
 
 .hero-a-slider-field input[type="range"] {
@@ -593,6 +599,111 @@
   height: 6px;
   accent-color: #d4b07f;
   cursor: pointer;
+}
+
+/* Dinggao Precision Vernier Scrubber (Spec 019) */
+.dg-vernier {
+  position: relative;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(9, 10, 13, 0.9) 0%, rgba(18, 20, 26, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dg-vernier:hover,
+.dg-vernier.is-dragging {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dg-vernier:focus-within {
+  outline: 2px solid rgba(56, 189, 248, 0.65);
+  outline-offset: 2px;
+}
+
+.dg-vernier > input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.dg-vernier-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.12) 0%, rgba(56, 189, 248, 0.22) 100%);
+  pointer-events: none;
+}
+
+.dg-vernier-ticks {
+  position: absolute;
+  inset: 0 10px;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.dg-vernier-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: rgba(203, 213, 225, 0.24);
+  transform: translateX(-0.5px);
+}
+
+.dg-vernier-tick.is-major {
+  height: 14px;
+  background: rgba(226, 232, 240, 0.56);
+}
+
+.dg-vernier-tick.is-detent {
+  height: 17px;
+  width: 1.5px;
+  background: rgba(212, 176, 127, 0.78);
+}
+
+.dg-vernier-tick.is-detent::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d4b07f;
+  transform: translateX(-50%);
+}
+
+.dg-vernier-needle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0%;
+  width: 2.5px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dg-vernier.is-snapped .dg-vernier-needle {
+  background: #e0f2fe;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.95), 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
 .hero-a-hint {

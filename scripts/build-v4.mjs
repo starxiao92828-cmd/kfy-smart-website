@@ -274,7 +274,7 @@ ${renderOgLocales('en', canonical)}
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261230-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -286,7 +286,7 @@ ${body}
 ${footerHtml()}
 <script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261230-1" defer></script>
 ${extraScripts}
 </body>
 </html>`;
@@ -1104,8 +1104,8 @@ function buildHome() {
     description: 'B2B manufacturer-backed supplier of 24 adjustable bed base platforms, E1–E6 smart beds, W1–W8 smart mattresses, and custom OEM/ODM sleep programs.',
     canonical: '/',
     ogImage: '/assets/images/about-v2/hero/kfy-smart-about-hero-sleep-scene-1600x1000.webp',
-    extraHead: '<link rel="preload" as="image" href="/assets/images/products/adjustable-bed-bases/bf111/hero.webp" fetchpriority="high">\n  <link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261204-3">\n  <link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
-    extraScripts: '<script src="/assets/js/v4-hero-prototypes.js?v=20261204-3" defer></script>\n<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
+    extraHead: '<link rel="preload" as="image" href="/assets/images/products/adjustable-bed-bases/bf111/hero.webp" fetchpriority="high">\n  <link rel="stylesheet" href="/assets/css/v4-hero-prototypes.css?v=20261230-1">\n  <link rel="stylesheet" href="/assets/css/v4-oem-prototypes.css?v=20261204-2">',
+    extraScripts: '<script src="/assets/js/v4-hero-prototypes.js?v=20261230-1" defer></script>\n<script src="/assets/js/v4-oem-prototypes.js?v=20261204-2" defer></script>',
     graph: [...PRODUCT_PROOF_VIDEO_NODES],
     body,
   });
@@ -1509,7 +1509,7 @@ ${renderFaqSection('Smart Mattress & Companion Program FAQ', smFaqs)}`;
 }
 
 // 3. BUILD ALL 38 PRODUCT DETAIL PAGES
-const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261210-1">';
+const PDP_EXTRA_HEAD = '<link rel="stylesheet" href="/assets/css/v4-pdp-prototypes.css?v=20261230-1">';
 const PDP_EXTRA_SCRIPTS = '<script src="/assets/js/v4-pdp-prototypes.js?v=20261207-2" defer></script>';
 
 function resolveHeroImage(categoryDir, code, fallbackHero) {
@@ -3401,7 +3401,7 @@ function syncExistingPages() {
     if (!html.includes('/assets/css/v4-redesign.css')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">\n</head>');
     } else {
-      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261226-1');
+      html = html.replace(/\/assets\/css\/v4-redesign\.css(?:\?v=[a-z0-9-]+)?/gi, '/assets/css/v4-redesign.css?v=20261230-1');
     }
     if (isNewsIndex) {
       html = html.replace(/\/assets\/css\/styles\.css\?v=[a-z0-9]+/i, `/assets/css/styles.css?v=${stylesHash}`);
@@ -3413,9 +3413,9 @@ function syncExistingPages() {
 
     // Ensure v4-tools.js is loaded for mobile menu & floating toggle
     if (!html.includes('/assets/js/v4-tools.js')) {
-      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>\n</body>');
+      html = html.replace('</body>', '<script src="/assets/js/v4-tools.js?v=20261230-1" defer></script>\n</body>');
     } else {
-      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261210-3');
+      html = html.replace(/\/assets\/js\/v4-tools\.js(?:\?v=[a-z0-9-]+)?/gi, '/assets/js/v4-tools.js?v=20261230-1');
     }
 
     // Convert any leftover /contact/?product=... query links to hash links (zero query-param crawl variants!)

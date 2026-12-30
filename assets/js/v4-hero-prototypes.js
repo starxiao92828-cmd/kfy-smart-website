@@ -583,7 +583,12 @@
       if (els.hudLift) els.hudLift.textContent = `${cmHeight} cm`;
     }
 
-    function tick() {
+    let lastTickTs = 0;
+    function tick(now) {
+      const dt = lastTickTs ? Math.min(0.05, Math.max(0.001, (now - lastTickTs) / 1000)) : 0.016;
+      lastTickTs = now;
+      const alpha = 1 - Math.exp(-9.5 * dt);
+
       const dh = target.head - current.head;
       const df = target.foot - current.foot;
       const dl = target.lift - current.lift;
@@ -594,12 +599,13 @@
         current.lift = target.lift;
         computePose(current.head, current.foot, current.lift);
         rafId = null;
+        lastTickTs = 0;
         return;
       }
 
-      current.head += dh * 0.12;
-      current.foot += df * 0.12;
-      current.lift += dl * 0.12;
+      current.head += dh * alpha;
+      current.foot += df * alpha;
+      current.lift += dl * alpha;
       computePose(current.head, current.foot, current.lift);
       rafId = requestAnimationFrame(tick);
     }
@@ -612,14 +618,125 @@
         computePose(current.head, current.foot, current.lift);
         return;
       }
-      if (!rafId) rafId = requestAnimationFrame(tick);
+      if (!rafId) {
+        lastTickTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
     }
+
+    const vernierUpdaters = [];
+    function initVernierScrubber(inputEl, detents, onValue) {
+      if (!inputEl || !inputEl.parentNode) return;
+      const min = Number(inputEl.min || 0);
+      const max = Number(inputEl.max || 100);
+      const span = Math.max(1, max - min);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'dg-vernier';
+      wrap.setAttribute('data-dg-vernier', '');
+
+      const fill = document.createElement('div');
+      fill.className = 'dg-vernier-fill';
+
+      const ticks = document.createElement('div');
+      ticks.className = 'dg-vernier-ticks';
+      const step = span > 50 ? 2 : 1;
+      for (let v = min; v <= max; v += step) {
+        const tick = document.createElement('span');
+        const isDetent = detents.includes(v);
+        const isMajor = v % 5 === 0;
+        tick.className = 'dg-vernier-tick' + (isMajor ? ' is-major' : '') + (isDetent ? ' is-detent' : '');
+        tick.style.left = `${(((v - min) / span) * 100).toFixed(2)}%`;
+        ticks.appendChild(tick);
+      }
+      detents.forEach((d) => {
+        if (d >= min && d <= max && (d - min) % step !== 0) {
+          const tick = document.createElement('span');
+          tick.className = 'dg-vernier-tick is-detent';
+          tick.style.left = `${(((d - min) / span) * 100).toFixed(2)}%`;
+          ticks.appendChild(tick);
+        }
+      });
+
+      const needle = document.createElement('div');
+      needle.className = 'dg-vernier-needle';
+
+      inputEl.parentNode.insertBefore(wrap, inputEl);
+      wrap.append(fill, ticks, needle, inputEl);
+
+      const updateVisual = (val, snapped = false) => {
+        const pct = Math.max(0, Math.min(100, ((val - min) / span) * 100));
+        fill.style.width = `${pct.toFixed(2)}%`;
+        needle.style.left = `calc(10px + (100% - 20px) * ${(pct / 100).toFixed(4)})`;
+        wrap.classList.toggle('is-snapped', Boolean(snapped));
+      };
+
+      const scrubFromClientX = (clientX) => {
+        const rect = wrap.getBoundingClientRect();
+        const innerW = Math.max(1, rect.width - 20);
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left - 10) / innerW));
+        let val = Math.round(min + ratio * span);
+        let snapped = false;
+        for (const d of detents) {
+          if (Math.abs(val - d) <= 1.8) {
+            val = d;
+            snapped = true;
+            break;
+          }
+        }
+        inputEl.value = String(val);
+        updateVisual(val, snapped);
+        onValue(val);
+      };
+
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        wrap.classList.add('is-dragging');
+        if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+        scrubFromClientX(e.clientX);
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!wrap.classList.contains('is-dragging')) return;
+        scrubFromClientX(e.clientX);
+      });
+
+      const endDrag = () => wrap.classList.remove('is-dragging', 'is-snapped');
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+
+      vernierUpdaters.push(() => {
+        const v = Number(inputEl.value || min);
+        updateVisual(v, detents.includes(Math.round(v)));
+      });
+      updateVisual(Number(inputEl.value || min), detents.includes(Number(inputEl.value || min)));
+    }
+
+    initVernierScrubber(els.headSlider, [0, 14, 32, 58], (val) => {
+      stopAutoDemo();
+      target.head = val;
+      if (els.headVal) els.headVal.textContent = `${Math.round(target.head)}°`;
+      if (els.hudRef) els.hudRef.textContent = 'Custom OEM Angle Profile';
+      els.presetBtns.forEach((b) => b.classList.remove('active'));
+      scheduleTick();
+    });
+
+    initVernierScrubber(els.footSlider, [0, 18, 28, 34], (val) => {
+      stopAutoDemo();
+      target.foot = val;
+      if (els.footVal) els.footVal.textContent = `${Math.round(target.foot)}°`;
+      if (els.hudRef) els.hudRef.textContent = 'Custom OEM Angle Profile';
+      els.presetBtns.forEach((b) => b.classList.remove('active'));
+      scheduleTick();
+    });
 
     function syncSlidersFromTarget() {
       if (els.headSlider) els.headSlider.value = String(Math.round(target.head));
       if (els.footSlider) els.footSlider.value = String(Math.round(target.foot));
       if (els.headVal) els.headVal.textContent = `${Math.round(target.head)}°`;
       if (els.footVal) els.footVal.textContent = `${Math.round(target.foot)}°`;
+      vernierUpdaters.forEach((fn) => fn());
     }
 
     function setModeState(btn, clsName, on) {

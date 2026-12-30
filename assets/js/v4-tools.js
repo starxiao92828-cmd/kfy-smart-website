@@ -20,10 +20,38 @@
     });
   }
 
-  // 3. Buyer Scenario Switcher Tabs
+  // 3. Buyer Scenario Switcher Tabs (with Dinggao Sliding Capsule Indicator)
   document.querySelectorAll('[data-v4-tabs]').forEach((wrap) => {
+    const tabList = wrap.querySelector('.v4-tabs') || wrap;
     const tabs = [...wrap.querySelectorAll('[role="tab"]')];
     const panels = [...wrap.querySelectorAll('[role="tabpanel"]')];
+    if (!tabs.length) return;
+
+    const pill = document.createElement('span');
+    pill.className = 'v4-tab-pill-bg';
+    pill.setAttribute('aria-hidden', 'true');
+    tabList.classList.add('has-sliding-pill');
+    tabList.prepend(pill);
+
+    const movePill = (activeTab, instant = false) => {
+      if (!activeTab) return;
+      if (instant) pill.style.transition = 'none';
+      pill.style.width = `${activeTab.offsetWidth}px`;
+      pill.style.height = `${activeTab.offsetHeight}px`;
+      pill.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+      if (instant) {
+        void pill.offsetWidth;
+        pill.style.transition = '';
+      }
+    };
+
+    const initialTab = tabs.find((t) => t.classList.contains('active')) || tabs[0];
+    requestAnimationFrame(() => movePill(initialTab, true));
+    window.addEventListener('resize', () => {
+      const current = tabs.find((t) => t.classList.contains('active')) || tabs[0];
+      movePill(current, true);
+    });
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.target;
@@ -32,6 +60,7 @@
           t.classList.toggle('active', on);
           t.setAttribute('aria-selected', String(on));
         });
+        movePill(tab, false);
         panels.forEach((p) => {
           p.hidden = p.id !== target;
         });
@@ -406,8 +435,13 @@
           const lang = (document.documentElement.lang || 'en').slice(0, 2);
           const copiedLabel = { de: 'Kopiert!', es: '¡Copiado!', fr: 'Copié !' }[lang] || 'Copied!';
           const resetLabel = { de: 'Zusammenfassung kopieren', es: 'Copiar resumen', fr: 'Copier le résumé' }[lang] || 'Copy Mix Summary';
+          copyBtn.style.minWidth = `${Math.ceil(copyBtn.getBoundingClientRect().width)}px`;
+          copyBtn.classList.add('is-morphed');
           copyBtn.textContent = copiedLabel;
-          setTimeout(() => { copyBtn.textContent = resetLabel; }, 1600);
+          setTimeout(() => {
+            copyBtn.classList.remove('is-morphed');
+            copyBtn.textContent = resetLabel;
+          }, 1800);
         }
       });
     }
