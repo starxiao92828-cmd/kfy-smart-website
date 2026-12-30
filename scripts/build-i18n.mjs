@@ -373,7 +373,7 @@ ${renderOgLocales(lang, routePath)}
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
-  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261226-2">
+  <link rel="stylesheet" href="/assets/css/v4-redesign.css?v=20261230-1">
   ${extraHead}
   <script type="application/ld+json">${jsonLd}</script>
 </head>
@@ -385,7 +385,7 @@ ${translatedMain}
 ${footerHtml(lang)}
 <script src="/assets/js/site-config.js" defer></script>
 <script src="/assets/js/inquiry-context.js?v=20261014" defer></script>
-<script src="/assets/js/v4-tools.js?v=20261226-2" defer></script>
+<script src="/assets/js/v4-tools.js?v=20261230-1" defer></script>
 ${extraScripts}
 </body>
 </html>`;
