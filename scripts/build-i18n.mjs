@@ -253,8 +253,8 @@ export function buildLocalizedPages({
     <div>
       <h2>${esc(t.footer.contactHead)}</h2>
       <ul>
-        <li><a href="mailto:${BRAND.email}">${BRAND.email}</a></li>
-        <li><a href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20would%20like%20to%20discuss%20a%20B2B%20smart%20sleep%20program." target="_blank" rel="noopener">WhatsApp: ${BRAND.whatsapp}</a></li>
+        <li><a href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}">${BRAND.email}</a></li>
+        <li><a href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20I%20would%20like%20to%20discuss%20a%20B2B%20smart%20sleep%20program." target="_blank" rel="noopener">WhatsApp: ${BRAND.whatsapp}</a></li>
         <li><a href="${prefix}/contact/">${esc(t.footer.inquiryLink)}</a></li>
         <li><a href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://www.youtube.com/@KFYSMART" target="_blank" rel="noopener noreferrer">YouTube</a></li>
       </ul>
@@ -268,8 +268,8 @@ export function buildLocalizedPages({
 <div class="floating-contact" data-floating-contact>
   <button class="floating-toggle" data-contact-toggle aria-expanded="false" aria-label="Contact options">＋</button>
   <div class="floating-links">
-    <a href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-    <a href="mailto:${BRAND.email}" aria-label="Email">✉</a>
+    <a href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+    <a href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}" aria-label="Email">✉</a>
     <a href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
   </div>
 </div>`;

@@ -226,8 +226,8 @@ function footerHtml() {
     <div>
       <h2>Direct B2B Contact</h2>
       <ul>
-        <li><a href="mailto:${BRAND.email}">${BRAND.email}</a></li>
-        <li><a href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20would%20like%20to%20discuss%20a%20B2B%20smart%20sleep%20program." target="_blank" rel="noopener">WhatsApp: ${BRAND.whatsapp}</a></li>
+        <li><a href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}">${BRAND.email}</a></li>
+        <li><a href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20I%20would%20like%20to%20discuss%20a%20B2B%20smart%20sleep%20program." target="_blank" rel="noopener">WhatsApp: ${BRAND.whatsapp}</a></li>
         <li><a href="/contact/">Submit OEM/ODM Inquiry</a></li>
         <li><a href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://www.youtube.com/@KFYSMART" target="_blank" rel="noopener noreferrer">YouTube</a></li>
       </ul>
@@ -241,8 +241,8 @@ function footerHtml() {
 <div class="floating-contact" data-floating-contact>
   <button class="floating-toggle" data-contact-toggle aria-expanded="false" aria-label="Open contact options">＋</button>
   <div class="floating-links">
-    <a href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener" aria-label="Contact on WhatsApp">WA</a>
-    <a href="mailto:${BRAND.email}" aria-label="Send email">✉</a>
+    <a href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener" aria-label="Contact on WhatsApp">WA</a>
+    <a href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}" aria-label="Send email">✉</a>
     <a href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer" aria-label="KFY SMART on LinkedIn">in</a>
   </div>
 </div>`;
@@ -3230,8 +3230,8 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
           <span style="font-size:0.84rem;color:#cbd5e1;">Get our 2026 PDF catalog, MOQ 20+ price tiers &amp; 40HQ landed-cost estimate directly.</span>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="v4-btn v4-btn-primary v4-btn-sm" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20B2B%20catalog%20and%2040HQ%20quote." target="_blank" rel="noopener">WhatsApp Direct →</a>
-          <a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="mailto:${BRAND.email}?subject=KFY%20SMART%20B2B%20Catalog%20%26%20Quote%20Request">Email Us</a>
+          <a class="v4-btn v4-btn-primary v4-btn-sm" href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20B2B%20catalog%20and%2040HQ%20quote." target="_blank" rel="noopener">WhatsApp Direct →</a>
+          <a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}&amp;subject=KFY%20SMART%20B2B%20Catalog%20%26%20Quote%20Request">Email Us</a>
         </div>
       </div>
       <form class="form-card contact-form-card" id="inquiry-form" data-contact-form novalidate>
@@ -3258,8 +3258,8 @@ ${renderFaqSection('Company, Audit & OEM Procurement FAQ', aboutFaqs)}
     <aside class="contact-card">
       <span class="v4-eyebrow">Direct B2B Desk</span>
       <h2 style="margin:6px 0 8px;">Connect Directly</h2>
-      <a class="contact-method" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener"><b>WhatsApp</b><span>${BRAND.whatsapp}</span></a>
-      <a class="contact-method" href="mailto:${BRAND.email}"><b>Email</b><span>${BRAND.email}</span></a>
+      <a class="contact-method" href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20I%20am%20interested%20in%20your%20B2B%20smart%20sleep%20products." target="_blank" rel="noopener"><b>WhatsApp</b><span>${BRAND.whatsapp}</span></a>
+      <a class="contact-method" href="mailto:${BRAND.email}?cc=${BRAND.ccEmail}"><b>Email</b><span>${BRAND.email}</span></a>
       <a class="contact-method" href="https://www.linkedin.com/company/kfy-smart" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>KFY SMART</span></a>
       <div class="contact-method" style="border-bottom:0;"><b>Legal Entity &amp; HQ</b><span>${esc(BRAND.legalName)} · ${esc(BRAND.location)} (${esc(BRAND.group)})</span></div>
       <div style="margin-top:14px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid var(--v4-line);font-size:0.86rem;color:var(--v4-ink);">
@@ -3432,6 +3432,13 @@ function syncExistingPages() {
     // Update old Organization description inside news pages to match 4-factory + KFY Group consistent positioning
     html = html.replace(/KFY SMART operates as an integrated manufacturing and trading business with equity interests in four factories, supporting B2B adjustable bed base, smart bed and smart mattress programs\./g, BRAND.summary);
 
+    // Sync legacy WhatsApp & email references in existing news/legal pages
+    html = html
+      .replace(/https:\/\/wa\.me\/8618656530921/g, BRAND.whatsappUrl)
+      .replace(/\+86\s*186\s*5653\s*0921/g, BRAND.whatsapp)
+      .replace(/mailto:yinquan@kfygroup\.com/gi, `mailto:${BRAND.email}?cc=${BRAND.ccEmail}`)
+      .replace(/(?<!cc=)yinquan@kfygroup\.com/gi, BRAND.email);
+
     // Add high-intent B2B Sourcing Fast-Track Strip right after .article-quick-answer on top 3 traffic guides
     const topGuideSlugs = [
       'news/adjustable-bed-base-power-outage-emergency-lowering-b2b-guide/index.html',
@@ -3439,7 +3446,7 @@ function syncExistingPages() {
       'news/adjustable-bed-base-mattress-retainer-b2b-guide/index.html',
     ];
     if (topGuideSlugs.includes(rel) && !html.includes('data-v4-b2b-strip')) {
-      const strip = `\n<div data-v4-b2b-strip style="margin:20px 0 24px;padding:16px 20px;border-radius:14px;background:#0f172a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;"><div><strong style="display:block;font-size:0.96rem;color:#fff;">Sourcing for a Mattress Brand, Retailer, or Hotel?</strong><span style="font-size:0.84rem;color:#cbd5e1;">B2B OEM/ODM only · MOQ 20+ · 4 Equity Partner Factories Since 2001 (650/40HQ UPS Cartons).</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="v4-btn v4-btn-primary v4-btn-sm" href="https://wa.me/8618656530921?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20spec%20and%20price%20sheet." target="_blank" rel="noopener">WhatsApp for 2026 Spec &amp; Price Sheet</a><a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="/products/adjustable-bed-bases/">Compare 24 Adjustable Bases →</a></div></div>\n`;
+      const strip = `\n<div data-v4-b2b-strip style="margin:20px 0 24px;padding:16px 20px;border-radius:14px;background:#0f172a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;"><div><strong style="display:block;font-size:0.96rem;color:#fff;">Sourcing for a Mattress Brand, Retailer, or Hotel?</strong><span style="font-size:0.84rem;color:#cbd5e1;">B2B OEM/ODM only · MOQ 20+ · 4 Equity Partner Factories Since 2001 (650/40HQ UPS Cartons).</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="v4-btn v4-btn-primary v4-btn-sm" href="${BRAND.whatsappUrl}?text=Hello%20KFY%20SMART%2C%20please%20send%20the%202026%20spec%20and%20price%20sheet." target="_blank" rel="noopener">WhatsApp for 2026 Spec &amp; Price Sheet</a><a class="v4-btn v4-btn-ghost-light v4-btn-sm" href="/products/adjustable-bed-bases/">Compare 24 Adjustable Bases →</a></div></div>\n`;
       if (html.includes('</aside>')) {
         html = html.replace('</aside>', `</aside>${strip}`);
       } else {
@@ -3523,7 +3530,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml
 - Canonical Site: ${BRAND.domain}/
 - About & Entity Profile: ${BRAND.domain}/about/
 - Primary Contact / Quote Page: ${BRAND.domain}/contact/
-- Email: ${BRAND.email}
+- Email: ${BRAND.email} (CC: ${BRAND.ccEmail})
 - WhatsApp: ${BRAND.whatsapp}
 
 ## Why B2B Buyers Choose KFY SMART

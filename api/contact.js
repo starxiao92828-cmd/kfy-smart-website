@@ -20,8 +20,8 @@ const COUNTRY_NAMES = (() => {
 })();
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTACT_RECIPIENTS = ['yinquan@kfygroup.com'];
-const CONTACT_CC_RECIPIENTS = ['xiaoxing@kfygroup.com'];
+const CONTACT_RECIPIENTS = ['xiaoxing@kfygroup.com'];
+const CONTACT_CC_RECIPIENTS = ['yinquan@kfygroup.com'];
 const MAX_REQUEST_BYTES = 24_000;
 const SUCCESS_MESSAGE = 'Thank you for contacting KFY SMART. Your inquiry has been submitted successfully. Our team will review your requirements and respond within one business day.';
 const GENERAL_ERROR = 'We could not submit your inquiry. Please check the form and try again, or contact us directly by email.';

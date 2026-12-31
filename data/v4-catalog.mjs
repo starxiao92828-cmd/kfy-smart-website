@@ -10,9 +10,10 @@ export const BRAND = {
     addressCountry: 'CN',
   },
   domain: 'https://www.kfysmart.com',
-  email: 'yinquan@kfygroup.com',
-  whatsapp: '+86 186 5653 0921',
-  whatsappUrl: 'https://wa.me/8618656530921',
+  email: 'xiaoxing@kfygroup.com',
+  ccEmail: 'yinquan@kfygroup.com',
+  whatsapp: '+86 18855159269',
+  whatsappUrl: 'https://wa.me/8618855159269',
   sameAs: [
     'https://www.linkedin.com/company/kfy-smart',
     'https://www.facebook.com/kfysmart',
